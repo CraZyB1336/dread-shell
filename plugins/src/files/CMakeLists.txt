@@ -1,0 +1,16 @@
+qt_add_qml_module(dread-directory
+  URI Dread.Directory
+  VERSION 1.0
+  PLUGIN_TARGET dread-directory
+  OUTPUT_DIRECTORY "${QML_OUT}/Dread/Directory"
+  SOURCES
+    fileentry.hpp
+    directorylister.hpp directorylister.cpp
+    directorymodel.hpp directorymodel.cpp
+)
+target_include_directories(dread-directory PRIVATE
+  ${CMAKE_CURRENT_SOURCE_DIR}
+  ${PROJECT_SOURCE_DIR}/src/files
+)
+target_link_libraries(dread-directory PRIVATE Qt6::Core Qt6::Qml Qt6::Concurrent)
+target_compile_options(dread-directory PRIVATE -Wall -Wextra)

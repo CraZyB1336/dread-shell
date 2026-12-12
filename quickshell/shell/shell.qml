@@ -1,8 +1,9 @@
+//@ pragma IconTheme Papirus-Dark
 // Temporary test window for DirectoryModel.
 import QtQuick
 import Quickshell
 import Quickshell.Widgets
-import Dread
+import Dread.Directory
 
 ShellRoot {
   FloatingWindow {
@@ -33,7 +34,7 @@ ShellRoot {
       color: "#cdd6f4"
       font.pixelSize: 15
       elide: Text.ElideMiddle
-      text: folder.error !== "" ? `${folder.path}: ${folder.error}` : `${folder.path}  (${folder.count} items)`
+      text: folder.loading ? "loading..." : folder.error !== "" ? `${folder.path}: ${folder.error}` : `${folder.path}  (${folder.count} items)`
     }
 
     ListView {

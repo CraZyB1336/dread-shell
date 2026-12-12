@@ -3,6 +3,8 @@
 #include <QDir>
 #include <QFileInfo>
 #include <QUrl>
+#include <QFutureWatcher>
+#include <QtConcurrent/QtConcurrentRun>
 
 DirectoryModel::DirectoryModel(QObject* parent) : QAbstractListModel(parent) {}
 
@@ -43,21 +45,38 @@ QHash<int, QByteArray> DirectoryModel::roleNames() const {
 
 // Private Functions
 void DirectoryModel::load() {
-  DirectoryLister::Result result = DirectoryLister::listEntries(modelPath);
+  const quint64 generation = ++modelGeneration;
+  setLoading(true);
+  using Watcher = QFutureWatcher<DirectoryLister::Result>;
+  auto* watcher = new Watcher(this);
+  connect(watcher, &Watcher::finished, this, [this, watcher, generation] {
+    watcher->deleteLater();
+    if (generation != modelGeneration) return;
+    DirectoryLister::Result result = watcher->future().takeResult();
 
-  const int before = count();
-  beginResetModel();
-  modelEntries = std::move(result.entries);
-  endResetModel();
+    const int before = count();
+    beginResetModel();
+    modelEntries = std::move(result.entries);
+    endResetModel();
 
-  setError(result.error);
-  if (count() != before) emit countChanged();
+    setError(result.error);
+    setLoading(false);
+    if (count() != before) emit countChanged();
+  });
+
+  watcher->setFuture(QtConcurrent::run(&DirectoryLister::listEntries, modelPath));
 }
 
 void DirectoryModel::setError(const QString& error) {
   if (error == modelError) return;
   modelError = error;
   emit errorChanged();
+}
+
+void DirectoryModel::setLoading(bool loading) {
+  if (loading == modelLoading) return;
+  modelLoading = loading;
+  emit loadingChanged();
 }
 
 QString DirectoryModel::normalizePath(const QString& input) {

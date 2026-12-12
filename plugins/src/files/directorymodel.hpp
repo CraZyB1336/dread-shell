@@ -15,6 +15,9 @@ class DirectoryModel : public QAbstractListModel {
   Q_PROPERTY(QString error READ error NOTIFY errorChanged)
   Q_PROPERTY(int count READ count NOTIFY countChanged)
 
+  // Status properties
+  Q_PROPERTY(bool loading READ loading NOTIFY loadingChanged)
+
   public:
     enum Role {
       NameRole = Qt::UserRole + 1,
@@ -40,18 +43,24 @@ class DirectoryModel : public QAbstractListModel {
     QString parentPath()  const;
     QString error()       const { return modelError; }
     int count()           const { return int(modelEntries.size()); }
+    bool loading()        const { return modelLoading; }
   
   signals:
     void pathChanged();
     void errorChanged();
     void countChanged();
+    void loadingChanged();
 
   private:
     void load();
     void setError(const QString& error);
+    void setLoading(bool loading);
     static QString normalizePath(const QString& path);
     
     QString modelPath;
     QString modelError;
     std::vector<FileEntry> modelEntries;
+
+    bool modelLoading;
+    quint64 modelGeneration = 0;
 };

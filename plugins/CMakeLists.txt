@@ -13,20 +13,11 @@ endif()
 
 set(INSTALL_QMLDIR "${QT6_INSTALL_QML}" CACHE STRING "QML install dir")
 
-set(MODULE_OUT "${CMAKE_BINARY_DIR}/qml/Dread")
+# Root plugin
+set(QML_OUT "${CMAKE_BINARY_DIR}/qml")
 
-qt_add_qml_module(dread-plugin
-  URI Dread
-  VERSION 1.0
-  PLUGIN_TARGET dread-native
-  OUTPUT_DIRECTORY "${MODULE_OUT}"
-  SOURCES
-    src/files/fileentry.hpp
-    src/files/directorylister.hpp src/files/directorylister.cpp
-    src/files/directorymodel.hpp src/files/directorymodel.cpp
-)
+# Subdirectories
+add_subdirectory(src/files) # Directory
+# TODO: tests
 
-target_include_directories(dread-plugin PRIVATE src/files)
-target_link_libraries(dread-plugin PRIVATE Qt6::Core Qt6::Gui Qt6::Qml Qt6::Concurrent Qt6::DBus)
-target_compile_options(dread-plugin PRIVATE -Wall -Wextra)
-install(DIRECTORY "${MODULE_OUT}" DESTINATION "${INSTALL_QMLDIR}")
+install(DIRECTORY "${QML_OUT}/Dread" DESTINATION "${INSTALL_QMLDIR}")
