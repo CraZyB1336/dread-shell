@@ -14,4 +14,6 @@ struct FileEntry {
   bool isDir = false;
   bool isSymlink = false;
   bool isHidden = false;
+
+  bool operator==(const FileEntry&) const = default;
 };

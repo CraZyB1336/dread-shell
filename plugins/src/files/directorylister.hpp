@@ -10,4 +10,5 @@ namespace DirectoryLister {
   };
 
   Result listEntries(const QString& path);
+  Result checkEntries(const QString& path, const QStringList& names);
 } // namespace DirectoryLister

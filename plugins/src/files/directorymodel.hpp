@@ -1,7 +1,10 @@
 #pragma once
 
 #include "fileentry.hpp"
+#include "folderwatcher.hpp"
 #include <QAbstractListModel>
+#include <QSet>
+#include <QTimer>
 #include <QtQml/qqmlregistration.h>
 #include <vector>
 

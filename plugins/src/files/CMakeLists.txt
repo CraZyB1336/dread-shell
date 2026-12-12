@@ -5,6 +5,7 @@ qt_add_qml_module(dread-directory
   OUTPUT_DIRECTORY "${QML_OUT}/Dread/Directory"
   SOURCES
     fileentry.hpp
+    folderwatcher.hpp folderwatcher.cpp
     directorylister.hpp directorylister.cpp
     directorymodel.hpp directorymodel.cpp
 )
