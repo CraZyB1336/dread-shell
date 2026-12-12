@@ -1,6 +1,0 @@
-<RCC>
-  <qresource prefix="/">
-    <file alias="/qt/qml/Dread">/home/crazyb/Projects/dread-shell/plugins/build/qml/Dread</file>
-
-  </qresource>
-</RCC>

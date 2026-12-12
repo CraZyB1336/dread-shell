@@ -1,5 +1,0 @@
-set(__QT_DEPLOY_TARGETS "dread-plugin;dread-native")
-set(__QT_DEPLOY_TARGET_dread-plugin_FILE /home/crazyb/Projects/dread-shell/plugins/build/libdread-plugin.so)
-set(__QT_DEPLOY_TARGET_dread-plugin_TYPE SHARED_LIBRARY)
-set(__QT_DEPLOY_TARGET_dread-native_FILE /home/crazyb/Projects/dread-shell/plugins/build/qml/Dread/libdread-native.so)
-set(__QT_DEPLOY_TARGET_dread-native_TYPE MODULE_LIBRARY)

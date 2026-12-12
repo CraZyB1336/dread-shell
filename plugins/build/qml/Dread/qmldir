@@ -1,7 +1,0 @@
-module Dread
-linktarget dread-native
-optional plugin dread-native
-classname DreadPlugin
-typeinfo dread-plugin.qmltypes
-prefer :/qt/qml/Dread/
-

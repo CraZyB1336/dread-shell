@@ -47,6 +47,10 @@ class DirectoryModel : public QAbstractListModel {
     void countChanged();
 
   private:
+    void load();
+    void setError(const QString& error);
+    static QString normalizePath(const QString& path);
+    
     QString modelPath;
     QString modelError;
     std::vector<FileEntry> modelEntries;

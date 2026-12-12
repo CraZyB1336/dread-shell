@@ -9,4 +9,4 @@ if [[ -f "$LOCATION/plugins/CMakeLists.txt" ]]; then
   export QML_IMPORT_PATH="$LOCATION/plugins/build/qml${QML_IMPORT_PATH:+:$QML_IMPORT_PATH}"
 fi
 
-exec qs -p "$DOTS/quickshell/shell" "$@"
+exec qs -p "$LOCATION/quickshell/shell" "$@"
