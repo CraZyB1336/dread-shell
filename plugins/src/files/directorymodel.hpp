@@ -1,1 +1,53 @@
 #pragma once
+
+#include "fileentry.hpp"
+#include <QAbstractListModel>
+#include <QtQml/qqmlregistration.h>
+#include <vector>
+
+class DirectoryModel : public QAbstractListModel {
+  Q_OBJECT
+  QML_ELEMENT
+
+  // Q_PROPERTY creates a property with attributes such as name, getter, setter and others like NOTIFY.
+  Q_PROPERTY(QString path READ path WRITE setPath NOTIFY pathChanged)
+  Q_PROPERTY(QString parentPath READ parentPath NOTIFY pathChanged)
+  Q_PROPERTY(QString error READ error NOTIFY errorChanged)
+  Q_PROPERTY(int count READ count NOTIFY countChanged)
+
+  public:
+    enum Role {
+      NameRole = Qt::UserRole + 1,
+      PathRole,
+      MimeTypeRole,
+      IconNameRole,
+      GenericIconNameRole,
+      SizeRole,
+      ModifiedRole,
+      IsDirRole,
+      IsSymlinkRole,
+      IsHiddenRole,
+    };
+
+    explicit DirectoryModel(QObject* parent = nullptr);
+
+    int rowCount(const QModelIndex& parent = {}) const override;
+    QVariant data(const QModelIndex& index, int role) const override;
+    QHash<int, QByteArray> roleNames() const override;
+
+    // Getters                                                        // Setters
+    QString path()        const { return modelPath; }                 void setPath(const QString& path);
+    QString parentPath()  const;
+    QString error()       const { return modelError; }
+    int count()           const { return int(modelEntries.size()); }
+  
+  signals:
+    void pathChanged();
+    void errorChanged();
+    void countChanged();
+
+  private:
+    QString modelPath;
+    QString modelError;
+    std::vector<FileEntry> modelEntries;
+};

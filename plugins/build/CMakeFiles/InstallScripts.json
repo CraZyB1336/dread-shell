@@ -1,0 +1,7 @@
+{
+	"InstallScripts" : 
+	[
+		"/home/crazyb/Projects/dread-shell/plugins/build/cmake_install.cmake"
+	],
+	"Parallel" : false
+}

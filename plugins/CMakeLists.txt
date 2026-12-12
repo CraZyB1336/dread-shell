@@ -1,6 +1,6 @@
 cmake_minimum_required(VERSION 3.21)
 project(dread-plugin LANGUAGES CXX)
-
+set(CMAKE_CXX_STANDARD_INCLUDE_DIRECTORIES ${CMAKE_CXX_IMPLICIT_INCLUDE_DIRECTORIES})
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
@@ -21,6 +21,8 @@ qt_add_qml_module(dread-plugin
   PLUGIN_TARGET dread-native
   OUTPUT_DIRECTORY "${MODULE_OUT}"
   SOURCES
+    src/files/fileentry.hpp
+    src/files/directorylister.hpp src/files/directorylister.cpp
     src/files/directorymodel.hpp src/files/directorymodel.cpp
 )
 
