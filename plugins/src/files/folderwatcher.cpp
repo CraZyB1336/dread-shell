@@ -24,7 +24,7 @@ FolderWatcher::~FolderWatcher() { if (folderNotifyInstance >= 0) ::close(folderN
 bool FolderWatcher::watch(const QString& path) {
   stop();
   if (folderNotifyInstance < 0 ) return false;
-  folderNotifyInstance = inotify_add_watch(folderNotifyInstance, QFile::encodeName(path).constData(), watchMask);
+  folderWatch = inotify_add_watch(folderNotifyInstance, QFile::encodeName(path).constData(), watchMask);
   return folderWatch >= 0;
 }
 

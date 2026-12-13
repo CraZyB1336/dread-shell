@@ -29,16 +29,21 @@ namespace DirectoryLister {
       entry.isHidden = info.isHidden();
       return entry;
     }
-
+    
     QString folderError(const QString& path) {
       const QFileInfo info(path);
       if (!info.exists()) return QStringLiteral("This folder doesn't exist.");
-      if (!info.isDir()) return QStringLiteral("This is not a folder");
+      if (!info.isDir()) return QStringLiteral("This is not a folder.");
       if (!info.isReadable() || !info.isExecutable()) return QStringLiteral("Permission not granted to open this folder.");
       return {};
     }
   } // namespace
 
+  /**
+   * Creates a DirectoryLister::Result consisting of all entries (including hidden) within a folder.
+   *
+   * @returns DirectoryLister::Result; empty on error, or all the entries in the path.
+   */
   Result listEntries(const QString &path) {
     Result result;
     result.error = folderError(path);
@@ -52,8 +57,14 @@ namespace DirectoryLister {
     return result;
   }
 
+  /**
+   * Checks only a select set of names within a path, and creates file entries of them if they exist.
+   *
+   * @returns DirectoryLister::Result of the select names within a path, or empty when names is empty.
+   */
   Result checkEntries(const QString &path, const QStringList &names) {
     Result result;
+    if (names.isEmpty()) return {};
     const QMimeDatabase mimeDb;
     const QDir dir(path);
     for (const QString& name: names) {

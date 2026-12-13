@@ -48,6 +48,8 @@ class DirectoryModel : public QAbstractListModel {
     int count()           const { return int(modelEntries.size()); }
     bool loading()        const { return modelLoading; }
   
+    Q_INVOKABLE void refresh();
+
   signals:
     void pathChanged();
     void errorChanged();
@@ -56,6 +58,14 @@ class DirectoryModel : public QAbstractListModel {
 
   private:
     void load();
+
+    void onFilesChanged(const QSet<QString>& names);
+    void onFolderChanged();
+    void scheduleLive();
+    void startLive();
+    void applyChanges(std::vector<FileEntry> newEntries, const QSet<QString>* scope);
+    int insertPosition(const FileEntry& entry) const;
+
     void setError(const QString& error);
     void setLoading(bool loading);
     static QString normalizePath(const QString& path);
@@ -64,6 +74,13 @@ class DirectoryModel : public QAbstractListModel {
     QString modelError;
     std::vector<FileEntry> modelEntries;
 
-    bool modelLoading;
+    bool modelLoading = false;
+    bool modelLoadingPending = false;
     quint64 modelGeneration = 0;
+
+    FolderWatcher modelWatcher;
+    QSet<QString> modelChangedNames;
+    bool modelFullPending = false;
+    bool modelLiveBusy = false;
+    QTimer modelThrottle;
 };
