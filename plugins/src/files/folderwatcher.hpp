@@ -24,7 +24,7 @@ class FolderWatcher : public QObject {
   private:
     void readEvents();
 
-    int folderNotifyInstance = -1;
+    int folderFd = -1;
     int folderWatch = -1;
     QSocketNotifier* folderNotifier = nullptr;
 };

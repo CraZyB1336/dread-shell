@@ -58,6 +58,7 @@ class DirectoryModel : public QAbstractListModel {
 
   private:
     void load();
+    void ensureWatching();
 
     void onFilesChanged(const QSet<QString>& names);
     void onFolderChanged();

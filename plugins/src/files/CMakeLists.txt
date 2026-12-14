@@ -6,6 +6,7 @@ qt_add_qml_module(dread-directory
   SOURCES
     fileentry.hpp
     folderwatcher.hpp folderwatcher.cpp
+    filesort.hpp filesort.cpp
     directorylister.hpp directorylister.cpp
     directorymodel.hpp directorymodel.cpp
 )

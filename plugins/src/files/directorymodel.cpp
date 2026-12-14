@@ -135,7 +135,7 @@ void DirectoryModel::load() {
     endResetModel();
 
     setError(result.error);
-    if (!modelWatcher.isWatching() && result.error.isEmpty()) modelWatcher.watch(modelPath);
+    if (result.error.isEmpty()) ensureWatching();
     setLoading(false);
     if (count() != before) emit countChanged();
 
@@ -143,6 +143,11 @@ void DirectoryModel::load() {
   });
 
   watcher->setFuture(QtConcurrent::run(&DirectoryLister::listEntries, modelPath));
+}
+
+void DirectoryModel::ensureWatching() {
+  if (modelWatcher.isWatching()) return;
+  if (!modelWatcher.watch(modelPath)) qWarning("Live updating is unavailable for %s", qPrintable(modelPath));
 }
 
 /**
@@ -199,7 +204,7 @@ void DirectoryModel::startLive() {
       if (full) {
         setError(result.error);
         applyChanges(std::move(result.entries), nullptr);
-        if (!modelWatcher.isWatching() && result.error.isEmpty()) modelWatcher.watch(modelPath);
+        if (result.error.isEmpty()) ensureWatching();
       } else applyChanges(std::move(result.entries), &names);
     }
     scheduleLive();
