@@ -1,5 +1,5 @@
 {
-  description = "dots";
+  description = "Dread-shell: a Quickshell desktop shell";
 
   inputs.nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
 
@@ -12,7 +12,7 @@
       packages = forAllSystems (pkgs: rec {
         plugin = pkgs.callPackage ./nix/plugin.nix { };
         shell = pkgs.callPackage ./nix/shell.nix {
-          dots-native = plugin;
+          dread-plugin = plugin;
           shellPath = "${self}/quickshell/shell";
         };
         default = shell;

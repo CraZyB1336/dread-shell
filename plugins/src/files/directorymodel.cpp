@@ -143,7 +143,7 @@ void DirectoryModel::refresh() {
  */
 int DirectoryModel::indexOfName(const QString& name) const {
   for (std::size_t i = 0; i < modelEntries.size(); i++) {
-    if (QString::compare(modelEntries[i].name, name) == 0) return i;
+    if (QString::compare(modelEntries[i].name, name) == 0) return int(i);
   }
   return -1;
 }

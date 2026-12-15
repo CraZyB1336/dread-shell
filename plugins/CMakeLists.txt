@@ -18,6 +18,5 @@ set(QML_OUT "${CMAKE_BINARY_DIR}/qml")
 
 # Subdirectories
 add_subdirectory(src/files) # Directory
-# TODO: tests
 
 install(DIRECTORY "${QML_OUT}/Dread" DESTINATION "${INSTALL_QMLDIR}")
