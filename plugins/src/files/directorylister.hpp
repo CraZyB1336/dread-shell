@@ -1,6 +1,7 @@
 #pragma once
 
 #include "fileentry.hpp"
+#include "filesort.hpp"
 #include <vector>
 
 namespace DirectoryLister {
@@ -9,6 +10,6 @@ namespace DirectoryLister {
     QString error;
   };
 
-  Result listEntries(const QString& path);
+  Result listEntries(const QString& path, const FileSort::Options& sort);
   Result checkEntries(const QString& path, const QStringList& names);
 } // namespace DirectoryLister

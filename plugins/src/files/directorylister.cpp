@@ -44,7 +44,7 @@ namespace DirectoryLister {
    *
    * @returns DirectoryLister::Result; empty on error, or all the entries in the path.
    */
-  Result listEntries(const QString &path) {
+  Result listEntries(const QString &path, const FileSort::Options& sort) {
     Result result;
     result.error = folderError(path);
     if (!result.error.isEmpty()) return result;
@@ -54,6 +54,8 @@ namespace DirectoryLister {
     for (const auto& dirEntry: QDirListing(path, flags)) {
       result.entries.push_back(makeEntry(dirEntry, mimeDb));
     }
+    
+    FileSort::sort(result.entries, sort);
     return result;
   }
 

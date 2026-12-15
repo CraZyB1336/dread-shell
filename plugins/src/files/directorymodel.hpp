@@ -2,6 +2,7 @@
 
 #include "fileentry.hpp"
 #include "folderwatcher.hpp"
+#include "filesort.hpp"
 #include <QAbstractListModel>
 #include <QSet>
 #include <QTimer>
@@ -20,6 +21,11 @@ class DirectoryModel : public QAbstractListModel {
 
   // Status properties
   Q_PROPERTY(bool loading READ loading NOTIFY loadingChanged)
+
+  // Sorting properties
+  Q_PROPERTY(FileSort::Key sortKey READ sortKey WRITE setSortKey NOTIFY sortKeyChanged)
+  Q_PROPERTY(bool sortDescending READ sortDescending WRITE setSortDescending NOTIFY sortDescendingChanged)
+  Q_PROPERTY(bool foldersFirst READ foldersFirst WRITE setFoldersFirst NOTIFY foldersFirstChanged)
 
   public:
     enum Role {
@@ -41,20 +47,28 @@ class DirectoryModel : public QAbstractListModel {
     QVariant data(const QModelIndex& index, int role) const override;
     QHash<int, QByteArray> roleNames() const override;
 
-    // Getters                                                        // Setters
-    QString path()        const { return modelPath; }                 void setPath(const QString& path);
-    QString parentPath()  const;
-    QString error()       const { return modelError; }
-    int count()           const { return int(modelEntries.size()); }
-    bool loading()        const { return modelLoading; }
+    // Getters                                                              // Setters
+    QString path()          const { return modelPath; }                     void setPath(const QString& path);
+    QString parentPath()    const;
+    QString error()         const { return modelError; }
+    int count()             const { return int(modelEntries.size()); }
+    bool loading()          const { return modelLoading; }
+    FileSort::Key sortKey() const { return modelSortOptions.key; }          void setSortKey(FileSort::Key key);
+    bool sortDescending()   const { return modelSortOptions.descending; }   void setSortDescending(bool descending);
+    bool foldersFirst()     const { return modelSortOptions.foldersFirst; } void setFoldersFirst(bool foldersFirst);
   
     Q_INVOKABLE void refresh();
+    Q_INVOKABLE int indexOfName(const QString& name) const;
 
   signals:
     void pathChanged();
     void errorChanged();
     void countChanged();
     void loadingChanged();
+    void loaded();
+    void sortKeyChanged();
+    void sortDescendingChanged();
+    void foldersFirstChanged();
 
   private:
     void load();
@@ -70,6 +84,10 @@ class DirectoryModel : public QAbstractListModel {
     void setError(const QString& error);
     void setLoading(bool loading);
     static QString normalizePath(const QString& path);
+
+    void resort();
+    void applyFull(std::vector<FileEntry> entries);
+    void updateRow(int row, FileEntry newEntry);
     
     QString modelPath;
     QString modelError;
@@ -84,4 +102,8 @@ class DirectoryModel : public QAbstractListModel {
     bool modelFullPending = false;
     bool modelLiveBusy = false;
     QTimer modelThrottle;
+
+    FileSort::Options modelSortOptions;
+    QCollator modelCollator = FileSort::makeCollator();
+    bool modelListing = false;
 };

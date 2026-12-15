@@ -9,6 +9,7 @@
 namespace {
   constexpr int throttleMs = 200;
   constexpr qsizetype maxChangedNames = 256;
+  constexpr qsizetype maxMoves = 64;
 } // namespace
 
 /**
@@ -95,6 +96,39 @@ QString DirectoryModel::parentPath() const {
 }
 
 /**
+ * Setter for the sort key sorting option.
+ * Emits a sortKeyChanged() signal if key is different.
+ */
+void DirectoryModel::setSortKey(FileSort::Key key) {
+  if (modelSortOptions.key == key) return;
+  modelSortOptions.key = key;
+  emit sortKeyChanged();
+  resort();
+}
+
+/**
+ * Setter for the descending sorting option.
+ * Emits a sortDescendingChanged() signal if descending is different.
+ */
+void DirectoryModel::setSortDescending(bool descending) {
+  if (modelSortOptions.descending == descending) return;
+  modelSortOptions.descending = descending;
+  emit sortDescendingChanged();
+  resort();
+}
+
+/**
+ * Setter for the folders first sorting option.
+ * Emits a folderFirstChanged() signal if foldersFirst is different.
+ */
+void DirectoryModel::setFoldersFirst(bool foldersFirst) {
+  if (modelSortOptions.foldersFirst == foldersFirst) return;
+  modelSortOptions.foldersFirst = foldersFirst;
+  emit foldersFirstChanged();
+  resort();
+}
+
+/**
  * Manual reload invocation.
  * Calls startLive() instead of waiting for the throttle interval.
  */
@@ -102,6 +136,16 @@ void DirectoryModel::refresh() {
   modelFullPending = true;
   modelThrottle.stop();
   startLive();
+}
+
+/**
+ * Finds the index of the given file name.
+ */
+int DirectoryModel::indexOfName(const QString& name) const {
+  for (std::size_t i = 0; i < modelEntries.size(); i++) {
+    if (QString::compare(modelEntries[i].name, name) == 0) return i;
+  }
+  return -1;
 }
 
 // Private Functions
@@ -119,6 +163,7 @@ void DirectoryModel::load() {
 
   const quint64 generation = ++modelGeneration;
   modelLoadingPending = true;
+  modelListing = true;
   setLoading(true);
 
   using Watcher = QFutureWatcher<DirectoryLister::Result>;
@@ -127,6 +172,7 @@ void DirectoryModel::load() {
     watcher->deleteLater();
     if (generation != modelGeneration) return;
     modelLoadingPending = false;
+    modelListing = false;
     DirectoryLister::Result result = watcher->future().takeResult();
 
     const int before = count();
@@ -138,11 +184,12 @@ void DirectoryModel::load() {
     if (result.error.isEmpty()) ensureWatching();
     setLoading(false);
     if (count() != before) emit countChanged();
+    emit loaded();
 
     scheduleLive();
   });
 
-  watcher->setFuture(QtConcurrent::run(&DirectoryLister::listEntries, modelPath));
+  watcher->setFuture(QtConcurrent::run(&DirectoryLister::listEntries, modelPath, modelSortOptions));
 }
 
 void DirectoryModel::ensureWatching() {
@@ -193,9 +240,10 @@ void DirectoryModel::startLive() {
   modelLiveBusy = true;
   const quint64 generation = modelGeneration;
 
+  const QString path = modelPath;
   using Watcher = QFutureWatcher<DirectoryLister::Result>;
   auto* watcher = new Watcher(this);
-  connect(watcher, &Watcher::finished, this, [this, watcher, generation, full, names] {
+  connect(watcher, &Watcher::finished, this, [this, watcher, generation, full, names, path] {
     watcher->deleteLater();
     modelLiveBusy = false;
 
@@ -206,12 +254,15 @@ void DirectoryModel::startLive() {
         applyChanges(std::move(result.entries), nullptr);
         if (result.error.isEmpty()) ensureWatching();
       } else applyChanges(std::move(result.entries), &names);
+    } else if (path == modelPath) {
+      if (full) modelFullPending = true;
+      else modelChangedNames.unite(names);
     }
     scheduleLive();
   });
 
-  watcher->setFuture(full ? QtConcurrent::run(&DirectoryLister::listEntries, modelPath) : 
-                            QtConcurrent::run(DirectoryLister::checkEntries, modelPath, QStringList(names.cbegin(), names.cend())));
+  watcher->setFuture(full ? QtConcurrent::run(&DirectoryLister::listEntries, modelPath, modelSortOptions) : 
+                            QtConcurrent::run(&DirectoryLister::checkEntries, modelPath, QStringList(names.cbegin(), names.cend())));
 }
 
 /**
@@ -225,6 +276,7 @@ void DirectoryModel::applyChanges(std::vector<FileEntry> newEntries, const QSet<
   for (size_t i = 0; i < newEntries.size(); ++i) newEntriesByName.insert(newEntries[i].name, i);
 
   QSet<QString> keptEntries;
+  QList<QString> moving;
   for (int row = count() - 1; row >= 0; --row) {
     FileEntry& current = modelEntries[size_t(row)];
     if (scope && !scope->contains(current.name)) continue;
@@ -236,11 +288,32 @@ void DirectoryModel::applyChanges(std::vector<FileEntry> newEntries, const QSet<
       endRemoveRows();
       continue;
     }
-    if (current != newEntries[*found]) {
-      current = newEntries[*found];
-      emit dataChanged(index(row), index(row));
-    }
     keptEntries.insert(current.name);
+    const FileEntry& updated = newEntries[*found];
+    if (current == updated) continue;
+    if (FileSort::affectsOrder(current, updated, modelSortOptions)) moving.append(current.name);
+    else updateRow(row, updated);
+  }
+
+  if (moving.size() > maxMoves) {
+    const QSet<QString> movingSet(moving.cbegin(), moving.cend());
+    std::vector<FileEntry> merged = modelEntries;
+    for (FileEntry& entry: merged) {
+      if (movingSet.contains(entry.name)) entry = newEntries[newEntriesByName.value(entry.name)];
+    }
+    for (FileEntry& entry: newEntries) {
+      if (!keptEntries.contains(entry.name)) merged.push_back(std::move(entry));
+    }
+    FileSort::sort(merged, modelSortOptions);
+    beginResetModel();
+    modelEntries = std::move(merged);
+    endResetModel();
+    if (count() != before) emit countChanged();
+    emit loaded();
+    return;
+  }
+  for (const QString& name: moving) {
+    updateRow(indexOfName(name), newEntries[newEntriesByName.value(name)]);
   }
 
   for (FileEntry& entry: newEntries) {
@@ -254,10 +327,11 @@ void DirectoryModel::applyChanges(std::vector<FileEntry> newEntries, const QSet<
   if (count() != before) emit countChanged();
 }
 
-/**
- * Inserts a file entry in terms of sorting.
- */
-int DirectoryModel::insertPosition(const FileEntry&) const { return count(); }
+int DirectoryModel::insertPosition(const FileEntry& entry) const {
+  const FileSort::Comparator comparator(modelSortOptions, modelCollator);
+  const auto it = std::lower_bound(modelEntries.begin(), modelEntries.end(), entry, comparator);
+  return int(it - modelEntries.begin());
+}
 
 void DirectoryModel::setError(const QString& error) {
   if (error == modelError) return;
@@ -277,4 +351,65 @@ QString DirectoryModel::normalizePath(const QString& input) {
   else if (path == QLatin1String("~") || path.startsWith(QLatin1String("~/"))) path = QDir::homePath() + path.mid(1);
   if (path.isEmpty()) return QDir::homePath();
   return QDir::cleanPath(QDir::home().absoluteFilePath(path));
+}
+
+void DirectoryModel::resort() {
+  if (modelListing) {
+    load();
+    return;
+  }
+  const quint64 generation = ++modelGeneration;
+  modelLoadingPending = true;
+  
+  using Watcher = QFutureWatcher<std::vector<FileEntry>>;
+  auto* watcher = new Watcher(this);
+  connect(watcher, &Watcher::finished, this, [this, watcher, generation] {
+    watcher->deleteLater();
+    if (generation != modelGeneration) return;
+    modelLoadingPending = false;
+
+    applyFull(watcher->future().takeResult());
+    emit loaded();
+    scheduleLive();
+  });
+
+  watcher->setFuture(QtConcurrent::run([entries = modelEntries, sort = modelSortOptions]() mutable {
+    FileSort::sort(entries, sort);
+    return entries;
+  }));
+}
+
+void DirectoryModel::applyFull(std::vector<FileEntry> entries) {
+  const int before = count();
+  beginResetModel();
+  modelEntries = std::move(entries);
+  endResetModel();
+  if (count() != before) emit countChanged();
+}
+
+void DirectoryModel::updateRow(int row, FileEntry newEntry) {
+  const FileSort::Comparator comparator(modelSortOptions, modelCollator);
+
+  const bool afterPrevious = row == 0 || comparator(modelEntries[size_t(row - 1)], newEntry);
+  const bool beforeNext = row + 1 >= count() || comparator(newEntry, modelEntries[size_t(row + 1)]);
+
+  if (afterPrevious && beforeNext) {
+    modelEntries[size_t(row)] = std::move(newEntry);
+    emit dataChanged(index(row), index(row));
+    return;
+  }
+
+  const auto begin = modelEntries.begin();
+  const auto target = afterPrevious 
+                      ? std::lower_bound(begin + row + 1, modelEntries.end(), newEntry, comparator)
+                      : std::lower_bound(begin, begin + row, newEntry, comparator);
+  const int destination = int(target - begin);
+
+  beginMoveRows({}, row, row, {}, destination);
+  modelEntries.erase(begin + row);
+  const int newRow = destination > row ? destination - 1 : destination;
+  modelEntries.insert(modelEntries.begin() + newRow, std::move(newEntry));
+  endMoveRows();
+
+  emit dataChanged(index(newRow), index(newRow));
 }
