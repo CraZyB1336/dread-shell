@@ -21,7 +21,7 @@ in
     };
 
     greeter = {
-      enable = lib.mkEnableOption;
+      enable = lib.mkEnableOption "the Dread-shell login screen";
 
       greeterPath = lib.mkOption {
         type = lib.types.str;
