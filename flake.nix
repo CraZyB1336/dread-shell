@@ -15,6 +15,12 @@
           dread-plugin = plugin;
           shellPath = "${self}/quickshell/shell";
         };
+        greeter = pkgs.callPackage ./nix/greeter.nix {
+          hyprlandPackage = pkgs.hyprland;
+          greeterPath = "${self}/quickshell/greeter/greeter.qml";
+          hyprlandConfig = "${self}/hypr/greeter.lua";
+          sessionCommand = "Hyprland";
+        };
         default = shell;
       });
 
