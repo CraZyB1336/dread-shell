@@ -30,7 +30,6 @@ hl.bind("XF86AudioLowerVolume", hl.dsp.global("quickshell:volumeDown"), { locked
 hl.bind("XF86AudioMute", hl.dsp.global("quickshell:volumeMute"), { locked = true;  })
 
 -- Windows
-hl.bind("SUPER + O", hl.dsp.window.tag({ tag = "opaque" }))
 hl.bind("SUPER + P", hl.dsp.window.pseudo())
 
 -- Window + Mouse Interaction

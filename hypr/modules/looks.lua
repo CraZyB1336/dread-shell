@@ -14,12 +14,5 @@ hl.config({
 	general = {
 		gaps_out = 12,
 	},
-	decoration = {
-		shadow = {
-			enabled = true,
-			range = 16,
-			color = 0xe6000000,
-		}
-	},
 	["general.resize_on_border"] = true,
 })
