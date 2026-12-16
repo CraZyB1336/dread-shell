@@ -61,7 +61,7 @@ in
       };
 
       configDir = lib.mkOption {
-        type. = lib.types.str;
+        type = lib.types.str;
         default = "${self}/hypr";
         example = "/home/your_username/dots/hypr";
         description = "Folder where ~/.config/hypr points to.";
