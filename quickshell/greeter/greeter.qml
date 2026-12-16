@@ -15,6 +15,8 @@ ShellRoot {
       id: sessionSurface
       color: '#000000'
 
+      Background {}
+
       Content {}
     }
   }

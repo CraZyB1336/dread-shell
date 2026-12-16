@@ -30,12 +30,9 @@ Rectangle {
     anchors.fill: parent
     anchors.leftMargin: 16
     anchors.rightMargin: 16
-    anchors.topMargin: 4
-    anchors.bottomMargin: 4
 
     verticalAlignment: TextInput.AlignVCenter
     color: "#ffffff"
-    selectionColor: '#410a0a'
     selectedTextColor: "#ffffff"
     font.family: "Noto Sans"
     font.pixelSize: root.fontPixelSize

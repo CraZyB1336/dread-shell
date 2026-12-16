@@ -16,6 +16,7 @@ Singleton {
   property bool error: false
   property bool busy: false
   property bool lock: true
+  property bool hiddenPassword: true
 
   signal rejected()
 

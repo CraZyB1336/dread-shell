@@ -35,7 +35,7 @@ Item {
 
         Text {
           anchors.verticalCenter: parent.verticalCenter
-          color: "white"
+          color: "#ffffff"
           text: Qt.formatDateTime(clock.date, "hh")
           font.family: "Instrument Serif"
           font.pixelSize: 180
@@ -43,7 +43,7 @@ Item {
 
         Text {
           anchors.verticalCenter: parent.verticalCenter
-          color: "white"
+          color: "#ffffff"
           text: ":"
           font.family: "Instrument Serif"
           font.pixelSize: 120
@@ -51,7 +51,7 @@ Item {
 
         Text {
           anchors.verticalCenter: parent.verticalCenter
-          color: "white"
+          color: "#ffffff"
           text: Qt.formatDateTime(clock.date, "mm")
           font.family: "Instrument Serif"
           font.pixelSize: 180
@@ -66,7 +66,7 @@ Item {
         Text {
           id: dateText
           Layout.alignment: Qt.AlignVCenter
-          color: "white"
+          color: "#ffffff"
           text: Qt.formatDateTime(clock.date, "dd. MMM yyyy")
           font.family: "Instrument Serif"
           font.pixelSize: 26
@@ -83,11 +83,16 @@ Item {
 
         Text {
           Layout.alignment: Qt.AlignVCenter
-          color: "white"
+          color: "#ffffff"
           text: UPower.displayDevice.isLaptopBattery ? `${UPower.displayDevice.percentage * 100}%` : "100%"
           font.family: "Instrument Serif"
           font.pixelSize: 26
         }
+      }
+
+      Item {
+        implicitWidth: 1
+        implicitHeight: 12
       }
 
       StyledField {
@@ -101,19 +106,23 @@ Item {
         implicitWidth: 340
         implicitHeight: 40
 
-        onSubmitted: text => {
+        enabled: !Auth.busy
+
+        onTextChanged: {
+          Auth.username = text;
+        }
+
+        onSubmitted: (text) => {
           Auth.username = text;
           passwordField.grabFocus();
         }
       }
 
-      Item {implicitHeight: 16; width: 16}
-
       StyledField {
         id: passwordField
 
         anchors.horizontalCenter: parent.horizontalCenter
-        password: true
+        password: Auth.hiddenPassword
         placeholder: "Password"
         fontPixelSize: 16
         
@@ -121,11 +130,46 @@ Item {
         implicitHeight: 40
 
         textFocus: !Auth.loginMode;
+        enabled: !Auth.busy
 
-        onSubmitted: text => {
+        onSubmitted: (text) => {
           if (!Auth.loginMode)
             Auth.username = userField.text;
           Auth.authenticate(text);
+        }
+
+        Text {
+          anchors.horizontalCenter: parent.horizontalCenter
+          anchors.top: parent.bottom
+          anchors.topMargin: 8
+          color: "#ffffff"
+          text: Auth.message
+          font.family: "Noto Sans"
+          font.pixelSize: 20
+        }
+
+        Rectangle {
+          anchors.verticalCenter: parent.verticalCenter
+          anchors.right: parent.right
+          anchors.rightMargin: 16
+          implicitWidth: 16
+          implicitHeight: 16
+          color: "transparent"
+
+          border.width: 1
+          border.color: Auth.busy ? "#5e5e5e" : "#ffffff"
+
+          Rectangle {
+            anchors.centerIn: parent
+            implicitHeight: 12
+            implicitWidth: 12
+            color: Auth.hiddenPassword ? "transparent" : Auth.busy ? "#5e5e5e" : "#ffffff"
+          }
+
+          MouseArea {
+            anchors.fill: parent
+            onClicked: Auth.hiddenPassword = !Auth.hiddenPassword
+          }
         }
       }
     }
