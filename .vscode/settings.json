@@ -1,0 +1,13 @@
+{
+  "clangd.path": "clangd",
+  "clangd.arguments": [
+    "--query-driver=/nix/store/*/bin/*",
+    "--header-insertion=never"
+  ],
+  "cmake.sourceDirectory": "/home/crazyb/Projects/dread-shell/plugins",
+  "Lua.misc.executablePath": "lua-language-server",
+  "Lua.workspace.library": [
+    "/usr/share/hypr/stubs"
+  ],
+  "qt-qml.qmlls.customExePath": "${workspaceFolder}/.direnv/qmlls",
+}

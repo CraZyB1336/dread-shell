@@ -17,43 +17,37 @@ in
     package = lib.mkOption {
       type = lib.types.package;
       readOnly = true;
-      description = "The Dread-shell launcher";
+      description = "Dread-shell launcher";
     };
 
     greeter = {
-      enable = lib.mkEnableOption "the Dread-shell login screen";
+      enable = lib.mkEnableOption "Dread-shell login";
 
       greeterPath = lib.mkOption {
         type = lib.types.str;
         default = "${self}/quickshell/greeter/greeter.qml";
         example = "/home/your_username/dots/quickshell/greeter/greeter.qml";
-        description = "The login screen.";
+        description = "Dread-shell login screen.";
       };
 
       hyprlandConfig = lib.mkOption {
         type = lib.types.str;
         default = "${self}/hypr/greeter.lua";
         example = "/home/your_username/dots/hypr/greeter.lua";
-        description = "The bare Hyprland config used as the login screen background.";
-      };
-
-      sessionCommand = lib.mkOption {
-        type = lib.types.str;
-        default = "Hyprland";
-        description = "The command greetd runs once the login screen authenticates you.";
+        description = "A bare Hyprland config for the login screen.";
       };
 
       hyprlandPackage = lib.mkOption {
         type = lib.types.package;
         default = config.programs.hyprland.package;
         defaultText = lib.literalExpression "config.programs.hyprland.package";
-        description = "The Hyprland used for the login screen background.";
+        description = "The Hyprland package for the login screen.";
       };
 
       package = lib.mkOption {
         type = lib.types.package;
         readOnly = true;
-        description = "The login/lock screen launcher (`dread-login`, `dread-login-session`)";
+        description = "Dread-shell login/lock screen launcher.";
       };
     };
   };
@@ -66,12 +60,10 @@ in
       };
 
       programs.dread.greeter.package = pkgs.callPackage ./greeter.nix {
-        inherit (cfg.greeter) greeterPath hyprlandConfig sessionCommand hyprlandPackage;
+        inherit (cfg.greeter) greeterPath hyprlandConfig hyprlandPackage;
       };
 
       environment.systemPackages = [ cfg.package cfg.greeter.package ];
-
-      # The lock half of the login screen authenticates against this.
       security.pam.services.dread-lock = { };
     }
 
@@ -81,8 +73,6 @@ in
         settings.default_session.command =
           lib.getExe' cfg.greeter.package "dread-login-session";
       };
-
-      # Hyprland needs the seat's gpu and input devices as the greeter user.
       users.users.greeter.extraGroups = [ "video" "input" ];
     })
   ]);

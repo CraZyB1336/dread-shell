@@ -1,0 +1,11 @@
+{
+  "configurations": [
+    {
+      "name": "Dread",
+      "compileCommands": "${workspaceFolder}/plugins/build/compile_commands.json",
+      "cppStandard": "c++20",
+      "intelliSenseMode": "linux-gcc-x64"
+    }
+  ],
+  "version": 4
+}

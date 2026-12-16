@@ -1,13 +1,14 @@
 { lib, stdenv, cmake, ninja, qt6 }:
-stdenv.mkDerivation {
+stdenv.mkDerivation { # nixpkgs standard package builder
   pname = "dread-plugin";
   version = "0.1.0";
 
-  # Drop the local dev build tree and clangd index; a stale CMakeCache.txt in
-  # plugins/build breaks configurePhase when the source is copied verbatim.
+  # Cleans the source with a custom filter.
   src = lib.cleanSourceWith {
     name = "dread-plugin-source";
-    src = lib.cleanSource ../plugins;
+    src = lib.cleanSource ../plugins; # finds the plugins folder. Removes .git, backups, and swap files and prob more idk.
+
+    # Two parameter function. BasenameOf takes the last name of a path.
     filter = path: type:
       let base = baseNameOf (toString path); in
       !(type == "directory" && (base == "build" || base == ".cache"));
