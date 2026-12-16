@@ -50,6 +50,23 @@ in
         description = "Dread-shell login/lock screen launcher.";
       };
     };
+
+    hypr = {
+      symlinkConfig = lib.mkEnableOption "Symlink Dread's Hyprland config";
+
+      user = lib.mkOption {
+        type = lib.types.str;
+        example = "your_username";
+        description = "Must define a user for who to link the hyprland config with.";
+      };
+
+      configDir = lib.mkOption {
+        type. = lib.types.str;
+        default = "${self}/hypr";
+        example = "/home/your_username/dots/hypr";
+        description = "Folder where ~/.config/hypr points to.";
+      };
+    };
   };
 
   config = lib.mkIf cfg.enable (lib.mkMerge [
@@ -75,5 +92,29 @@ in
       };
       users.users.greeter.extraGroups = [ "video" "input" ];
     })
+
+    (lib.mkIf cfg.hypr.linkConfig (
+      let
+        user = cfg.hypr.user;
+        home = config.users.users.${user}.home;
+        runuser = "${pkgs.util-linux}/bin/runuser -u ${lib.escapeShellArg user} --";
+      in
+      {
+        system.activationScripts.dread-hypr-config = {
+          deps = [ "users" ];
+          text = ''
+            link=${lib.escapeShellArg "${home}/.config/hypr"}
+            target=${lib.escapeShellArg cfg.hypr.configDir}
+
+            if [ -e "$link" ] && [ ! -L "$link" ]; then
+              echo "dread: $link exists and is not a symlink, leaving it alone" >&2
+            else
+              ${runuser} ${pkgs.coreutils}/bin/mkdir -p ${lib.escapeShellArg "${home}/.config"}
+              ${runuser} ${pkgs.coreutils}/bin/ln -sfn "$target" "$link"
+            fi
+          '';
+        };
+      }
+    ))
   ]);
 }

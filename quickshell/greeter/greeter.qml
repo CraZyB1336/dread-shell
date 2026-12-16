@@ -1,17 +1,3 @@
-// The Dread login screen.
-//
-// One file, two modes, selected with DREAD_LOGIN_MODE:
-//
-//   login (default)  Runs as the `greeter` user under greetd, on top of a bare
-//                    Hyprland session (hypr/greeter.lua) which provides the
-//                    background. Authenticates through the greetd protocol and
-//                    hands the session over once greetd is happy.
-//   lock             Runs inside the live session as an ext-session-lock
-//                    surface and authenticates through PAM (/etc/pam.d/dread-lock).
-//
-// Everything below is shared between the two; only the window type and the
-// authentication backend differ.
-
 pragma ComponentBehavior: Bound
 
 import QtQuick
@@ -24,6 +10,43 @@ import Quickshell.Services.Pam
 ShellRoot {
   id: root
 
+  readonly property bool loginMode: Greetd.available
+
+  property string message: ""
+  property bool error: false
+  property bool busy: false
+
+  // Greetd
+  readonly property list<string> command: ["start-hyprland"]
+  Connections {
+    target: Greetd
+    enabled: root.loginMode
+
+    function onAuthMessage(message: string, error: bool, responseRequired: bool, echoResponse: bool): void {
+      
+    }
+
+    function onAuthFailure(message: string) {
+
+    }
+
+    function onError(error: string) {
+
+    }
+
+    function onReadyToLaunch() {
+      root.message = "Welcome";
+      Greetd.launch(root.command, [], false);
+    }
+
+    function onLaunched() {
+      Hyprland.dispatch("exit");
+    }
+  }
+
+
+
+
   readonly property bool lockMode: Quickshell.env("DREAD_LOGIN_MODE") === "lock"
 
   // What greetd should start once we are authenticated.
@@ -34,10 +57,6 @@ ShellRoot {
     || Quickshell.env("USER")
     || Quickshell.env("LOGNAME")
     || ""
-
-  property string message: ""
-  property bool error: false
-  property bool busy: false
 
   // Held between submitting the form and the backend asking for it.
   property string pendingResponse: ""
