@@ -82,6 +82,8 @@ in
 
       environment.systemPackages = [ cfg.package cfg.greeter.package ];
       security.pam.services.dread-lock = { };
+
+      fonts.packages = [ (pkgs.callPackage ./fonts.nix { }) ];
     }
 
     (lib.mkIf cfg.greeter.enable {

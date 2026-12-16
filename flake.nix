@@ -24,6 +24,7 @@
           hyprlandConfig = "${self}/hypr/greeter.lua";
           sessionCommand = "Hyprland";
         };
+        fonts = pkgs.callPackage ./nix/fonts.nix { };
         default = shell;
       });
 
