@@ -12,7 +12,11 @@ let
     name = "dread-login-session";
     runtimeInputs = [ hyprlandPackage login ];
     text = ''
-      exec start-hyprland --config ${lib.escapeShellArg hyprlandConfig}
+      # Everything after `--` goes to Hyprland. Without the separator
+      # start-hyprland silently swallows `--config`, Hyprland falls back to
+      # $HOME/.config/hypr for the greeter user (/var/empty), fails to generate
+      # a default config there and exits -> greetd restart loop.
+      exec start-hyprland -- --config ${lib.escapeShellArg hyprlandConfig}
     '';
   };
 in

@@ -22,7 +22,6 @@
           hyprlandPackage = pkgs.hyprland;
           greeterPath = "${self}/quickshell/greeter/greeter.qml";
           hyprlandConfig = "${self}/hypr/greeter.lua";
-          sessionCommand = "Hyprland";
         };
         fonts = pkgs.callPackage ./nix/fonts.nix { };
         default = shell;
