@@ -9,7 +9,7 @@ import Quickshell.Services.Pam
 Singleton {
   id: root
   readonly property bool loginMode: Greetd.available
-  readonly property string username: Quickshell.env("USER") || Quickshell.env("LOGNAME") || ""
+  property string username: Quickshell.env("USER") || Quickshell.env("LOGNAME") || ""
 
   property string passwordRespond: ""
   property string message: ""
@@ -102,6 +102,7 @@ Singleton {
         case PamResult.Success:
           root.passwordRespond = "";
           root.lock = false;
+          Qt.quit();
           break;
         default: break;
       };

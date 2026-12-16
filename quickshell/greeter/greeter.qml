@@ -7,19 +7,13 @@ import qs
 ShellRoot {
   id: root
 
-  Connections {
-    target: Quickshell
-
-    function onLastWindowClosed() { Qt.quit(); }
-  }
-
   WlSessionLock {
     id: sessionLock
     locked: Auth.lock
 
     WlSessionLockSurface {
       id: sessionSurface
-      color: 'transparent'
+      color: '#000000'
 
       Content {}
     }
