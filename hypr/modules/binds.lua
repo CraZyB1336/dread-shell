@@ -9,7 +9,8 @@ hl.bind("SUPER + SHIFT + M", hl.dsp.exec_cmd("command -v hyprshutdown >/dev/null
 hl.bind("SUPER + BAR", hl.dsp.exec_cmd("pkill quickshell || dread-shell"))
 
 -- Lock screen: the login screen again, this time authenticating through PAM.
-hl.bind("SUPER + L", hl.dsp.exec_cmd("dread-login --lock"))
+-- hl.bind("SUPER + L", hl.dsp.exec_cmd("dread-login --lock"))
+hl.bind("SUPER + L", hl.dsp.exec_cmd("qs --no-duplicate -p ~/Projects/dread-shell/quickshell/greeter/greeter.qml"))
 
 -- Applications
 hl.bind("SUPER + Q", hl.dsp.exec_cmd("kitty")) -- Kitty Terminal

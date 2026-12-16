@@ -1,362 +1,218 @@
-pragma ComponentBehavior: Bound
-
 import QtQuick
 import Quickshell
-import Quickshell.Hyprland
 import Quickshell.Wayland
-import Quickshell.Services.Greetd
-import Quickshell.Services.Pam
+
+import qs
 
 ShellRoot {
   id: root
 
-  readonly property bool loginMode: Greetd.available
-
-  property string message: ""
-  property bool error: false
-  property bool busy: false
-
-  // Greetd
-  readonly property list<string> command: ["start-hyprland"]
-  Connections {
-    target: Greetd
-    enabled: root.loginMode
-
-    function onAuthMessage(message: string, error: bool, responseRequired: bool, echoResponse: bool): void {
-      
-    }
-
-    function onAuthFailure(message: string) {
-
-    }
-
-    function onError(error: string) {
-
-    }
-
-    function onReadyToLaunch() {
-      root.message = "Welcome";
-      Greetd.launch(root.command, [], false);
-    }
-
-    function onLaunched() {
-      Hyprland.dispatch("exit");
-    }
-  }
-
-
-
-
-  readonly property bool lockMode: Quickshell.env("DREAD_LOGIN_MODE") === "lock"
-
-  // What greetd should start once we are authenticated.
-  readonly property string sessionCommand: Quickshell.env("DREAD_LOGIN_SESSION") || "Hyprland"
-
-  // Who we log in / unlock as. In lock mode this is always the session owner.
-  property string username: Quickshell.env("DREAD_LOGIN_USER")
-    || Quickshell.env("USER")
-    || Quickshell.env("LOGNAME")
-    || ""
-
-  // Held between submitting the form and the backend asking for it.
-  property string pendingResponse: ""
-
-  // Emitted on a failed attempt so every surface can clear its password field.
-  signal rejected()
-
-  function authenticate(password: string) {
-    if (root.busy || password.length === 0)
-      return;
-
-    root.pendingResponse = password;
-    root.busy = true;
-    root.error = false;
-    root.message = "Authenticating…";
-
-    if (root.lockMode) {
-      pam.start();
-    } else if (!Greetd.available) {
-      root.fail("greetd is not available");
-    } else {
-      Greetd.createSession(root.username);
-    }
-  }
-
-  function fail(reason: string) {
-    root.pendingResponse = "";
-    root.busy = false;
-    root.error = true;
-    root.message = reason || "Authentication failed";
-
-    if (!root.lockMode && Greetd.state !== GreetdState.Inactive)
-      Greetd.cancelSession();
-
-    root.rejected();
-  }
-
-  // ---------------------------------------------------------------- backends
-
-  Connections {
-    target: Greetd
-    enabled: !root.lockMode
-
-    function onAuthMessage(message: string, error: bool, responseRequired: bool, echoResponse: bool) {
-      if (responseRequired) {
-        Greetd.respond(root.pendingResponse);
-      } else {
-        root.message = message;
-        root.error = error;
-      }
-    }
-
-    function onAuthFailure(message: string) {
-      root.fail(message);
-    }
-
-    function onReadyToLaunch() {
-      root.message = "Starting session…";
-      Greetd.launch([root.sessionCommand], [], false);
-    }
-
-    // greetd only starts the session once the greeter is gone, so tear down the
-    // bare Hyprland we are sitting on.
-    function onLaunched() {
-      Hyprland.dispatch("exit");
-    }
-
-    function onError(error: string) {
-      root.fail(error);
-    }
-  }
-
-  PamContext {
-    id: pam
-
-    config: "dread-lock"
-    user: root.username
-
-    onPamMessage: {
-      if (pam.responseRequired) {
-        pam.respond(root.pendingResponse);
-      } else if (pam.message !== "") {
-        root.message = pam.message;
-        root.error = pam.messageIsError;
-      }
-    }
-
-    onCompleted: result => {
-      if (result === PamResult.Success) {
-        root.pendingResponse = "";
-        // Unlock first and quit from onLastWindowClosed below; exiting before
-        // the compositor has processed the unlock leaves the session locked.
-        lock.locked = false;
-      } else if (result === PamResult.MaxTries) {
-        root.fail("Too many attempts");
-      } else {
-        root.fail("Incorrect password");
-      }
-    }
-
-    onError: error => root.fail(PamError.toString(error))
-  }
-
-  // Unlocking destroys the lock surfaces; that is our cue to go away.
   Connections {
     target: Quickshell
 
-    function onLastWindowClosed() {
-      Qt.quit();
-    }
+    function onLastWindowClosed() { Qt.quit(); }
   }
 
-  // ---------------------------------------------------------------- windows
-
-  // Login: a fullscreen overlay layer over the bare Hyprland background.
-  Variants {
-    model: root.lockMode ? [] : Quickshell.screens
-
-    // qmllint disable uncreatable-type
-    PanelWindow {
-    // qmllint enable uncreatable-type
-      required property var modelData
-
-      screen: modelData
-      color: "transparent"
-      WlrLayershell.layer: WlrLayer.Overlay
-      WlrLayershell.namespace: "dread:login"
-      WlrLayershell.keyboardFocus: WlrKeyboardFocus.Exclusive
-
-      anchors {
-        top: true
-        bottom: true
-        left: true
-        right: true
-      }
-
-      LoginPanel {
-        anchors.fill: parent
-      }
-    }
-  }
-
-  // Lock: the same panel, on a session lock surface per screen.
   WlSessionLock {
-    id: lock
-
-    locked: root.lockMode
+    id: sessionLock
+    locked: Auth.lock
 
     WlSessionLockSurface {
-      color: "transparent"
+      id: sessionSurface
+      color: 'transparent'
 
-      LoginPanel {
-        anchors.fill: parent
-      }
+      Content {}
     }
   }
 
-  // ------------------------------------------------------------------- views
+  // // ---------------------------------------------------------------- windows
 
-  SystemClock {
-    id: clock
+  // // Login: a fullscreen overlay layer over the bare Hyprland background.
+  // Variants {
+  //   model: root.lockMode ? [] : Quickshell.screens
 
-    precision: SystemClock.Minutes
-  }
+  //   // qmllint disable uncreatable-type
+  //   PanelWindow {
+  //   // qmllint enable uncreatable-type
+  //     required property var modelData
 
-  component Field: Rectangle {
-    id: field
+  //     screen: modelData
+  //     color: "transparent"
+  //     WlrLayershell.layer: WlrLayer.Overlay
+  //     WlrLayershell.namespace: "dread:login"
+  //     WlrLayershell.keyboardFocus: WlrKeyboardFocus.Exclusive
 
-    property alias text: input.text
-    property bool password: false
-    property string placeholder: ""
+  //     anchors {
+  //       top: true
+  //       bottom: true
+  //       left: true
+  //       right: true
+  //     }
 
-    signal submitted(string text)
+  //     LoginPanel {
+  //       anchors.fill: parent
+  //     }
+  //   }
+  // }
 
-    function grabFocus() {
-      input.forceActiveFocus();
-    }
+  // // Lock: the same panel, on a session lock surface per screen.
+  // WlSessionLock {
+  //   id: lock
 
-    implicitWidth: 280
-    implicitHeight: 40
-    radius: 8
-    color: "#1a1a1a"
-    border.width: 1
-    border.color: input.activeFocus ? "#351010" : "#2a2a2a"
+  //   locked: root.lockMode
 
-    TextInput {
-      id: input
+  //   WlSessionLockSurface {
+  //     color: "transparent"
 
-      anchors.fill: parent
-      anchors.leftMargin: 12
-      anchors.rightMargin: 12
+  //     LoginPanel {
+  //       anchors.fill: parent
+  //     }
+  //   }
+  // }
 
-      verticalAlignment: TextInput.AlignVCenter
-      color: "#f0f0f0"
-      selectionColor: "#351010"
-      selectedTextColor: "#ffffff"
-      font.pixelSize: 15
-      clip: true
-      enabled: !root.busy
-      echoMode: field.password ? TextInput.Password : TextInput.Normal
-      passwordCharacter: "•"
+  // // ------------------------------------------------------------------- views
 
-      onAccepted: field.submitted(input.text)
+  // SystemClock {
+  //   id: clock
 
-      Text {
-        anchors.verticalCenter: parent.verticalCenter
-        visible: input.text.length === 0
-        text: field.placeholder
-        color: "#6a6a6a"
-        font: input.font
-      }
-    }
-  }
+  //   precision: SystemClock.Minutes
+  // }
 
-  component LoginPanel: Item {
-    Rectangle {
-      anchors.fill: parent
-      // Lock mode has to hide the desktop; login mode lets the bare Hyprland
-      // background show through.
-      color: root.lockMode ? "#f2000000" : "#80000000"
-    }
+  // component Field: Rectangle {
+  //   id: field
 
-    Column {
-      anchors.centerIn: parent
-      spacing: 6
+  //   property alias text: input.text
+  //   property bool password: false
+  //   property string placeholder: ""
 
-      Text {
-        anchors.horizontalCenter: parent.horizontalCenter
-        text: Qt.formatDateTime(clock.date, "HH:mm")
-        color: "#f0f0f0"
-        font.pixelSize: 72
-        font.weight: Font.Light
-      }
+  //   signal submitted(string text)
 
-      Text {
-        anchors.horizontalCenter: parent.horizontalCenter
-        bottomPadding: 24
-        text: Qt.formatDateTime(clock.date, "dddd d MMMM")
-        color: "#9a9a9a"
-        font.pixelSize: 16
-      }
+  //   function grabFocus() {
+  //     input.forceActiveFocus();
+  //   }
 
-      Field {
-        id: userField
+  //   implicitWidth: 280
+  //   implicitHeight: 40
+  //   radius: 8
+  //   color: "#1a1a1a"
+  //   border.width: 1
+  //   border.color: input.activeFocus ? "#351010" : "#2a2a2a"
 
-        anchors.horizontalCenter: parent.horizontalCenter
-        visible: !root.lockMode
-        placeholder: "Username"
-        text: root.username
+  //   TextInput {
+  //     id: input
 
-        onSubmitted: text => {
-          root.username = text;
-          passwordField.grabFocus();
-        }
-      }
+  //     anchors.fill: parent
+  //     anchors.leftMargin: 12
+  //     anchors.rightMargin: 12
 
-      Text {
-        anchors.horizontalCenter: parent.horizontalCenter
-        visible: root.lockMode
-        bottomPadding: 6
-        text: root.username
-        color: "#f0f0f0"
-        font.pixelSize: 18
-      }
+  //     verticalAlignment: TextInput.AlignVCenter
+  //     color: "#f0f0f0"
+  //     selectionColor: "#351010"
+  //     selectedTextColor: "#ffffff"
+  //     font.pixelSize: 15
+  //     clip: true
+  //     enabled: !root.busy
+  //     echoMode: field.password ? TextInput.Password : TextInput.Normal
+  //     passwordCharacter: "•"
 
-      Field {
-        id: passwordField
+  //     onAccepted: field.submitted(input.text)
 
-        anchors.horizontalCenter: parent.horizontalCenter
-        password: true
-        placeholder: "Password"
+  //     Text {
+  //       anchors.verticalCenter: parent.verticalCenter
+  //       visible: input.text.length === 0
+  //       text: field.placeholder
+  //       color: "#6a6a6a"
+  //       font: input.font
+  //     }
+  //   }
+  // }
 
-        onSubmitted: text => {
-          if (!root.lockMode)
-            root.username = userField.text;
-          root.authenticate(text);
-        }
-      }
+  // component LoginPanel: Item {
+  //   Rectangle {
+  //     anchors.fill: parent
+  //     // Lock mode has to hide the desktop; login mode lets the bare Hyprland
+  //     // background show through.
+  //     color: root.lockMode ? "#f2000000" : "#80000000"
+  //   }
 
-      Text {
-        anchors.horizontalCenter: parent.horizontalCenter
-        topPadding: 6
-        width: passwordField.width
-        horizontalAlignment: Text.AlignHCenter
-        wrapMode: Text.WordWrap
-        text: root.message
-        color: root.error ? "#e06060" : "#9a9a9a"
-        font.pixelSize: 13
-      }
-    }
+  //   Column {
+  //     anchors.centerIn: parent
+  //     spacing: 6
 
-    Connections {
-      target: root
+  //     Text {
+  //       anchors.horizontalCenter: parent.horizontalCenter
+  //       text: Qt.formatDateTime(clock.date, "HH:mm")
+  //       color: "#f0f0f0"
+  //       font.pixelSize: 72
+  //       font.weight: Font.Light
+  //     }
 
-      function onRejected() {
-        passwordField.text = "";
-        passwordField.grabFocus();
-      }
-    }
+  //     Text {
+  //       anchors.horizontalCenter: parent.horizontalCenter
+  //       bottomPadding: 24
+  //       text: Qt.formatDateTime(clock.date, "dddd d MMMM")
+  //       color: "#9a9a9a"
+  //       font.pixelSize: 16
+  //     }
 
-    Component.onCompleted: passwordField.grabFocus()
-  }
+  //     Field {
+  //       id: userField
+
+  //       anchors.horizontalCenter: parent.horizontalCenter
+  //       visible: !root.lockMode
+  //       placeholder: "Username"
+  //       text: root.username
+
+  //       onSubmitted: text => {
+  //         root.username = text;
+  //         passwordField.grabFocus();
+  //       }
+  //     }
+
+  //     Text {
+  //       anchors.horizontalCenter: parent.horizontalCenter
+  //       visible: root.lockMode
+  //       bottomPadding: 6
+  //       text: root.username
+  //       color: "#f0f0f0"
+  //       font.pixelSize: 18
+  //     }
+
+  //     Field {
+  //       id: passwordField
+
+  //       anchors.horizontalCenter: parent.horizontalCenter
+  //       password: true
+  //       placeholder: "Password"
+
+  //       onSubmitted: text => {
+  //         if (!root.lockMode)
+  //           root.username = userField.text;
+  //         root.authenticate(text);
+  //       }
+  //     }
+
+  //     Text {
+  //       anchors.horizontalCenter: parent.horizontalCenter
+  //       topPadding: 6
+  //       width: passwordField.width
+  //       horizontalAlignment: Text.AlignHCenter
+  //       wrapMode: Text.WordWrap
+  //       text: root.message
+  //       color: root.error ? "#e06060" : "#9a9a9a"
+  //       font.pixelSize: 13
+  //     }
+  //   }
+
+  //   Connections {
+  //     target: root
+
+  //     function onRejected() {
+  //       passwordField.text = "";
+  //       passwordField.grabFocus();
+  //     }
+  //   }
+
+  //   Component.onCompleted: passwordField.grabFocus()
+  // }
 }
