@@ -93,7 +93,7 @@ in
       users.users.greeter.extraGroups = [ "video" "input" ];
     })
 
-    (lib.mkIf cfg.hypr.linkConfig (
+    (lib.mkIf cfg.hypr.symlinkConfig (
       let
         user = cfg.hypr.user;
         home = config.users.users.${user}.home;
