@@ -1,12 +1,16 @@
 import QtQuick
-import Quickshell
-import Quickshell.Wayland
 
-// qmllint disable uncreatable-type
-PanelWindow {
-// qmllint enable uncreatable-type
+import qs.components.containers
+
+
+Item {
   id: root
 
-  implicitWidth: 300;
-  implicitHeight: 400;
+  readonly property ContentContainer container: background
+
+  ContentContainer {
+    id: background
+    anchors.fill: parent
+  }
+
 }

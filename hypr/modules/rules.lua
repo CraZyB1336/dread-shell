@@ -1,6 +1,6 @@
 -- Layerrules
 hl.layer_rule({
-    match = { namespace = "^(shell:wifi-menu|shell:bar|shell:popup|shell:notificationPopup)$" },
+    match = { namespace = "^(dread-*)$" },
     no_anim = true,
 })
 
@@ -8,7 +8,7 @@ hl.layer_rule({
 hl.window_rule({
     match = { class = ".*" },
     border_size = 1,
-    border_color = "rgb(255,255,255)",
+    border_color = "rgba(ffffff5e)",
     opacity = "1.0 0.8",
 })
 

@@ -12,7 +12,7 @@ hl.config({
 		focus_on_activate = true,
 	},
 	general = {
-		gaps_out = 12,
+		gaps_out = 8,
 	},
 	["general.resize_on_border"] = true,
 })
