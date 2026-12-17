@@ -37,7 +37,7 @@ Variants {
       sourceComponent: Image {
         anchors.fill: parent
 
-        source: "file://home/crazyb/Projects/dread-shell/assets/wallpaper/default_wallpaper.jpg" // temporary
+        source: "file://home/crazyb/Projects/dread-shell/assets/wallpaper/default_wallpaper.png" // temporary
         fillMode: Image.PreserveAspectCrop
 
         asynchronous: true

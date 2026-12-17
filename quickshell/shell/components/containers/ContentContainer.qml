@@ -7,13 +7,13 @@ Rectangle {
   id: root
 
   color: "#cc000000"
+  border.width: 1
+  border.color: '#656565'
 
-  property color borderColor: '#a9a9a9' // TODO change to config
+  property color borderColor: '#656565' // TODO change to config
   property int borderInsetX: 8
   property int borderInsetY: 6
   property int padding: 4
-  property int decorSize: 4
-  property int decorMargin: -1
 
   readonly property Region blurRegion: Region {
     item: root
@@ -34,25 +34,6 @@ Rectangle {
     color: "transparent"
     border.width: 1
     border.color: root.borderColor
-
-    Repeater {
-      model: 4
-
-      Rectangle {
-        required property int index
-        readonly property bool isRight: index % 2 === 1
-        readonly property bool isBottom: index >= 2
-
-        width: root.decorSize
-        height: root.decorSize
-        x: isRight ? borderWrapper.width - width - root.decorMargin : root.decorMargin
-        y: isBottom ? borderWrapper.height - height - root.decorMargin : root.decorMargin
-
-        rotation: 45
-        antialiasing: true
-        color: root.borderColor
-      }
-    }
 
     Item {
       id: contentArea

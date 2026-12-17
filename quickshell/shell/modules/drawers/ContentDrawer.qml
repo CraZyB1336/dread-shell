@@ -38,8 +38,6 @@ BlankWindow {
     anchors.top: parent.top
     anchors.left: parent.left
     anchors.right: parent.right
-    // anchors.topMargin: 8
-    // anchors.horizontalCenter: parent.horizontalCenter
     implicitHeight: root.innerHeight
     implicitWidth: root.innerWidth
   }
