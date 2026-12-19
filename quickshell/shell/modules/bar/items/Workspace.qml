@@ -16,8 +16,8 @@ Rectangle {
   readonly property int workspaceId: index + 1
   property bool greyScaleIcons: false
 
-  readonly property color calculatedColor: Qt.rgba(1.0, 1.0, 1.0, root.distance)
-  readonly property bool iconsSurpassWidth: icons.implicitWidth > root.implicitWidth;
+  readonly property color calculatedColor: Qt.rgba(1.0, 1.0, 1.0, root.distance) // change color values to config
+  readonly property bool iconsSurpassWidth: icons.implicitWidth > (root.implicitWidth);
 
 
   implicitWidth: 24
@@ -69,7 +69,7 @@ Rectangle {
     visible: root.iconsSurpassWidth
     anchors.centerIn: parent
     color: root.isSelected ? "#000000" : "#ffffff" // TODO change to config
-    font.pixelSize: 12
+    font.pixelSize: 10
     text: `+${root.iconPaths.length}`
   }
 }

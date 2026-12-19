@@ -1,4 +1,5 @@
 import QtQuick
+import Quickshell.Widgets
 
 import qs.components.containers
 import qs.modules.bar.items
@@ -12,8 +13,27 @@ Item {
     id: background
     anchors.fill: parent
 
-    Workspaces {
+    Row {
+      anchors.left: parent.left
       anchors.verticalCenter: parent.verticalCenter
+
+      spacing: 16 // TODO CHANGE TO CONFIG
+
+      IconImage {
+        source: "file://home/crazyb/Projects/dread-shell/assets/icons/logo_small.svg"
+        implicitSize: 28
+      }
+
+      Workspaces {
+        anchors.verticalCenter: parent.verticalCenter
+      }
+    }
+
+    Row {
+      anchors.right: parent.right
+      anchors.verticalCenter: parent.verticalCenter
+
+      Clock {}
     }
   }
 }

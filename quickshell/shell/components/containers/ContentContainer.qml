@@ -6,14 +6,14 @@ import Quickshell
 Rectangle {
   id: root
 
-  color: "#cc000000"
+  color: "#cc000000" // TODO change to config
   border.width: 1
-  border.color: '#656565'
+  border.color: '#656565' // TODO change to config
 
-  property color borderColor: '#656565' // TODO change to config
   property int borderInsetX: 8
   property int borderInsetY: 6
-  property int padding: 4
+  property int paddingX: 12
+  property int paddingY: 12
 
   readonly property Region blurRegion: Region {
     item: root
@@ -23,22 +23,12 @@ Rectangle {
   default property alias content: contentArea.data
   readonly property alias contentItem: contentArea
 
-  Rectangle {
-    id: borderWrapper
+  Item {
+    id: contentArea
     anchors.fill: parent
-    anchors.leftMargin: root.borderInsetX
-    anchors.rightMargin: root.borderInsetX
-    anchors.topMargin: root.borderInsetY
-    anchors.bottomMargin: root.borderInsetY
-
-    color: "transparent"
-    border.width: 1
-    border.color: root.borderColor
-
-    Item {
-      id: contentArea
-      anchors.fill: parent
-      anchors.margins: borderWrapper.border.width + root.padding
-    }
+    anchors.leftMargin: root.paddingX
+    anchors.rightMargin: root.paddingX
+    anchors.topMargin: root.paddingY
+    anchors.bottomMargin: root.paddingY
   }
 }
