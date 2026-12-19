@@ -6,6 +6,8 @@ import QtQuick
 Item {
   id: root
 
+  anchors.verticalCenter: parent.verticalCenter
+
   default property Component content
   property bool asynchronous: false
 

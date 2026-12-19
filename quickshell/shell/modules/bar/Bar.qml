@@ -17,7 +17,7 @@ Item {
       anchors.left: parent.left
       anchors.verticalCenter: parent.verticalCenter
 
-      spacing: 16 // TODO CHANGE TO CONFIG
+      spacing: 12 // TODO CHANGE TO CONFIG
 
       IconImage {
         source: "file://home/crazyb/Projects/dread-shell/assets/icons/logo_small.svg"
@@ -32,6 +32,9 @@ Item {
     Row {
       anchors.right: parent.right
       anchors.verticalCenter: parent.verticalCenter
+      spacing: 12
+
+      Battery {}
 
       Clock {}
     }

@@ -9,8 +9,8 @@ ItemWrapper {
   id: root
 
   Item {
-    implicitWidth: 36
-    implicitHeight: 32
+    implicitWidth: 52
+    implicitHeight: 20
 
     StyledHeader {
       id: clockText
