@@ -29,7 +29,7 @@ Rectangle {
 
   Row {
     id: icons
-    spacing: 1
+    spacing: -4
     visible: !root.iconsSurpassWidth
 
     anchors.centerIn: parent
@@ -45,7 +45,7 @@ Rectangle {
         implicitHeight: 10
         implicitWidth: 10
 
-        opacity: root.distance + 0.05
+        opacity: 1 - (index * 2) / 10
         z: 100 - index
 
         IconImage {
