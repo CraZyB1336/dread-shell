@@ -20,6 +20,7 @@ Item {
       spacing: 12 // TODO CHANGE TO CONFIG
 
       IconImage {
+        id: icon
         source: "file://home/crazyb/Projects/dread-shell/assets/icons/logo_small.svg"
         implicitSize: 28
       }

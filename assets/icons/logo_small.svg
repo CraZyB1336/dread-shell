@@ -121,23 +121,30 @@
 <path d="M5.80545 6.26784L6.26948 5.8038L6.42416 5.95848L5.96013 6.42251L5.80545 6.26784Z" fill="white"/>
 <path d="M9.05371 9.20674L9.20839 9.05206L9.67243 9.51609L9.51775 9.67077L9.05371 9.20674Z" fill="white"/>
 </g>
-<rect x="13" y="13" width="2" height="2" rx="1" fill="#D9D9D9"/>
-<rect x="13.5" y="2" width="1" height="11" fill="#D9D9D9"/>
-<rect x="22.1338" y="5.1593" width="1" height="11.0028" transform="rotate(45 22.1338 5.1593)" fill="#D9D9D9"/>
-<rect x="15" y="13.5" width="10" height="1" fill="#D9D9D9"/>
-<rect x="19.3203" y="18.6132" width="1" height="6.02401" transform="rotate(135 19.3203 18.6132)" fill="#D9D9D9"/>
-<rect x="13.5" y="15" width="1" height="7" fill="#D9D9D9"/>
+<rect x="13" y="13" width="2" height="2" fill="white"/>
+<rect x="13" y="2" width="2" height="11" fill="white"/>
 <g clip-path="url(#clip1_191_12)">
-<rect x="5.29614" y="23.4108" width="1" height="11.8089" transform="rotate(-135 5.29614 23.4108)" fill="#D9D9D9"/>
+<rect x="21.7781" y="4.80762" width="2" height="11" transform="rotate(45 21.7781 4.80762)" fill="white"/>
 </g>
-<rect x="5" y="13.5" width="8" height="1" fill="#D9D9D9"/>
-<rect x="5.58154" y="6.28857" width="1" height="10.4055" transform="rotate(-45 5.58154 6.28857)" fill="#D9D9D9"/>
+<rect x="15" y="13" width="10" height="2" fill="white"/>
+<rect x="19.7688" y="18.3546" width="2" height="6.15832" transform="rotate(135 19.7688 18.3546)" fill="white"/>
+<rect x="13" y="15" width="2" height="7" fill="white"/>
+<g clip-path="url(#clip2_191_12)">
+<rect x="5.70532" y="23.709" width="2" height="11.7307" transform="rotate(-135 5.70532 23.709)" fill="white"/>
+</g>
+<rect x="4" y="13" width="9" height="2" fill="white"/>
+<rect x="5.27002" y="6.68445" width="2" height="10.3457" transform="rotate(-45 5.27002 6.68445)" fill="white"/>
+<path d="M5.11523 4.51367C3.15764 7.16813 1 14 3 14C1 14 3.15792 20.831 5.11523 23.4854C2.58396 21.1134 1 17.7427 1 14C1 10.2571 2.58367 6.88566 5.11523 4.51367Z" fill="white"/>
+<path d="M4.51416 22.8845C7.16862 24.8421 14.0005 26.9998 14.0005 24.9998C14.0005 26.9998 20.8315 24.8418 23.4858 22.8845C21.1139 25.4158 17.7431 26.9998 14.0005 26.9998C10.2576 26.9998 6.88615 25.4161 4.51416 22.8845Z" fill="white"/>
 </g>
 <defs>
 <clipPath id="clip0_191_12">
 <rect width="28" height="28" fill="white"/>
 </clipPath>
 <clipPath id="clip1_191_12">
+<rect width="28" height="28" fill="white" transform="translate(14 -5.79895) rotate(45)"/>
+</clipPath>
+<clipPath id="clip2_191_12">
 <rect width="28" height="28" fill="white" transform="translate(14 33.799) rotate(-135)"/>
 </clipPath>
 </defs>

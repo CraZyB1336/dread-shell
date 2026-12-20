@@ -17,7 +17,7 @@ BlankWindow {
   readonly property real innerHeight: root.height - 16 // todo change to config
 
   WlrLayershell.exclusionMode: ExclusionMode.Ignore
-  WlrLayershell.layer: WlrLayer.Overlay
+  WlrLayershell.layer: WlrLayer.Top
 
   anchors {
     top: true

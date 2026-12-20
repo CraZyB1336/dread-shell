@@ -21,8 +21,10 @@ ItemWrapper {
 
     Rectangle {
       anchors.bottom: parent.bottom
-      implicitWidth: parent.implicitWidth
-      implicitHeight: parent.implicitHeight * UPower.displayDevice.percentage
+      anchors.bottomMargin: 2
+      anchors.horizontalCenter: parent.horizontalCenter
+      implicitWidth: parent.implicitWidth - 4
+      implicitHeight: (parent.implicitHeight - 4) * UPower.displayDevice.percentage
     }
   }
 }

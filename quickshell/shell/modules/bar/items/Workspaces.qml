@@ -1,7 +1,6 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
-import Quickshell
 import Quickshell.Hyprland
 
 Row {
@@ -23,25 +22,7 @@ Row {
       id: workspace
       isSelected: workspaceId === root.focusedId
       distance: 1.0 - (Math.abs(root.focusedId - workspaceId) / (10))
-      iconPaths: {
-        void DesktopEntries.applications;
-
-        const seen = [];
-        const paths = [];
-
-        for (const topLevel of (root.workspaceDataById[workspace.workspaceId]?.toplevels.values ?? [])) {
-          const appId = topLevel.wayland?.appId ?? topLevel.lastIpcObject?.class ?? "";
-          if (appId === "") continue;
-          const entry = DesktopEntries.heuristicLookup(appId);
-          const id = entry?.id ?? appId;
-          if (seen.includes(id)) continue;
-
-          seen.push(id);
-          paths.push(Quickshell.iconPath(entry?.icon ?? appId.toLowerCase(), "application-x-executable"));
-        }
-
-        return paths;
-      }
+      hasApps: root.workspaceDataById[workspace.workspaceId]?.toplevels?.values.length > 0
     }
   }
 }
