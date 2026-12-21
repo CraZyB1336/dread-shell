@@ -14,14 +14,14 @@ Item {
     anchors.fill: parent
     border.width: 0
     
-    Rectangle {
-      implicitHeight: 1
-      implicitWidth: background.width
-      anchors.bottom: parent.bottom
-      anchors.bottomMargin: -background.paddingY - 1
-      x: -background.paddingX
-      color: "#656565"
-    }
+    // Rectangle {
+    //   implicitHeight: 1
+    //   implicitWidth: background.width
+    //   anchors.bottom: parent.bottom
+    //   anchors.bottomMargin: -background.paddingY - 1
+    //   x: -background.paddingX
+    //   color: "#656565"
+    // }
 
     Row {
       anchors.left: parent.left
