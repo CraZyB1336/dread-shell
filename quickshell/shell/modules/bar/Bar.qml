@@ -3,25 +3,17 @@ import Quickshell.Widgets
 
 import qs.components.containers
 import qs.modules.bar.items
+import qs.modules.bar.state
 
 Item {
   id: root
 
+  required property PopoutState popoutState
   readonly property ContentContainer container: background
 
   ContentContainer {
     id: background
     anchors.fill: parent
-    border.width: 0
-    
-    // Rectangle {
-    //   implicitHeight: 1
-    //   implicitWidth: background.width
-    //   anchors.bottom: parent.bottom
-    //   anchors.bottomMargin: -background.paddingY - 1
-    //   x: -background.paddingX
-    //   color: "#656565"
-    // }
 
     Row {
       anchors.left: parent.left
@@ -46,13 +38,13 @@ Item {
       anchors.verticalCenter: parent.verticalCenter
       spacing: 12
 
-      Clock {}
+      Clock { onClicked: root.popoutState.setPopout(popout) }
 
-      Network {}
+      Network { onClicked: root.popoutState.setPopout(popout) }
 
-      Battery {}
+      Battery { onClicked: root.popoutState.setPopout(popout) }
 
-      Power {}
+      Power { onClicked: root.popoutState.setPopout(popout) }
     }
   }
 }

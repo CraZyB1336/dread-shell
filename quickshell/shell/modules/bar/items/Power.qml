@@ -3,6 +3,7 @@ import Quickshell.Widgets
 
 ItemWrapper {
   id: root
+  popout: "power"
 
   IconImage {
     id: icon

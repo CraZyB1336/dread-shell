@@ -6,6 +6,7 @@ import Quickshell.Wayland
 
 import qs.components.containers
 import qs.modules.bar.popouts
+import qs.modules.bar.state
 import qs.modules.bar
 
 BlankWindow {
@@ -13,9 +14,11 @@ BlankWindow {
   name: "content-drawers"
 
   readonly property alias bar: barWrapper
-  readonly property list<Region> blurRegions: [barWrapper.blurRegion, popoutWrapper.blurRegion].filter(r => r !== null)
-  readonly property real innerWidth: root.width - 16 // todo change to config
-  readonly property real innerHeight: root.height - 16 // todo change to config
+  readonly property int barHeight: 42
+  readonly property list<Region> blurRegions: [barWrapper, popouts]
+    .filter(w => w.visible)
+    .map(w => w.blurRegion)
+    .filter(r => r !== null)
 
   WlrLayershell.exclusionMode: ExclusionMode.Ignore
   WlrLayershell.layer: WlrLayer.Top
@@ -27,26 +30,42 @@ BlankWindow {
     left: true
   }
 
-  
+  // qmllint disable  
   BackgroundEffect.blurRegion: Region {
     regions: root.blurRegions
   }
-  mask: Region {}
+  // qmllint enable
+
+  mask: Region {
+    Region { item: barWrapper }
+    Region { item: popouts }
+  }
+
+  PopoutState {
+    id: popoutStateMngr
+    // initial state
+    currentPopout: ""
+    popoutActive: false
+  }
 
   BarWrapper {
     id: barWrapper
     
+    barHeight: root.barHeight
+    popoutState: popoutStateMngr
+
     anchors.top: parent.top
     anchors.left: parent.left
     anchors.right: parent.right
-    implicitHeight: root.innerHeight
-    implicitWidth: root.innerWidth
   }
 
 
   PopoutsWrapper {
-    id: popoutWrapper
-    barHeight: barWrapper.barHeight
+    id: popouts
+
+    barHeight: root.barHeight
+    popoutState: popoutStateMngr
+
     anchors.top: parent.top
     anchors.horizontalCenter: parent.horizontalCenter
   }

@@ -4,6 +4,7 @@ import Quickshell.Services.UPower
 // TODO: add not laptop battery state, and isPowering state
 ItemWrapper {
   id: root
+  popout: "battery"
 
   Rectangle {
     implicitWidth: 12

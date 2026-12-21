@@ -7,6 +7,7 @@ import qs.services
 
 ItemWrapper {
   id: root
+  popout: "clock"
 
   Item {
     implicitWidth: 52 // TODO change to config

@@ -5,6 +5,7 @@ import qs.services
 
 ItemWrapper {
   id: root
+  popout: "network"
 
   IconImage {
     id: icon

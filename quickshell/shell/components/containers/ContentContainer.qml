@@ -7,17 +7,17 @@ Rectangle {
   id: root
 
   color: "#cc000000" // TODO change to config
-  border.width: 1
-  border.color: '#656565' // TODO change to config
 
-  property int borderInsetX: 8
-  property int borderInsetY: 6
   property int paddingX: 12
   property int paddingY: 12
 
   readonly property Region blurRegion: Region {
     item: root
     radius: root.radius
+    bottomLeftRadius: root.bottomLeftRadius
+    bottomRightRadius: root.bottomRightRadius
+    topLeftRadius: root.topLeftRadius
+    topRightRadius: root.topRightRadius
   }
 
   default property alias content: contentArea.data

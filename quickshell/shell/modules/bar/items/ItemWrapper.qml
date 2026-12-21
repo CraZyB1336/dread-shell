@@ -2,19 +2,22 @@ pragma ComponentBehavior: Bound
 
 import QtQuick
 
-// Animations and stuff should be handled here. No visuals
 Item {
   id: root
 
-  anchors.verticalCenter: parent.verticalCenter
-
   default property Component content
-  property bool asynchronous: false
-
+  required property string popout
   readonly property Item item: loader.item as Item
+  property bool asynchronous: false
+  property bool interactable: true
 
+  anchors.verticalCenter: parent.verticalCenter
   implicitWidth: loader.implicitWidth
   implicitHeight: loader.implicitHeight
+
+  opacity: hover.hovered ? 0.5 : 1.0
+
+  signal clicked()
 
   Loader {
     id: loader
@@ -24,5 +27,15 @@ Item {
     active: true
     asynchronous: root.asynchronous
     sourceComponent: root.content
+  }
+
+  HoverHandler {
+    id: hover
+    enabled: loader.loaded && root.interactable
+  }
+
+  TapHandler {
+    id: tap
+    onTapped: root.clicked()
   }
 }

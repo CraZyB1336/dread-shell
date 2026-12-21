@@ -1,10 +1,7 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
-import QtQuick.Effects
 import Quickshell.Widgets
-
-import qs.components
 
 Rectangle {
   id: root

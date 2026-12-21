@@ -17,18 +17,6 @@ Scope {
     exclusiveZone: root.bar.exclusiveZone
   }
 
-  ExclusionZone {
-    anchors.right: true
-  }
-
-  ExclusionZone {
-    anchors.bottom: true
-  }
-
-  ExclusionZone {
-    anchors.left: true
-  }
-
   component ExclusionZone: BlankWindow {
     screen: root.screen
     name: "border-exclusions"
