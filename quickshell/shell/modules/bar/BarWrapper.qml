@@ -6,7 +6,7 @@ import Quickshell
 Item {
   id: root
 
-  readonly property int barHeight: 32
+  readonly property int barHeight: 42
   readonly property int exclusiveZone: root.barHeight
   readonly property Bar bar: content.item as Bar
   readonly property Region blurRegion: bar?.container.blurRegion ?? null

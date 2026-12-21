@@ -19,17 +19,19 @@ Rectangle {
   readonly property color calculatedColor: Qt.rgba(1.0, 1.0, 1.0, root.distance) // change color values to config
 
 
-  implicitWidth: 24
-  implicitHeight: 16
+  implicitWidth: 8
+  implicitHeight: 8
+  radius: 8
 
-  color: isSelected ? root.calculatedColor : "transparent"
-  border.width: 1
+  color: hasApps ? "transparent" : isSelected ? root.calculatedColor : "transparent"
+  border.width: hasApps ? 0 : 1
   border.color: root.calculatedColor
 
   IconImage {
     anchors.centerIn: parent
     visible: root.hasApps
     source: "file://home/crazyb/Projects/dread-shell/assets/icons/app.svg"
-    implicitSize: 10
+    implicitSize: root.isSelected ? 12 : 8
+    opacity: root.distance // TODO change to config
   }
 }

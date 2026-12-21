@@ -9,7 +9,7 @@ ItemWrapper {
   id: root
 
   Item {
-    implicitWidth: 52
+    implicitWidth: 52 // TODO change to config
     implicitHeight: 20
 
     StyledHeader {

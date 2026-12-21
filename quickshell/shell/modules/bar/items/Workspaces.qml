@@ -13,7 +13,7 @@ Row {
     return map;
   }
 
-  spacing: 4
+  spacing: 12
 
   Repeater {
     model: 10
