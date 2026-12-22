@@ -2,17 +2,67 @@ import QtQuick
 import Quickshell.Widgets
 
 import qs.components
+import qs.services
 
-Row {
-  Item {
-    implicitHeight: powerIcon.implicitHeight + 16 * 2
-    implicitWidth: powerIcon.implicitWidth + 32 * 2
+FocusScope {
+  id: root
+
+  implicitHeight: row.implicitHeight
+  implicitWidth: row.implicitWidth + 32
+
+  Row {
+    id: row
+    anchors.centerIn: parent
+    spacing: 32
+
+    IconText {
+      focus: true
+      source: "file://home/crazyb/Projects/dread-shell/assets/icons/logout.svg"
+      text: "LOGOUT"
+      onActivated: Session.request("logout")
+    }
+    
+    IconText {
+      source: "file://home/crazyb/Projects/dread-shell/assets/icons/reboot.svg"
+      text: "REBOOT"
+      onActivated: Session.request("reboot")
+    }
+
+    IconText {
+      source: "file://home/crazyb/Projects/dread-shell/assets/icons/power.svg"
+      text: "POWER OFF"
+      onActivated: Session.request("poweroff")
+    }
+
+    IconText {
+      source: "file://home/crazyb/Projects/dread-shell/assets/icons/lock.svg"
+      text: "LOCK"
+      onActivated: Session.request("lock")
+    }
+  }
+
+  component IconText: Item {
+    id: iconText
+    required property string source
+    required property string text
+    signal activated()
+
+    implicitHeight: 24 + 16 * 2
+    implicitWidth: 24 + 16 * 2
+
+    activeFocusOnTab: true
+
+    Keys.onReturnPressed: activated()
+    Keys.onEnterPressed: activated()
+    Keys.onRightPressed: nextItemInFocusChain(true).forceActiveFocus(Qt.TabFocusReason)
+    Keys.onLeftPressed: nextItemInFocusChain(false).forceActiveFocus(Qt.BacktabFocusReason)
+
+    opacity: focus ? 0.5 : hover.hovered ? 0.5 : 1.0
 
     IconImage {
       anchors.horizontalCenter: parent.horizontalCenter
       anchors.top: parent.top
-      id: powerIcon
-      source: "file://home/crazyb/Projects/dread-shell/assets/icons/power.svg"
+      source: iconText.source
       implicitSize: 24
       mipmap: true
 
@@ -20,31 +70,15 @@ Row {
         anchors.horizontalCenter: parent.horizontalCenter
         anchors.top: parent.bottom
         anchors.topMargin: 12
-        text: "POWER OFF"
+        text: iconText.text
         font.pixelSize: 12
       }
     }
-  }
-   
-  Item {
-    implicitHeight: powerIcon.implicitHeight + 16 * 2
-    implicitWidth: powerIcon.implicitWidth + 32 * 2
 
-    IconImage {
-      anchors.horizontalCenter: parent.horizontalCenter
-      anchors.top: parent.top
-      id: rebootIcon
-      source: "file://home/crazyb/Projects/dread-shell/assets/icons/reboot.svg"
-      implicitSize: 24
-      mipmap: true
+    HoverHandler { id: hover }
 
-      StyledText {
-        anchors.horizontalCenter: parent.horizontalCenter
-        anchors.top: parent.bottom
-        anchors.topMargin: 12
-        text: "REBOOT"
-        font.pixelSize: 12
-      }
+    TapHandler {
+      onTapped: iconText.activated()
     }
   }
 }

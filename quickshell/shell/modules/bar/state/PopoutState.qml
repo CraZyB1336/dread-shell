@@ -5,15 +5,30 @@ QtObject {
   property string currentPopout
   property bool popoutActive
 
+  signal opened()
+  signal closed()
+
   function setPopout(popout: string) {
-    if (popout === currentPopout) {
-      currentPopout = "";
-      popoutActive = false;
+    if (popoutActive && popout === currentPopout) {
+      closePopout();
       return;
     }
 
-    if (popout === "") root.popoutActive = false;
-    else root.popoutActive = true;
-    root.currentPopout = popout;
+    if (popout === "") {
+      currentPopout = popout;
+      closePopout();
+      return;
+    }
+
+    currentPopout = popout;
+    if (!popoutActive) {
+      popoutActive = true;
+      opened();
+    }
+  }
+
+  function closePopout() {
+    popoutActive = false;
+    closed();
   }
 }

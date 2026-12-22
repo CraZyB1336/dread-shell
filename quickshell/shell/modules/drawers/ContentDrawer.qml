@@ -2,6 +2,7 @@ pragma ComponentBehavior: Bound
 
 import QtQuick
 import Quickshell
+import Quickshell.Hyprland
 import Quickshell.Wayland
 
 import qs.components.containers
@@ -41,6 +42,12 @@ BlankWindow {
     Region { item: popouts }
   }
 
+  HyprlandFocusGrab {
+    windows: [root]
+    active: popoutStateMngr.popoutActive
+    onCleared: popoutStateMngr.setPopout("")
+  }
+
   PopoutState {
     id: popoutStateMngr
     // initial state
@@ -62,11 +69,10 @@ BlankWindow {
 
   PopoutsWrapper {
     id: popouts
-
-    barHeight: root.barHeight
     popoutState: popoutStateMngr
 
     anchors.top: parent.top
+    anchors.topMargin: root.barHeight
     anchors.horizontalCenter: parent.horizontalCenter
   }
 }

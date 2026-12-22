@@ -4,30 +4,88 @@ import QtQuick
 import Quickshell
 
 import qs.modules.bar.state
+import qs.components.containers
+import qs.components
 
-Item {
+ContentContainer {
   id: root
-
-  required property int barHeight
-  readonly property Popout popout: content.item as Popout
-  readonly property Region blurRegion: popout?.container.blurRegion ?? null
+  
   required property PopoutState popoutState
+  readonly property Content currentContent: root.contentItem.children.find(c => c.popoutActive) ?? null
 
-  property bool popoutVisible: popoutState.popoutActive
+  property bool activePopout: false
+  property real contentWidth: currentContent ? currentContent.implicitWidth + paddingX * 2 : 0
+  property real contentHeight: currentContent ? currentContent.implicitHeight + paddingY * 2 : 0
+  property bool behaviorAnimate: false
 
-  anchors.topMargin: root.barHeight
-  implicitWidth: popoutVisible ? popout.implicitWidth : 0
-  implicitHeight: popoutVisible ? popout.implicitHeight : 0
+  Keys.onEscapePressed: popoutState.closePopout()
 
-  Loader {
-    id: content
-    active: root.popoutVisible
-
-    anchors.top: parent.top
-    anchors.horizontalCenter: parent.horizontalCenter
-
-    sourceComponent: Popout {
-      popoutState: root.popoutState
+  Connections {
+    target: root.popoutState
+    function onOpened() {
+      root.activePopout = true;
+      openAnim.running = true;
+    }
+    function onClosed() {
+      closeAnim.running = true;
     }
   }
+
+  clip: true
+  bottomRightRadius: 8
+  bottomLeftRadius: 8
+  implicitWidth: activePopout ? contentWidth : 0
+  implicitHeight: activePopout ? contentHeight : 0
+
+  SequentialAnimation {
+    id: openAnim
+    running: false
+
+    Anim {
+      target: root
+      property: "implicitHeight"
+      from: 0
+      to: root.contentHeight
+    }
+
+    ScriptAction {
+      script: root.behaviorAnimate = true
+    }
+  }
+
+  SequentialAnimation {
+    id: closeAnim
+    running: false
+
+    ScriptAction {
+      script: root.behaviorAnimate = false
+    }
+
+    Anim {
+      target: root
+      property: "implicitHeight"
+      from: root.contentHeight
+      to: 0
+    }
+
+    ScriptAction {
+      script: root.activePopout = false
+    }
+  }
+
+  Content {
+    popoutName: "power"
+    sourceComponent: Power {}
+  }
+
+  component Content: Loader {
+    id: content
+
+    required property string popoutName
+    readonly property bool popoutActive: root.popoutState.currentPopout === popoutName
+    
+    anchors.centerIn: parent
+    active: root.activePopout && popoutActive // for now the same, but later on animation change
+    onLoaded: (item as Item)?.forceActiveFocus()
+  } 
 }
