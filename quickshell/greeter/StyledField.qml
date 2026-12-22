@@ -34,7 +34,7 @@ Rectangle {
     verticalAlignment: TextInput.AlignVCenter
     color: "#ffffff"
     selectedTextColor: "#ffffff"
-    font.family: "Noto Sans"
+    font.family: "Satoshi"
     font.pixelSize: root.fontPixelSize
     font.letterSpacing: 4
     clip: true

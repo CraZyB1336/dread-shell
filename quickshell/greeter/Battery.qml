@@ -11,6 +11,8 @@ Rectangle {
   border.width: 1
   border.color: "#ffffff"
 
+  radius: 4
+
   Item {
     anchors.centerIn: parent
     implicitHeight: root.implicitHeight - 6
@@ -20,6 +22,7 @@ Rectangle {
       anchors.bottom: parent.bottom
       implicitHeight: parent.implicitHeight * root.percentage
       implicitWidth: parent.implicitWidth
+      radius: 2
     }
   }
 

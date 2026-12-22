@@ -37,24 +37,24 @@ Item {
           anchors.verticalCenter: parent.verticalCenter
           color: "#ffffff"
           text: Qt.formatDateTime(clock.date, "hh")
-          font.family: "Instrument Serif"
-          font.pixelSize: 180
+          font.family: "Satoshi"
+          font.pixelSize: 150
         }
 
         Text {
           anchors.verticalCenter: parent.verticalCenter
           color: "#ffffff"
           text: ":"
-          font.family: "Instrument Serif"
-          font.pixelSize: 120
+          font.family: "Satoshi"
+          font.pixelSize: 110
         }
 
         Text {
           anchors.verticalCenter: parent.verticalCenter
           color: "#ffffff"
           text: Qt.formatDateTime(clock.date, "mm")
-          font.family: "Instrument Serif"
-          font.pixelSize: 180
+          font.family: "Satoshi"
+          font.pixelSize: 150
         }
       }
 
@@ -68,8 +68,8 @@ Item {
           Layout.alignment: Qt.AlignVCenter
           color: "#ffffff"
           text: Qt.formatDateTime(clock.date, "dd. MMM yyyy")
-          font.family: "Instrument Serif"
-          font.pixelSize: 26
+          font.family: "Satoshi"
+          font.pixelSize: 22
         }
 
         Item {Layout.fillWidth: true}
@@ -85,8 +85,8 @@ Item {
           Layout.alignment: Qt.AlignVCenter
           color: "#ffffff"
           text: UPower.displayDevice.isLaptopBattery ? `${UPower.displayDevice.percentage * 100}%` : "100%"
-          font.family: "Instrument Serif"
-          font.pixelSize: 26
+          font.family: "Satoshi"
+          font.pixelSize: 22
         }
       }
 

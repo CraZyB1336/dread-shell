@@ -10,15 +10,15 @@ ItemWrapper {
   popout: "clock"
 
   Item {
-    implicitWidth: 52 // TODO change to config
+    implicitWidth: 64 // TODO change to config
     implicitHeight: 20
 
-    StyledHeader {
+    StyledText {
       id: clockText
       text: ":"
       anchors.centerIn: parent
 
-      StyledHeader {
+      StyledText {
         id: hour
         text: Time.hourStr
         anchors.right: parent.left
@@ -28,7 +28,7 @@ ItemWrapper {
         font.pixelSize: 20
       }
 
-      StyledHeader {
+      StyledText {
         id: minutes
         text: Time.minuteStr
         anchors.left: parent.right
