@@ -23,6 +23,7 @@ BlankWindow {
 
   WlrLayershell.exclusionMode: ExclusionMode.Ignore
   WlrLayershell.layer: WlrLayer.Top
+  WlrLayershell.keyboardFocus: popoutStateMngr.popoutActive ? WlrKeyboardFocus.OnDemand : WlrKeyboardFocus.None
 
   anchors {
     top: true
@@ -45,7 +46,7 @@ BlankWindow {
   HyprlandFocusGrab {
     windows: [root]
     active: popoutStateMngr.popoutActive
-    onCleared: popoutStateMngr.setPopout("")
+    onCleared: popoutStateMngr.closePopout()
   }
 
   PopoutState {

@@ -19,13 +19,16 @@ Item {
   }
 
   Item {
-    implicitHeight: root.implicitHeight
+    anchors.bottom: parent.bottom
+    implicitHeight: root.implicitHeight * percentage
     implicitWidth: root.implicitWidth
+
+    clip: true
 
     Image {
       anchors.horizontalCenter: parent.horizontalCenter
       anchors.bottom: parent.bottom
-      sourceSize.height: parent.implicitHeight
+      sourceSize.height: root.implicitHeight
       fillMode: Image.PreserveAspectFit
       source: "file://home/crazyb/Projects/dread-shell/assets/icons/battery_percentage.svg"
     }

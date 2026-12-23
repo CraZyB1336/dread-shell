@@ -13,7 +13,7 @@ FocusScope {
 
   anchors.top: parent.top
 
-  implicitHeight: Network.isWifiDevice ? 300 : connectedColumn.implicitHeight
+  implicitHeight: Network.wifiDevice ? 300 : connectedColumn.implicitHeight
   implicitWidth: 280
 
   Component.onCompleted: Network.scannerOn()
@@ -34,17 +34,16 @@ FocusScope {
       spacing: 8
 
       StyledText {
-        text: Network.connected ? `CONNECTED ${Network.isWifiDevice ? "Wi-Fi" : "Ethernet"}` : "NO INTERNET CONNECTION"
+        text: Network.connectedDevice ? `CONNECTED ${Network.connectedDevice.type === QSNetwork.DeviceType.Wifi ? "WI-FI" : "ETHERNET"}` : "NO INTERNET CONNECTION"
         color: '#8e8e8e'
         font.pixelSize: 12
         activeFocusOnTab: false
       }
 
       NetworkItem {
+        modelData: Network.connectedWifiNetwork
         width: connectedColumn.width
-        visible: Network.connected
-        strength: Network.connectedWifiStrength
-        name: Network.connectedWifiName
+        visible: Network.connectedDevice?.type === QSNetwork.DeviceType.Wifi ?? false
         showActions: root.selectedNetwork === `${name}-connected`
         onShowActionRequested: {
           const key = `${name}-connected`;
@@ -55,7 +54,7 @@ FocusScope {
     }
 
     ColumnLayout {
-      visible: Network.isWifiDevice
+      visible: Network.wifiDevice ?? false
       Layout.fillWidth: true
       Layout.fillHeight: true
 
@@ -104,7 +103,7 @@ FocusScope {
         ColumnLayout {
           id: networksColumn
           width: flickable.width
-          spacing: 8
+          spacing: 12
 
           Repeater {
             model: ScriptModel {
@@ -113,10 +112,7 @@ FocusScope {
 
             delegate: NetworkItem {
               required property int index
-              required property QSNetwork.WifiNetwork modelData
 
-              name: modelData?.name ?? ""
-              strength: modelData?.signalStrength ?? 0.0
               showActions: root.selectedNetwork === `${name}-${index}`
 
               Layout.fillWidth: true
@@ -137,8 +133,11 @@ FocusScope {
 
   component NetworkItem: ColumnLayout {
     id: networkColumn
-    required property real strength
-    required property string name
+
+    required property var modelData
+    property real strength: modelData?.signalStrength ?? 0.0
+    property string name: modelData?.name ?? ""
+    property string connState: Network.getNetworkState(modelData?.state ?? QSNetwork.ConnectionState.Unknown)
     property bool showActions
     readonly property Item itemRow: networkItem
 
@@ -183,8 +182,8 @@ FocusScope {
       HoverHandler {
         id: networkItemHover
         onHoveredChanged: {
-          if (hovered) networkItem.forceActiveFocus(true)
-          else networkItem.focus = false
+          if (hovered) networkItem.forceActiveFocus(true);
+          else networkItem.focus = false;
         }
       }
 
@@ -194,22 +193,73 @@ FocusScope {
     }
 
     Item {
+      id: actionsWrapper
       Layout.fillWidth: true
       implicitHeight: networkColumn.showActions ? actions.implicitHeight + 12 : 0
       visible: implicitHeight > 0
       clip: true
 
-      activeFocusOnTab: networkColumn.showActions
+      activeFocusOnTab: false
 
       Behavior on implicitHeight { Anim {} }
 
-      RowLayout {
-        id: actions
-        anchors.top: parent.top
+      property int netState: networkColumn.modelData?.state ?? QSNetwork.ConnectionState.Unknown
+      property bool askPassword: false
 
-        StyledText {
-          text: "Some options be going here bro"
-          font.pixelSize: 12
+      function requestConnection() {
+        if (askPassword) {
+          submitPasswordConnection();
+          return;
+        }
+        if (!networkColumn.modelData) return;
+
+        if (networkColumn.modelData.known) networkColumn.modelData.connect();
+        else if (Network.isWifiOpen(networkColumn.modelData)) networkColumn.modelData.connect(); // Need to provide warning (Modal?)
+        else if (Network.isWifiPsk(networkColumn.modelData)) askPassword = true;
+      }
+
+      function submitPasswordConnection() {
+        networkColumn.modelData.connectWithPsk(passwordField.text);
+      }
+
+      Connections {
+        target: networkColumn.modelData
+        function onConnectionFailed(reason) {
+          
+        }
+      }
+
+      ColumnLayout {
+        id: actions
+        anchors.left: parent.left
+        anchors.right: parent.right      
+        anchors.bottom: parent.bottom
+
+        StyledField {
+          id: passwordField
+          visible: actionsWrapper.askPassword
+          Layout.fillWidth: true
+          placeholder: "Password"
+          fieldText.echoMode: TextInput.Password
+          fieldText.onAccepted: actionsWrapper.submitPasswordConnection()
+        }
+
+        RowLayout {
+          Layout.fillWidth: true
+          Item {
+            Layout.fillWidth: true
+            implicitHeight: 0
+          }
+
+          StyledButton {
+            text: Network.getNetworkState(actionsWrapper.netState)
+            disabled: actionsWrapper.netState === QSNetwork.ConnectionState.Connecting
+                      || actionsWrapper.netState === QSNetwork.ConnectionState.Disconnecting
+
+            onClicked: networkColumn.modelData?.connected 
+                      ? networkColumn.modelData.disconnect()
+                      : actionsWrapper.requestConnection()
+          }
         }
       }
     }

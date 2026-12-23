@@ -79,8 +79,8 @@ FocusScope {
     HoverHandler {
       id: hover
       onHoveredChanged: {
-        if (hovered) iconText.forceActiveFocus(true)
-        else iconText.focus = false
+        if (hovered) iconText.forceActiveFocus(true);
+        else iconText.focus = false;
       }
     }
 

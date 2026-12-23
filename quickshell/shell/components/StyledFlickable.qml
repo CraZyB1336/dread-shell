@@ -18,7 +18,6 @@ Flickable {
     Behavior on opacity { Anim {} }
   }
 
-
   HoverHandler {
     id: hover
   }

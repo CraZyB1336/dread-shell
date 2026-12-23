@@ -6,31 +6,30 @@ import Quickshell.Networking
 Singleton {
   id: root
 
-  // qmllint disable missing-property
-  readonly property var connectedDevice: Networking.devices.values.find(d => d.connected) ?? null
-  // qmllint enable missing-property
+  readonly property var wifiDevice: Networking.devices.values.find(d => d.type === DeviceType.Wifi) ?? null
+  readonly property var wiredDevice: Networking.devices.values.find(d => d.type === DeviceType.Wired) ?? null
 
-  readonly property bool isWifiDevice: connectedDevice ? connectedDevice.type === DeviceType.Wifi : false
-  readonly property bool isWiredDevice: connectedDevice ? connectedDevice.type === DeviceType.Wired : false
-  readonly property bool connected: connectedWifiNetwork || (connectedWiredNetwork?.connected ?? false)
+  readonly property var connectedDevice: {
+    if (wiredDevice && wiredDevice.connected) return wiredDevice;
+    else if (wifiDevice && wifiDevice.connected) return wifiDevice;
+    else return null;
+  }
 
   // Wifi
-  readonly property list<WifiNetwork> wifiNetworks: isWifiDevice ? connectedDevice?.networks.values ?? [] : []
+  readonly property list<WifiNetwork> wifiNetworks: wifiDevice?.networks.values ?? []
   readonly property WifiNetwork connectedWifiNetwork: wifiNetworks.find(n => n.connected) ?? null
-  readonly property string connectedWifiName: connectedWifiNetwork?.name ?? ""
-  readonly property real connectedWifiStrength: connectedWifiNetwork?.signalStrength ?? 0.0
   readonly property var foundWifiNetworks: wifiNetworks.filter(n => !n.connected).sort((a, b) => b.signalStrength - a.signalStrength)
 
   function scannerOn() {
-    if (root.isWifiDevice) connectedDevice.scannerEnabled = true;
+    wifiDevice.scannerEnabled = true;
   }
 
   function scannerOff() {
-    if (root.isWifiDevice) connectedDevice.scannerEnabled = false;
+    wifiDevice.scannerEnabled = false;
   }
 
   // Wired
-  readonly property Network connectedWiredNetwork: isWiredDevice ? connectedDevice.network : null
+  readonly property Network connectedWiredNetwork: wiredDevice?.network ?? null
 
   // TODO change to icon library or whatever it is called
   readonly property list<string> wifiIcons: [
@@ -39,7 +38,25 @@ Singleton {
     "file://home/crazyb/Projects/dread-shell/assets/icons/wifi/wifi_twothird.svg",
     "file://home/crazyb/Projects/dread-shell/assets/icons/wifi/wifi_full.svg"
   ]
-  function getNetworkIcon(strength: real, wifi = true) {
+  function getNetworkIcon(strength: real, wifi = true): string {
     return wifiIcons[Math.min(root.wifiIcons.length - 1, Math.floor(Math.max(0, strength) * root.wifiIcons.length))];
+  }
+
+  function getNetworkState(state: int): string {
+    switch (state) {
+      case ConnectionState.Disconnected: return "Connect";
+      case ConnectionState.Unknown: return "Unknown";
+      case ConnectionState.Connecting: return "Connecting";
+      case ConnectionState.Connected: return "Disconnect";
+      default: return "";
+    }
+  }
+
+  function isWifiOpen(net: var): bool {
+    return [WifiSecurityType.Open, WifiSecurityType.Owe].includes(net?.security);
+  }
+
+  function isWifiPsk(net: var): bool {
+    return [WifiSecurityType.WpaPsk, WifiSecurityType.Wpa2Psk, WifiSecurityType.Sae].includes(net?.security);
   }
 }
