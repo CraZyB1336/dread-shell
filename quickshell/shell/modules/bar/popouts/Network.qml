@@ -103,7 +103,6 @@ FocusScope {
         ColumnLayout {
           id: networksColumn
           width: flickable.width
-          spacing: 12
 
           Repeater {
             model: ScriptModel {
@@ -131,6 +130,7 @@ FocusScope {
     }
   }
 
+  // Big component (Potential TODO: cleanup?)
   component NetworkItem: ColumnLayout {
     id: networkColumn
 
@@ -143,9 +143,11 @@ FocusScope {
 
     signal showActionRequested()
 
+    onShowActionsChanged: actionsWrapper.askPassword = false
+
     Item {
       id: networkItem
-      implicitHeight: networkItemRow.implicitHeight
+      implicitHeight: networkItemRow.implicitHeight + 8 // TODO config tokens whatever
       Layout.fillWidth: true
 
       activeFocusOnTab: true
@@ -154,14 +156,15 @@ FocusScope {
       Keys.onEnterPressed: networkColumn.showActionRequested()
       Keys.onDownPressed: nextItemInFocusChain(true).forceActiveFocus(Qt.TabFocusReason)
       Keys.onUpPressed: nextItemInFocusChain(false).forceActiveFocus(Qt.BacktabFocusReason)
-
-      opacity: activeFocus ? 0.5 : 1.0
-
-      Behavior on opacity { Anim {} }
       
       Row {
         id: networkItemRow
         spacing: 12
+        anchors.verticalCenter: parent.verticalCenter
+        anchors.left: parent.left
+        anchors.right: parent.right
+        anchors.leftMargin: 8
+        anchors.rightMargin: 8
 
         Image {
           id: icon
@@ -185,17 +188,26 @@ FocusScope {
           if (hovered) networkItem.forceActiveFocus(true);
           else networkItem.focus = false;
         }
+        cursorShape: Qt.PointingHandCursor
       }
 
       TapHandler {
         onTapped: networkColumn.showActionRequested()
+      }
+
+      Rectangle {
+        anchors.fill: parent
+        color: networkItem.activeFocus ? '#1affffff' : 'transparent'
+        radius: 4
+
+        Behavior on color { ColorAnim {} }
       }
     }
 
     Item {
       id: actionsWrapper
       Layout.fillWidth: true
-      implicitHeight: networkColumn.showActions ? actions.implicitHeight + 12 : 0
+      implicitHeight: networkColumn.showActions ? actions.implicitHeight : 0
       visible: implicitHeight > 0
       clip: true
 
@@ -225,14 +237,14 @@ FocusScope {
       Connections {
         target: networkColumn.modelData
         function onConnectionFailed(reason) {
-          
+          // TODO
         }
       }
 
       ColumnLayout {
         id: actions
         anchors.left: parent.left
-        anchors.right: parent.right      
+        anchors.right: parent.right
         anchors.bottom: parent.bottom
 
         StyledField {
@@ -259,6 +271,9 @@ FocusScope {
             onClicked: networkColumn.modelData?.connected 
                       ? networkColumn.modelData.disconnect()
                       : actionsWrapper.requestConnection()
+
+            Keys.onDownPressed: nextItemInFocusChain(true).forceActiveFocus(Qt.TabFocusReason)
+            Keys.onUpPressed: nextItemInFocusChain(false).forceActiveFocus(Qt.BacktabFocusReason)
           }
         }
       }

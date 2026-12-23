@@ -32,6 +32,9 @@ Rectangle {
 
   activeFocusOnTab: true
 
+  Behavior on color { ColorAnim {} }
+  Behavior on opacity { Anim {} }
+
   Item {
     id: contentArea
     anchors.fill: parent

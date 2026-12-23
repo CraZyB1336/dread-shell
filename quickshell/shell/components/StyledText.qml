@@ -8,4 +8,6 @@ Text {
   font.letterSpacing: 1
 
   renderType: Text.NativeRendering
+
+  Behavior on color { ColorAnim {} }
 }

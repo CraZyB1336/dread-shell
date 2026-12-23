@@ -15,16 +15,19 @@ Rectangle {
   property string placeholder
   property bool disabled: false
 
-  color: 'transparent'
+  color: fieldText.activeFocus ? '#1affffff' : 'transparent'
 
-  implicitWidth: Math.max(styledField.implicitWidth, placeholderLabel.implicitWidth + paddingX * 2)
-  implicitHeight: Math.max(styledField.implicitHeight, placeholderLabel.implicitHeight + paddingY * 2)
+  implicitWidth: Math.max(fieldText.implicitWidth, placeholderLabel.implicitWidth + paddingX * 2)
+  implicitHeight: Math.max(fieldText.implicitHeight, placeholderLabel.implicitHeight + paddingY * 2)
 
   border.width: 1
-  border.color: styledField.activeFocus ? '#8e8e8e' : '#424242' // TODO change to config
+  border.color: fieldText.activeFocus ? '#8e8e8e' : '#424242' // TODO change to config
   radius: 4
 
   opacity: disabled ? 0.5 : 1.0
+
+  Behavior on color { ColorAnim {} }
+  Behavior on opacity { Anim {} }
 
   Item {
     id: contentArea
