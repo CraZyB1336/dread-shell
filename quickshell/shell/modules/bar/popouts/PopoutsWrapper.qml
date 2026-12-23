@@ -9,6 +9,9 @@ import qs.components
 
 ContentContainer {
   id: root
+
+  paddingX: 20
+  paddingY: 20
   
   required property PopoutState popoutState
   readonly property Content currentContent: root.contentItem.children.find(c => c.popoutActive) ?? null
@@ -76,6 +79,16 @@ ContentContainer {
   Content {
     popoutName: "power"
     sourceComponent: Power {}
+  }
+
+  Content {
+    popoutName: "battery"
+    sourceComponent: Battery {}
+  }
+
+  Content {
+    popoutName: "network"
+    sourceComponent: Network {}
   }
 
   component Content: Loader {

@@ -6,6 +6,7 @@ Singleton {
   id: root
 
   property string pending: ""
+  property bool pendingActive: false
 
   readonly property var actions: ({
     lock: { confirm: false, command: [""] },
@@ -15,13 +16,11 @@ Singleton {
   })
 
   function request(name: string) {
-    if (!Object.hasOwn(actions, name)) return;
-    if (actions[name].confirm) pending = name;
+    if (pendingActive && actions[name].confirm) pending = name;
     else run(name);
   }
 
   function run(name: string) {
-    if (!Object.hasOwn(actions, name)) return;
     Quickshell.execDetached(actions[name].command);
   }
 

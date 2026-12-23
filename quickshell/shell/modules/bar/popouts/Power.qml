@@ -8,7 +8,7 @@ FocusScope {
   id: root
 
   implicitHeight: row.implicitHeight
-  implicitWidth: row.implicitWidth + 32
+  implicitWidth: row.implicitWidth
 
   Row {
     id: row
@@ -16,7 +16,6 @@ FocusScope {
     spacing: 32
 
     IconText {
-      focus: true
       source: "file://home/crazyb/Projects/dread-shell/assets/icons/logout.svg"
       text: "LOGOUT"
       onActivated: Session.request("logout")
@@ -47,8 +46,8 @@ FocusScope {
     required property string text
     signal activated()
 
-    implicitHeight: 24 + 16 * 2
-    implicitWidth: 24 + 16 * 2
+    implicitHeight: 24 + 32
+    implicitWidth: 24 + 32
 
     activeFocusOnTab: true
 
@@ -57,7 +56,9 @@ FocusScope {
     Keys.onRightPressed: nextItemInFocusChain(true).forceActiveFocus(Qt.TabFocusReason)
     Keys.onLeftPressed: nextItemInFocusChain(false).forceActiveFocus(Qt.BacktabFocusReason)
 
-    opacity: focus ? 0.5 : hover.hovered ? 0.5 : 1.0
+    opacity: activeFocus ? 0.5 : 1.0
+
+    Behavior on opacity { Anim {} }
 
     IconImage {
       anchors.horizontalCenter: parent.horizontalCenter
@@ -75,10 +76,16 @@ FocusScope {
       }
     }
 
-    HoverHandler { id: hover }
+    HoverHandler {
+      id: hover
+      onHoveredChanged: {
+        if (hovered) iconText.forceActiveFocus(true)
+        else iconText.focus = false
+      }
+    }
 
     TapHandler {
-      onTapped: iconText.activated()
+      onTapped: { iconText.activated(); }
     }
   }
 }

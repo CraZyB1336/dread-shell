@@ -6,17 +6,31 @@ import Quickshell.Networking
 Singleton {
   id: root
 
-  readonly property NetworkDevice connectedDevice: Networking.devices.values.find(d => d.connected) ?? null
-  readonly property bool connected: root.connectedDevice !== null
-  // qmllint disable unresolved-type
-  readonly property int type: root.connectedDevice?.type ?? DeviceType.None
-  // qmllint enable unresolved-type
-  readonly property bool isWifi: root.type === DeviceType.Wifi
-  readonly property bool isWired: root.type === DeviceType.Wired
-  readonly property string ssid: root.network?.name ?? ""
-  readonly property real strength: root.network?.signalStrength ?? 0
+  // qmllint disable missing-property
+  readonly property var connectedDevice: Networking.devices.values.find(d => d.connected) ?? null
+  // qmllint enable missing-property
 
-  readonly property var network: root.isWifi ? (root.connectedDevice?.networks?.values.find(n => n.connected) ?? null) : null
+  readonly property bool isWifiDevice: connectedDevice ? connectedDevice.type === DeviceType.Wifi : false
+  readonly property bool isWiredDevice: connectedDevice ? connectedDevice.type === DeviceType.Wired : false
+  readonly property bool connected: connectedWifiNetwork || (connectedWiredNetwork?.connected ?? false)
+
+  // Wifi
+  readonly property list<WifiNetwork> wifiNetworks: isWifiDevice ? connectedDevice?.networks.values ?? [] : []
+  readonly property WifiNetwork connectedWifiNetwork: wifiNetworks.find(n => n.connected) ?? null
+  readonly property string connectedWifiName: connectedWifiNetwork?.name ?? ""
+  readonly property real connectedWifiStrength: connectedWifiNetwork?.signalStrength ?? 0.0
+  readonly property var foundWifiNetworks: wifiNetworks.filter(n => !n.connected).sort((a, b) => b.signalStrength - a.signalStrength)
+
+  function scannerOn() {
+    if (root.isWifiDevice) connectedDevice.scannerEnabled = true;
+  }
+
+  function scannerOff() {
+    if (root.isWifiDevice) connectedDevice.scannerEnabled = false;
+  }
+
+  // Wired
+  readonly property Network connectedWiredNetwork: isWiredDevice ? connectedDevice.network : null
 
   // TODO change to icon library or whatever it is called
   readonly property list<string> wifiIcons: [
@@ -26,7 +40,6 @@ Singleton {
     "file://home/crazyb/Projects/dread-shell/assets/icons/wifi/wifi_full.svg"
   ]
   function getNetworkIcon(strength: real, wifi = true) {
-    // TODO add wired icon
     return wifiIcons[Math.min(root.wifiIcons.length - 1, Math.floor(Math.max(0, strength) * root.wifiIcons.length))];
   }
 }

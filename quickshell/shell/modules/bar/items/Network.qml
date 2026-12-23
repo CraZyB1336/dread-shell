@@ -1,5 +1,4 @@
 import QtQuick
-import Quickshell.Widgets
 
 import qs.services
 
@@ -7,11 +6,11 @@ ItemWrapper {
   id: root
   popout: "network"
 
-  IconImage {
+  Image {
     id: icon
-    source: Network.getNetworkIcon(Network.strength)
-    implicitHeight: 16
-    implicitWidth: 24
+    source: Network.getNetworkIcon(Network.connectedWifiStrength)
+    sourceSize.height: 16
+    fillMode: Image.PreserveAspectFit
     mipmap: true
   }
 }
