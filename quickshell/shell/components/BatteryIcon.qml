@@ -21,15 +21,16 @@ Item {
 
   Item {
     anchors.bottom: parent.bottom
-    implicitHeight: root.implicitHeight * root.percentage
-    implicitWidth: root.implicitWidth
-
+    anchors.left: parent.left
+    anchors.right: parent.right
+    height: root.iconHeight * (6 + 36 * root.percentage) / 48
     clip: true
 
     Image {
       anchors.horizontalCenter: parent.horizontalCenter
       anchors.bottom: parent.bottom
-      sourceSize.height: root.implicitHeight
+      width: root.iconHeight
+
       fillMode: Image.PreserveAspectFit
       source: Quickshell.iconPath("battery_percentage")
     }
