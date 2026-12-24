@@ -1,4 +1,5 @@
 import QtQuick
+import Quickshell
 import Quickshell.Widgets
 
 import qs.components.containers
@@ -23,7 +24,7 @@ Item {
 
       IconImage {
         id: icon
-        source: "file://home/crazyb/Projects/dread-shell/assets/icons/logo_small.svg"
+        source: Quickshell.iconPath("logo_small")
         implicitSize: 28 // TODO Change to config
         backer.smooth: false
       }

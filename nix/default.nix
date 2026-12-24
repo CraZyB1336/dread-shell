@@ -80,7 +80,12 @@ in
         inherit (cfg.greeter) greeterPath hyprlandConfig hyprlandPackage;
       };
 
-      environment.systemPackages = [ cfg.package cfg.greeter.package ];
+      environment.systemPackages = [ 
+        cfg.package
+        cfg.greeter.package
+        (pkgs.callPackage ./icons.nix { })
+      ];
+      
       security.pam.services.dread-lock = { };
 
       fonts.packages = [ (pkgs.callPackage ./fonts.nix { }) ];

@@ -1,4 +1,5 @@
 import QtQuick
+import Quickshell
 
 Item {
   id: root
@@ -15,12 +16,12 @@ Item {
     anchors.bottom: parent.bottom
     width: root.iconHeight
     fillMode: Image.PreserveAspectFit
-    source: "file://home/crazyb/Projects/dread-shell/assets/icons/battery_cell.svg"
+    source: Quickshell.iconPath("battery_cell")
   }
 
   Item {
     anchors.bottom: parent.bottom
-    implicitHeight: root.implicitHeight * percentage
+    implicitHeight: root.implicitHeight * root.percentage
     implicitWidth: root.implicitWidth
 
     clip: true
@@ -30,7 +31,7 @@ Item {
       anchors.bottom: parent.bottom
       sourceSize.height: root.implicitHeight
       fillMode: Image.PreserveAspectFit
-      source: "file://home/crazyb/Projects/dread-shell/assets/icons/battery_percentage.svg"
+      source: Quickshell.iconPath("battery_percentage")
     }
   }
 }

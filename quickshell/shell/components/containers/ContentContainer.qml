@@ -3,10 +3,12 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import Quickshell
 
+import qs.config
+
 Rectangle {
   id: root
 
-  color: "#cc000000" // TODO change to config
+  color: Tokens.palette.background
 
   property int paddingX: 12
   property int paddingY: 12

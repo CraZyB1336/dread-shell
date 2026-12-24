@@ -1,4 +1,5 @@
 import QtQuick
+import Quickshell
 import Quickshell.Widgets
 
 ItemWrapper {
@@ -7,7 +8,7 @@ ItemWrapper {
 
   IconImage {
     id: icon
-    source: "file://home/crazyb/Projects/dread-shell/assets/icons/power.svg"
+    source: Quickshell.iconPath("power")
     implicitSize: 16
     mipmap: true
   }

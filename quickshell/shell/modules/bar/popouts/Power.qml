@@ -1,4 +1,5 @@
 import QtQuick
+import Quickshell
 import Quickshell.Widgets
 
 import qs.components
@@ -17,25 +18,25 @@ FocusScope {
     spacing: 32
 
     IconText {
-      source: "file://home/crazyb/Projects/dread-shell/assets/icons/logout.svg"
+      source: Quickshell.iconPath("logout")
       text: "LOGOUT"
       onActivated: Session.request("logout")
     }
     
     IconText {
-      source: "file://home/crazyb/Projects/dread-shell/assets/icons/reboot.svg"
+      source: Quickshell.iconPath("reboot")
       text: "REBOOT"
       onActivated: Session.request("reboot")
     }
 
     IconText {
-      source: "file://home/crazyb/Projects/dread-shell/assets/icons/power.svg"
+      source: Quickshell.iconPath("power")
       text: "POWER OFF"
       onActivated: Session.request("poweroff")
     }
 
     IconText {
-      source: "file://home/crazyb/Projects/dread-shell/assets/icons/lock.svg"
+      source: Quickshell.iconPath("lock")
       text: "LOCK"
       onActivated: Session.request("lock")
     }

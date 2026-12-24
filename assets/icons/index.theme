@@ -1,0 +1,26 @@
+[Icon Theme]
+Name=Dread
+Comment=Dread-Shell Icons
+Inherits=default
+Directories=dread/actions, dread/apps, dread/status
+
+[dread/actions]
+Size=48
+MinSize=8
+MaxSize=512
+Context=Actions
+Type=Scalable
+
+[dread/apps]
+Size=48
+MinSize=8
+MaxSize=512
+Context=Applications
+Type=Scalable
+
+[dread/status]
+Size=48
+MinSize=8
+MaxSize=512
+Context=Status
+Type=Scalable

@@ -1,6 +1,7 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
+import Quickshell
 import Quickshell.Widgets
 
 import qs.components
@@ -31,7 +32,7 @@ Rectangle {
   IconImage {
     anchors.centerIn: parent
     visible: root.hasApps
-    source: "file://home/crazyb/Projects/dread-shell/assets/icons/app.svg"
+    source: Quickshell.iconPath("app")
     implicitSize: root.isSelected ? 20 : 16 // TODO change to config
     opacity: root.distance
 

@@ -33,10 +33,10 @@ Singleton {
 
   // TODO change to icon library or whatever it is called
   readonly property list<string> wifiIcons: [
-    "file://home/crazyb/Projects/dread-shell/assets/icons/wifi/wifi_empty.svg",
-    "file://home/crazyb/Projects/dread-shell/assets/icons/wifi/wifi_third.svg",
-    "file://home/crazyb/Projects/dread-shell/assets/icons/wifi/wifi_twothird.svg",
-    "file://home/crazyb/Projects/dread-shell/assets/icons/wifi/wifi_full.svg"
+    Quickshell.iconPath("wifi_empty"),
+    Quickshell.iconPath("wifi_third"),
+    Quickshell.iconPath("wifi_twothird"),
+    Quickshell.iconPath("wifi_full")
   ]
   function getNetworkIcon(strength: real, wifi = true): string {
     return wifiIcons[Math.min(root.wifiIcons.length - 1, Math.floor(Math.max(0, strength) * root.wifiIcons.length))];

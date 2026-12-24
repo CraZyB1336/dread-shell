@@ -1,6 +1,8 @@
 import QtQuick
 
+import qs.config
+
 NumberAnimation {
-  duration: 300 // TODO change to config
+  duration: Tokens.animation.fast
   easing.type: Easing.OutCubic
 }
