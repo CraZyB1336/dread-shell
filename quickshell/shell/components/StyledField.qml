@@ -15,6 +15,8 @@ Rectangle {
   property alias text: styledField.text
   property string placeholder
   property bool disabled: false
+  property bool iconEnabled: false
+  property string iconPath: "search"
 
   color: fieldText.activeFocus ? '#1affffff' : 'transparent'
 
@@ -38,14 +40,15 @@ Rectangle {
       id: rowContainer
       anchors.fill: parent
       anchors.leftMargin: spacing
-      spacing: 8
+      spacing: root.paddingX
 
       Image {
         id: icon
+        visible: root.iconEnabled
         anchors.verticalCenter: parent.verticalCenter
         width: styledField.height - root.paddingY * 2
         fillMode: Image.PreserveAspectFit
-        source: Quickshell.iconPath("search")
+        source: Quickshell.iconPath(root.iconPath)
       }
 
       TextInput {
@@ -53,8 +56,6 @@ Rectangle {
 
         width: text === "" ? placeholderLabel.width : implicitWidth
 
-        // padding inside the input, so the padded area is clickable too
-        leftPadding: icon.width > 0 ? 0 : root.paddingX
         rightPadding: root.paddingX
         topPadding: root.paddingY
         bottomPadding: root.paddingY

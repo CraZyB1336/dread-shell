@@ -21,6 +21,8 @@ FocusScope {
       id: searchBar
       Layout.fillWidth: true
       placeholder: "Search..."
+      iconEnabled: true
+      iconPath: "search"
     }
 
     Item {
