@@ -10,7 +10,7 @@ stdenvNoCC.mkDerivation {
   installPhase = ''
     runHook preInstall
     mkdir -p $out/share/icons
-    cp -r dread $out/share/icons/
+    cp -r Dread $out/share/icons/
     runHook postInstall
   '';
 }

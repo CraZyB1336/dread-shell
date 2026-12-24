@@ -2,23 +2,23 @@
 Name=Dread
 Comment=Dread-Shell Icons
 Inherits=default
-Directories=dread/actions, dread/apps, dread/status
+Directories=Dread/actions, Dread/apps, Dread/status
 
-[dread/actions]
+[Dread/actions]
 Size=48
 MinSize=8
 MaxSize=512
 Context=Actions
 Type=Scalable
 
-[dread/apps]
+[Dread/apps]
 Size=48
 MinSize=8
 MaxSize=512
 Context=Applications
 Type=Scalable
 
-[dread/status]
+[Dread/status]
 Size=48
 MinSize=8
 MaxSize=512
