@@ -2,7 +2,7 @@
 stdenvNoCC.mkDerivation {
   pname = "dread-icons";
   version = "0.1.0";
-  src = ../assets/icons/;
+  src = ../assets/icons;
 
   dontConfigure = true;
   dontBuild = true;
@@ -10,6 +10,7 @@ stdenvNoCC.mkDerivation {
   installPhase = ''
     runHook preInstall
     mkdir -p $out/share/icons
-    cp -r shell 
+    cp -r dread $out/share/icons/
+    runHook postInstall
   '';
 }
