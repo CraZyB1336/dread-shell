@@ -26,11 +26,13 @@ ContentContainer {
   Connections {
     target: root.popoutState
     function onOpened() {
+      closeAnim.stop();
       root.activePopout = true;
-      openAnim.running = true;
+      openAnim.restart();
     }
     function onClosed() {
-      closeAnim.running = true;
+      openAnim.stop();
+      closeAnim.restart();
     }
   }
 
@@ -81,6 +83,11 @@ ContentContainer {
     Anim {}
   }
 
+  Behavior on implicitHeight {
+    enabled: root.behaviorAnimate
+    Anim {}
+  }
+
   Content {
     popoutName: "power"
     sourceComponent: Power {}
@@ -101,9 +108,47 @@ ContentContainer {
 
     required property string popoutName
     readonly property bool popoutActive: root.popoutState.currentPopout === popoutName
+    readonly property bool shown: root.activePopout && popoutActive
+
+    function focusItem() { if (shown) (item as Item)?.forceActiveFocus(); }
+    onLoaded: focusItem()
+    onEnabledChanged: focusItem()
     
     anchors.centerIn: parent
-    active: root.activePopout && popoutActive // for now the same, but later on animation change
-    onLoaded: (item as Item)?.forceActiveFocus()
+
+    active: false
+    opacity: 0
+    enabled: shown
+
+    states: State {
+      name: "active"
+      when: content.shown
+
+      PropertyChanges {
+        content.active: true
+        content.opacity: 1
+      }
+    }
+
+    transitions: [
+      Transition {
+        from: ""
+        to: "active"
+
+        SequentialAnimation {
+          PropertyAction { property: "active" }
+          Anim { property: "opacity" }
+        }
+      },
+      Transition {
+        from: "active"
+        to: ""
+
+        SequentialAnimation {
+          Anim { property: "opacity" }
+          PropertyAction { property: "active" }
+        }
+      }
+    ]
   } 
 }

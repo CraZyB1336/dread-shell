@@ -200,6 +200,17 @@ FocusScope {
       RowLayout {
         Layout.fillWidth: true
 
+        StyledButtonAlt {
+          text: "CLOSE"
+          buttonText.font.italic: true
+          buttonText.font.pixelSize: 12
+          buttonText.color: activeFocus ? "#ffffff" : "#424242"
+
+          Behavior on buttonText.color { ColorAnim {} }
+
+          onClicked: root.selectedModelData = null
+        }
+
         Item {
           Layout.fillWidth: true
           implicitHeight: 0

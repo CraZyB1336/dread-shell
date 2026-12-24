@@ -3,6 +3,8 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import Quickshell.Widgets
 
+import qs.components
+
 Rectangle {
   id: root
 
@@ -24,11 +26,15 @@ Rectangle {
   border.width: hasApps ? 0 : 1
   border.color: root.calculatedColor
 
+  Behavior on color { ColorAnim {} }
+
   IconImage {
     anchors.centerIn: parent
     visible: root.hasApps
     source: "file://home/crazyb/Projects/dread-shell/assets/icons/app.svg"
-    implicitSize: root.isSelected ? 12 : 8
-    opacity: root.distance // TODO change to config
+    implicitSize: root.isSelected ? 20 : 16 // TODO change to config
+    opacity: root.distance
+
+    Behavior on implicitSize { Anim {} }
   }
 }
