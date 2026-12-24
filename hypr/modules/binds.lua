@@ -23,11 +23,12 @@ hl.bind("SUPER + W", hl.dsp.exec_cmd("pkill wofi || wofi --show drun"))
 hl.bind("SUPER + SHIFT + S", hl.dsp.exec_cmd("grim -g \"$(slurp)\" -"))
 
 -- Quickshell Globals
-hl.bind("XF86MonBrightnessUp", hl.dsp.global("quickshell:brightnessUp"), { locked = true; })
-hl.bind("XF86MonBrightnessDown", hl.dsp.global("quickshell:brightnessDown"), { locked = true; })
-hl.bind("XF86AudioRaiseVolume", hl.dsp.global("quickshell:volumeUp"), { locked = true; })
-hl.bind("XF86AudioLowerVolume", hl.dsp.global("quickshell:volumeDown"), { locked = true; })
-hl.bind("XF86AudioMute", hl.dsp.global("quickshell:volumeMute"), { locked = true;  })
+-- hl.bind("XF86MonBrightnessUp", hl.dsp.global("quickshell:brightnessUp"), { locked = true; })
+-- hl.bind("XF86MonBrightnessDown", hl.dsp.global("quickshell:brightnessDown"), { locked = true; })
+-- hl.bind("XF86AudioRaiseVolume", hl.dsp.global("quickshell:volumeUp"), { locked = true; })
+-- hl.bind("XF86AudioLowerVolume", hl.dsp.global("quickshell:volumeDown"), { locked = true; })
+-- hl.bind("XF86AudioMute", hl.dsp.global("quickshell:volumeMute"), { locked = true;  })
+hl.bind("SUPER + E", hl.dsp.global("dread:app-library"))
 
 -- Windows
 hl.bind("SUPER + P", hl.dsp.window.pseudo())

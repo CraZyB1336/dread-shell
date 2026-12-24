@@ -267,7 +267,7 @@ FocusScope {
           anchors.verticalCenter: parent.verticalCenter
           source: Network.getNetworkIcon(networkColumn.strength)
           fillMode: Image.PreserveAspectFit
-          sourceSize.height: 16
+          height: 16
         }
 
         StyledText {

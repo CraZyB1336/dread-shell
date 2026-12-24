@@ -4,6 +4,7 @@ import Quickshell
 
 import qs.modules.drawers
 import qs.config
+import qs.daemons
 
 ShellRoot {
   id: root
@@ -11,6 +12,7 @@ ShellRoot {
   // Instantiate these singletons on shell init
   Component.onCompleted: {
     Tokens;
+    Shortcuts;
   }
 
   Background {}

@@ -12,7 +12,7 @@ ItemWrapper {
     source: Network.connectedDevice 
             ? Network.getNetworkIcon(Network.connectedWifiNetwork?.signalStrength ?? 0.0)
             : Quickshell.iconPath("wifi_none")
-    sourceSize.height: 16
+    height: 16
     fillMode: Image.PreserveAspectFit
     mipmap: true
   }

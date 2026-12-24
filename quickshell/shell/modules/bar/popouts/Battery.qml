@@ -23,7 +23,7 @@ FocusScope {
 
     StyledText {
       anchors.verticalCenter: parent.verticalCenter
-      text: `${UPower.displayDevice.percentage * 100}%`
+      text: `${(UPower.displayDevice.percentage * 100).toFixed(0)}%`
       font.pixelSize: 20
     }
   }

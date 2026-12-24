@@ -9,6 +9,7 @@ import qs.components.containers
 import qs.modules.bar.popouts
 import qs.modules.bar.state
 import qs.modules.bar
+import qs.daemons
 
 BlankWindow {
   id: root
@@ -51,9 +52,13 @@ BlankWindow {
 
   PopoutState {
     id: popoutStateMngr
-    // initial state
     currentPopout: ""
     popoutActive: false
+  }
+
+  Connections {
+    target: Shortcuts
+    function onAppLibraryOpen() { popoutStateMngr.setPopout("applibrary"); }
   }
 
   BarWrapper {

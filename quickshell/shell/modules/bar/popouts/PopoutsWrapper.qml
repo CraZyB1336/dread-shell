@@ -3,6 +3,7 @@ pragma ComponentBehavior: Bound
 import QtQuick
 
 import qs.modules.bar.state
+import qs.modules.applibrary
 import qs.components.containers
 import qs.components
 
@@ -85,6 +86,12 @@ ContentContainer {
   Behavior on implicitHeight {
     enabled: root.behaviorAnimate
     Anim {}
+  }
+
+  // Content components
+  Content {
+    popoutName: "applibrary"
+    sourceComponent: AppLibrary {}
   }
 
   Content {
