@@ -9,6 +9,7 @@ hl.window_rule({
     match = { class = ".*" },
     border_size = 1,
     border_color = "rgba(656565ff)",
+    rounding = 8,
     opacity = "1.0 0.8",
 })
 

@@ -53,6 +53,7 @@ Rectangle {
       if (hovered) root.forceActiveFocus(true);
       else root.focus = false;
     }
+    cursorShape: Qt.PointingHandCursor
   }
 
   TapHandler {

@@ -11,120 +11,205 @@ import qs.components
 FocusScope {
   id: root
 
+  property string selectedNetwork: ""
+  property var selectedModelData: null
+  property real revealWidth: implicitWidth
+  readonly property real columnWidth: 280
+  readonly property bool hasSelectedModelData: selectedModelData !== null
+  readonly property bool isScanning: Network.foundWifiNetworks.length === 0 && Network.wifiDevice.scannerEnabled
+
   anchors.top: parent.top
 
   implicitHeight: Network.wifiDevice ? 300 : connectedColumn.implicitHeight
-  implicitWidth: 280
+  implicitWidth: selectedModelData === null ? columnWidth : (columnWidth * 2 + container.spacing * 2 + divider.width)
 
   Component.onCompleted: Network.scannerOn()
   Component.onDestruction: Network.scannerOff()
 
-  property string selectedNetwork: ""
+  Behavior on revealWidth { Anim {} }
 
-  ColumnLayout {
+  RowLayout {
     id: container
-    anchors.fill: parent
-
-    spacing: 32
-
-    Column {
-      id: connectedColumn
-      Layout.fillWidth: true
-
-      spacing: 8
-
-      StyledText {
-        text: Network.connectedDevice ? `CONNECTED ${Network.connectedDevice.type === QSNetwork.DeviceType.Wifi ? "WI-FI" : "ETHERNET"}` : "NO INTERNET CONNECTION"
-        color: '#8e8e8e'
-        font.pixelSize: 12
-        activeFocusOnTab: false
-      }
-
-      NetworkItem {
-        modelData: Network.connectedWifiNetwork
-        width: connectedColumn.width
-        visible: Network.connectedDevice?.type === QSNetwork.DeviceType.Wifi ?? false
-        showActions: root.selectedNetwork === `${name}-connected`
-        onShowActionRequested: {
-          const key = `${name}-connected`;
-          if (root.selectedNetwork === key) root.selectedNetwork = "";
-          else root.selectedNetwork = key;
-        }
-      }
-    }
+    anchors.top: parent.top
+    anchors.bottom: parent.bottom
+    anchors.horizontalCenter: parent.horizontalCenter
+    width: root.revealWidth
+    spacing: 20
 
     ColumnLayout {
-      visible: Network.wifiDevice ?? false
-      Layout.fillWidth: true
       Layout.fillHeight: true
+      implicitWidth: root.columnWidth
 
-      spacing: 8
+      spacing: 20
 
-      StyledText {
-        text: "OTHER NETWORKS"
-        color: '#8e8e8e'
-        font.pixelSize: 12
-        activeFocusOnTab: false
-      }
+      Column {
+        id: connectedColumn
+        Layout.preferredWidth: root.columnWidth
 
-      StyledFlickable {
-        id: flickable
-        Layout.fillHeight: true
-        Layout.fillWidth: true
+        spacing: 8
 
-        showScrollBar: contentHeight > height
-        contentHeight: networksColumn.implicitHeight
+        StyledText {
+          text: Network.connectedDevice ? `CONNECTED ${Network.connectedDevice.type === QSNetwork.DeviceType.Wifi ? "WI-FI" : "ETHERNET"}` : "NO INTERNET CONNECTION"
+          color: '#8e8e8e'
+          font.pixelSize: 12
+          activeFocusOnTab: false
+        }
 
-        activeFocusOnTab: false
-
-        function ensureVisible(item: Item) {
-          scrollAnim.stop();
-
-          const top = item.mapToItem(contentItem, 0, 0).y;
-          const bottom = top + item.height;
-
-          let target = contentY;
-          if (top < contentY) target = top;
-          if (bottom > contentY + height) target = bottom - height;
-
-          if (target !== contentY) {
-            scrollAnim.to = target;
-            scrollAnim.start();
+        NetworkItem {
+          modelData: Network.connectedWifiNetwork
+          width: connectedColumn.width
+          visible: Network.connectedDevice?.type === QSNetwork.DeviceType.Wifi ?? false
+          showActions: root.selectedNetwork === `${name}-connected`
+          onShowActionRequested: {
+            const key = `${name}-connected`;
+            if (root.selectedNetwork === key) root.selectedNetwork = "";
+            else root.selectedNetwork = key;
           }
         }
+      }
 
-        Anim {
-          id: scrollAnim
-          duration: 150
-          target: flickable
-          property: "contentY"
+      ColumnLayout {
+        visible: Network.wifiDevice ?? false
+        Layout.fillWidth: true
+        Layout.fillHeight: true
+
+        spacing: 8
+
+        StyledText {
+          text: "WI-FI NETWORKS"
+          color: '#8e8e8e'
+          font.pixelSize: 12
+          activeFocusOnTab: false
         }
 
-        ColumnLayout {
-          id: networksColumn
-          width: flickable.width
+        StyledText {
+          visible: root.isScanning
+          text: "Scanning..."
+          activeFocusOnTab: false
+        }
 
-          Repeater {
-            model: ScriptModel {
-              values: Network.foundWifiNetworks
+        StyledFlickable {
+          id: flickable
+          Layout.fillHeight: true
+          Layout.fillWidth: true
+
+          showScrollBar: contentHeight > height
+          contentHeight: networksColumn.implicitHeight
+
+          activeFocusOnTab: false
+
+          function ensureVisible(item: Item) {
+            scrollAnim.stop();
+
+            const top = item.mapToItem(contentItem, 0, 0).y;
+            const bottom = top + item.height;
+
+            let target = contentY;
+            if (top < contentY) target = top;
+            if (bottom > contentY + height) target = bottom - height;
+
+            if (target !== contentY) {
+              scrollAnim.to = target;
+              scrollAnim.start();
             }
+          }
 
-            delegate: NetworkItem {
-              required property int index
+          Anim {
+            id: scrollAnim
+            duration: 150
+            target: flickable
+            property: "contentY"
+          }
 
-              showActions: root.selectedNetwork === `${name}-${index}`
+          ColumnLayout {
+            id: networksColumn
+            width: flickable.width
 
-              Layout.fillWidth: true
+            Repeater {
+              model: ScriptModel {
+                values: Network.foundWifiNetworks
+              }
 
-              itemRow.onActiveFocusChanged: if (itemRow.activeFocus) flickable.ensureVisible(itemRow)
-              onHeightChanged: if (itemRow.activeFocus) flickable.ensureVisible(this)
-              onShowActionRequested: {
-                const key = `${name}-${index}`;
-                if (root.selectedNetwork === key) root.selectedNetwork = "";
-                else root.selectedNetwork = key;
+              delegate: NetworkItem {
+                required property int index
+
+                showActions: root.selectedNetwork === `${name}-${index}`
+
+                Layout.fillWidth: true
+
+                itemRow.onActiveFocusChanged: if (itemRow.activeFocus) flickable.ensureVisible(itemRow)
+                onHeightChanged: if (itemRow.activeFocus) flickable.ensureVisible(this)
+                onShowActionRequested: {
+                  const key = `${name}-${index}`;
+                  if (root.selectedNetwork === key) root.selectedNetwork = "";
+                  else root.selectedNetwork = key;
+                }
               }
             }
           }
+        }
+      }
+    }
+      
+    Rectangle {
+      id: divider
+      visible: root.revealWidth > root.columnWidth
+      Layout.fillHeight: true
+      implicitWidth: 1
+      color: "#424242"
+    }
+
+    ColumnLayout {
+      visible: root.hasSelectedModelData || root.revealWidth > root.columnWidth
+      Layout.fillHeight: true
+      Layout.preferredWidth: root.columnWidth
+
+      spacing: 8
+
+      Repeater {
+        model: ["name", "state", "known", "signalStrength", "security"]
+
+        delegate: Row {
+          required property var modelData
+
+          id: fieldRow
+          spacing: 4
+          StyledText {
+            text: `${fieldRow.modelData} :`
+            color: "#8e8e8e"
+            font.pixelSize: 16
+          }
+
+          StyledText {
+            text: {
+              if (fieldRow.modelData === "state") return QSNetwork.ConnectionState.toString(root.selectedModelData["state"]);
+              if (fieldRow.modelData === "security") return QSNetwork.WifiSecurityType.toString(root.selectedModelData["security"]);
+              return root.selectedModelData[fieldRow.modelData];
+            }
+            color: "#8e8e8e"
+            font.pixelSize: 16
+            font.italic: true
+          }
+        }
+      }
+
+      Item {
+        Layout.fillHeight: true
+      }
+
+      RowLayout {
+        Layout.fillWidth: true
+
+        Item {
+          Layout.fillWidth: true
+          implicitHeight: 0
+        }
+
+        StyledButton {
+          text: "FORGET"
+          buttonText.font.pixelSize: 12
+
+          onClicked: { root.selectedModelData.forget(); root.selectedModelData = null; }
         }
       }
     }
@@ -246,6 +331,7 @@ FocusScope {
         anchors.left: parent.left
         anchors.right: parent.right
         anchors.bottom: parent.bottom
+        anchors.leftMargin: 8
 
         StyledField {
           id: passwordField
@@ -258,13 +344,28 @@ FocusScope {
 
         RowLayout {
           Layout.fillWidth: true
+
+          StyledButtonAlt {
+            text: "PROPERTIES"
+            buttonText.font.italic: true
+            buttonText.font.pixelSize: 12
+            buttonText.color: activeFocus ? "#ffffff" : "#424242"
+
+            Behavior on buttonText.color { ColorAnim {} }
+
+            onClicked: {
+              if (root.selectedModelData === networkColumn.modelData) root.selectedModelData = null;
+              else root.selectedModelData = networkColumn.modelData;
+            }
+          }
+
           Item {
             Layout.fillWidth: true
             implicitHeight: 0
           }
 
           StyledButton {
-            text: Network.getNetworkState(actionsWrapper.netState)
+            text: Network.getNetworkState(actionsWrapper.netState).toUpperCase()
             disabled: actionsWrapper.netState === QSNetwork.ConnectionState.Connecting
                       || actionsWrapper.netState === QSNetwork.ConnectionState.Disconnecting
 
@@ -274,6 +375,8 @@ FocusScope {
 
             Keys.onDownPressed: nextItemInFocusChain(true).forceActiveFocus(Qt.TabFocusReason)
             Keys.onUpPressed: nextItemInFocusChain(false).forceActiveFocus(Qt.BacktabFocusReason)
+
+            buttonText.font.pixelSize: 12
           }
         }
       }

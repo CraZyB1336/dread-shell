@@ -76,6 +76,11 @@ ContentContainer {
     }
   }
 
+  Behavior on implicitWidth {
+    enabled: root.behaviorAnimate
+    Anim {}
+  }
+
   Content {
     popoutName: "power"
     sourceComponent: Power {}
