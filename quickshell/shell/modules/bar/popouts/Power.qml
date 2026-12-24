@@ -7,12 +7,13 @@ import qs.services
 FocusScope {
   id: root
 
-  implicitHeight: row.implicitHeight
+  implicitHeight: row.implicitHeight + 12
   implicitWidth: row.implicitWidth
 
   Row {
     id: row
-    anchors.centerIn: parent
+    anchors.top: parent.top
+    anchors.horizontalCenter: parent.horizontalCenter
     spacing: 32
 
     IconText {
@@ -56,13 +57,10 @@ FocusScope {
     Keys.onRightPressed: nextItemInFocusChain(true).forceActiveFocus(Qt.TabFocusReason)
     Keys.onLeftPressed: nextItemInFocusChain(false).forceActiveFocus(Qt.BacktabFocusReason)
 
-    opacity: activeFocus ? 0.5 : 1.0
-
     Behavior on opacity { Anim {} }
 
     IconImage {
-      anchors.horizontalCenter: parent.horizontalCenter
-      anchors.top: parent.top
+      anchors.centerIn: parent
       source: iconText.source
       implicitSize: 24
       mipmap: true
@@ -76,12 +74,22 @@ FocusScope {
       }
     }
 
+    Rectangle {
+      implicitHeight: parent.implicitHeight
+      implicitWidth: parent.implicitHeight
+      radius: parent.implicitHeight
+      color: iconText.activeFocus ? "#1affffff" : "transparent"
+
+      Behavior on color { ColorAnim {} }
+    }
+
     HoverHandler {
       id: hover
       onHoveredChanged: {
         if (hovered) iconText.forceActiveFocus(true);
         else iconText.focus = false;
       }
+      cursorShape: Qt.PointingHandCursor
     }
 
     TapHandler {
