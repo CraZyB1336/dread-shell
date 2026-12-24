@@ -1,6 +1,7 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
+import Quickshell
 
 Rectangle {
   id: root
@@ -17,7 +18,7 @@ Rectangle {
 
   color: fieldText.activeFocus ? '#1affffff' : 'transparent'
 
-  implicitWidth: Math.max(fieldText.implicitWidth, placeholderLabel.implicitWidth + paddingX * 2)
+  implicitWidth: Math.max(rowContainer.implicitWidth, placeholderLabel.implicitWidth + paddingX * 2)
   implicitHeight: Math.max(fieldText.implicitHeight, placeholderLabel.implicitHeight + paddingY * 2)
 
   border.width: 1
@@ -33,36 +34,51 @@ Rectangle {
     id: contentArea
     anchors.fill: parent
 
-    TextInput {
-      id: styledField
+    Row {
+      id: rowContainer
       anchors.fill: parent
+      anchors.leftMargin: spacing
+      spacing: 8
 
-      // padding inside the input, so the padded area is clickable too
-      leftPadding: root.paddingX
-      rightPadding: root.paddingX
-      topPadding: root.paddingY
-      bottomPadding: root.paddingY
-      verticalAlignment: TextInput.AlignVCenter
-      clip: true
-
-      activeFocusOnPress: true
-      activeFocusOnTab: true
-      enabled: !root.disabled
-
-      color: placeholderLabel.color
-      font.family: "Satoshi"
-      font.letterSpacing: 1
-      font.pixelSize: 14
-      passwordCharacter: "*"
-
-      StyledText {
-        id: placeholderLabel
-        x: root.paddingX
+      Image {
+        id: icon
         anchors.verticalCenter: parent.verticalCenter
-        visible: styledField.text.length === 0
-        font: styledField.font
-        text: root.placeholder
-        opacity: 0.5
+        width: styledField.height - root.paddingY * 2
+        fillMode: Image.PreserveAspectFit
+        source: Quickshell.iconPath("search")
+      }
+
+      TextInput {
+        id: styledField
+
+        width: text === "" ? placeholderLabel.width : implicitWidth
+
+        // padding inside the input, so the padded area is clickable too
+        leftPadding: icon.width > 0 ? 0 : root.paddingX
+        rightPadding: root.paddingX
+        topPadding: root.paddingY
+        bottomPadding: root.paddingY
+        verticalAlignment: TextInput.AlignVCenter
+        clip: true
+
+        activeFocusOnPress: true
+        activeFocusOnTab: true
+        enabled: !root.disabled
+
+        color: placeholderLabel.color
+        font.family: "Satoshi"
+        font.letterSpacing: 1
+        font.pixelSize: 14
+        passwordCharacter: "*"
+
+        StyledText {
+          id: placeholderLabel
+          anchors.verticalCenter: parent.verticalCenter
+          visible: styledField.text.length === 0
+          font: styledField.font
+          text: root.placeholder
+          opacity: 0.5
+        }
       }
     }
   }

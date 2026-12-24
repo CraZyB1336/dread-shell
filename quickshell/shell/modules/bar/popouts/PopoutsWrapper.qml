@@ -12,13 +12,14 @@ ContentContainer {
 
   paddingX: 20
   paddingY: 20
+  contentItem.anchors.topMargin: 0
   
   required property PopoutState popoutState
   readonly property Content currentContent: root.contentItem.children.find(c => c.popoutActive) ?? null
 
   property bool activePopout: false
   property real contentWidth: currentContent ? currentContent.implicitWidth + paddingX * 2 : 0
-  property real contentHeight: currentContent ? currentContent.implicitHeight + paddingY * 2 : 0
+  property real contentHeight: currentContent ? currentContent.implicitHeight + paddingY : 0
   property bool behaviorAnimate: false
 
   Keys.onEscapePressed: popoutState.closePopout()
