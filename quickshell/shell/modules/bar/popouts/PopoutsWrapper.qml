@@ -92,7 +92,9 @@ ContentContainer {
   // Content components
   Content {
     popoutName: "applibrary"
-    sourceComponent: AppLibrary {}
+    sourceComponent: AppLibrary {
+      popoutState: root.popoutState
+    }
   }
 
   Content {

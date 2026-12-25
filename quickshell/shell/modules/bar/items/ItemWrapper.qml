@@ -36,6 +36,7 @@ Item {
 
   TapHandler {
     id: tap
+    enabled: loader.loaded && root.interactable
     onTapped: root.clicked()
   }
 }

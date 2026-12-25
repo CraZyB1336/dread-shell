@@ -2,11 +2,14 @@ import QtQuick
 import QtQuick.Layouts
 
 import qs.components
+import qs.modules.bar.state
 
 FocusScope {
   id: root
 
-  implicitHeight: 320
+  required property PopoutState popoutState
+
+  implicitHeight: container.height
   implicitWidth: 560
 
   activeFocusOnTab: false
@@ -15,18 +18,21 @@ FocusScope {
 
   ColumnLayout {
     id: container
-    anchors.fill: parent
+    anchors.left: parent.left
+    anchors.right: parent.right
+
+    spacing: 12
 
     StyledField {
       id: searchBar
       Layout.fillWidth: true
-      placeholder: "Search..."
+      placeholder: "Search - System Tray, Widgets, Applications ..."
       iconEnabled: true
       iconPath: "search"
     }
 
-    Item {
-      Layout.fillHeight: true
+    DefaultLibrary {
+      popoutState: root.popoutState
     }
   }
 }

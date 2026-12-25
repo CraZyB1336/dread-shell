@@ -30,8 +30,13 @@ Item {
       }
 
       Workspaces {
+        id: workspaces
         anchors.verticalCenter: parent.verticalCenter
       }
+    }
+
+    AppName {
+      anchors.centerIn: parent
     }
 
     Row {
@@ -40,6 +45,8 @@ Item {
       spacing: 12
 
       Clock { onClicked: root.popoutState.setPopout(popout) }
+
+      AppLibrary { onClicked: root.popoutState.setPopout(popout) }
 
       Network { onClicked: root.popoutState.setPopout(popout) }
 
