@@ -278,13 +278,8 @@ FocusScope {
         }
       }
 
-      HoverHandler {
-        id: networkItemHover
-        onHoveredChanged: {
-          if (hovered) networkItem.forceActiveFocus(true);
-          else networkItem.focus = false;
-        }
-        cursorShape: Qt.PointingHandCursor
+      FocusHoverHandler {
+        item: networkItem
       }
 
       TapHandler {

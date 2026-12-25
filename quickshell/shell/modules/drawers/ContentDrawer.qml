@@ -58,7 +58,10 @@ BlankWindow {
 
   Connections {
     target: Shortcuts
-    function onAppLibraryOpen() { popoutStateMngr.setPopout("applibrary"); }
+    function onAppLibraryOpen() {
+      if (Hyprland.monitorFor(root.screen) === Hyprland.focusedMonitor)
+        popoutStateMngr.setPopout("applibrary");
+    }
   }
 
   BarWrapper {

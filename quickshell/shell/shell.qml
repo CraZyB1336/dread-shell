@@ -13,6 +13,7 @@ ShellRoot {
   Component.onCompleted: {
     Tokens;
     Shortcuts;
+    AppEntries;
   }
 
   Background {}

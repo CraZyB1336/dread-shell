@@ -2,6 +2,8 @@ pragma ComponentBehavior: Bound
 
 import QtQuick
 
+import qs.components
+
 Item {
   id: root
 
@@ -50,13 +52,8 @@ Item {
     Behavior on width { Anim {} }
   }
 
-  HoverHandler {
-    id: hover
-    onHoveredChanged: {
-      if (hovered) root.forceActiveFocus(true);
-      else root.focus = false;
-    }
-    cursorShape: Qt.PointingHandCursor
+  FocusHoverHandler {
+    item: root
   }
 
   TapHandler {

@@ -47,13 +47,8 @@ Rectangle {
     }
   }
 
-  HoverHandler {
-    id: hover
-    onHoveredChanged: {
-      if (hovered) root.forceActiveFocus(true);
-      else root.focus = false;
-    }
-    cursorShape: Qt.PointingHandCursor
+  FocusHoverHandler {
+    item: root
   }
 
   TapHandler {

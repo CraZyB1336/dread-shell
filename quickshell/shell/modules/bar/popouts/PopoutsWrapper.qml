@@ -89,7 +89,7 @@ ContentContainer {
     Anim {}
   }
 
-  // Content components
+  // App library
   Content {
     popoutName: "applibrary"
     sourceComponent: AppLibrary {
@@ -97,6 +97,7 @@ ContentContainer {
     }
   }
 
+  // System tray
   Content {
     popoutName: "power"
     sourceComponent: Power {}

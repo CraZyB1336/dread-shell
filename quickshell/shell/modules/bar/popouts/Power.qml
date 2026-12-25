@@ -17,39 +17,37 @@ FocusScope {
     anchors.horizontalCenter: parent.horizontalCenter
     spacing: 32
 
-    IconText {
-      source: Quickshell.iconPath("logout")
+    TrayIconText {
+      source: "logout"
       text: "LOGOUT"
       onActivated: Session.request("logout")
     }
     
-    IconText {
-      source: Quickshell.iconPath("reboot")
+    TrayIconText {
+      source: "reboot"
       text: "REBOOT"
       onActivated: Session.request("reboot")
     }
 
-    IconText {
-      source: Quickshell.iconPath("power")
+    TrayIconText {
+      source: "power"
       text: "POWER OFF"
       onActivated: Session.request("poweroff")
     }
 
-    IconText {
-      source: Quickshell.iconPath("lock")
+    TrayIconText {
+      source: "lock"
       text: "LOCK"
       onActivated: Session.request("lock")
     }
   }
 
-  component IconText: Item {
+  component TrayIconText: IconText {
     id: iconText
-    required property string source
-    required property string text
-    signal activated()
+    implicitSize: 24
+    padding: 16
 
-    implicitHeight: 24 + 32
-    implicitWidth: 24 + 32
+    signal activated()
 
     activeFocusOnTab: true
 
@@ -60,21 +58,6 @@ FocusScope {
 
     Behavior on opacity { Anim {} }
 
-    IconImage {
-      anchors.centerIn: parent
-      source: iconText.source
-      implicitSize: 24
-      mipmap: true
-
-      StyledText {
-        anchors.horizontalCenter: parent.horizontalCenter
-        anchors.top: parent.bottom
-        anchors.topMargin: 12
-        text: iconText.text
-        font.pixelSize: 12
-      }
-    }
-
     Rectangle {
       implicitHeight: parent.implicitHeight
       implicitWidth: parent.implicitHeight
@@ -84,13 +67,8 @@ FocusScope {
       Behavior on color { ColorAnim {} }
     }
 
-    HoverHandler {
-      id: hover
-      onHoveredChanged: {
-        if (hovered) iconText.forceActiveFocus(true);
-        else iconText.focus = false;
-      }
-      cursorShape: Qt.PointingHandCursor
+    FocusHoverHandler {
+      item: iconText
     }
 
     TapHandler {

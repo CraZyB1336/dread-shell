@@ -10,7 +10,7 @@ FocusScope {
   required property PopoutState popoutState
 
   implicitHeight: container.height
-  implicitWidth: 560
+  implicitWidth: (144 + 8 * 2 ) * 4 + 3 * 8
 
   activeFocusOnTab: false
 
@@ -26,6 +26,7 @@ FocusScope {
     StyledField {
       id: searchBar
       Layout.fillWidth: true
+      Layout.maximumWidth: root.implicitWidth
       placeholder: "Search - System Tray, Widgets, Applications ..."
       iconEnabled: true
       iconPath: "search"

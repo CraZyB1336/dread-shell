@@ -10,7 +10,7 @@ Row {
   id: root
 
   readonly property list<HyprlandToplevel> toplevels: Hyprland.focusedWorkspace?.toplevels ? Hyprland.focusedWorkspace.toplevels.values : []
-  readonly property string activeAppName: toplevels.find(t => t.activated).title ?? "DESKTOP"
+  readonly property string activeAppName: toplevels.find(t => t.activated)?.title ?? "DESKTOP"
   property string currentName: "DESKTOP"
 
   width: implicitWidth
@@ -55,5 +55,6 @@ Row {
     anchors.verticalCenter: parent.verticalCenter
     text: root.currentName
     font.italic: true
+    color: "#8e8e8e"
   }
 }
