@@ -16,7 +16,7 @@ StyledFlickable {
   
   ColumnLayout {
     id: container
-    spacing: 40
+    spacing: 20
 
     Repeater {
       model: AppEntries.allItems

@@ -10,7 +10,7 @@ FocusScope {
   id: root
 
   required property PopoutState popoutState
-  readonly property bool searchActive: searchBar.text.length > 1;
+  readonly property bool searchActive: searchBar.text.length > 1
 
   implicitHeight: Math.min(container.height, 400)
   implicitWidth: (144 + 8 * 2 ) * 4 + 3 * 8

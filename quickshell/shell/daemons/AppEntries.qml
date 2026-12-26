@@ -18,6 +18,13 @@ Singleton {
     ],
   })
 
+  readonly property var widgets: ({
+    title: "WIDGETS",
+    items: [
+      { text: "File Explorer", icon: "folder", action: ({ popout }) => popout.setPopout("fileexplorer") },
+    ]
+  })
+
   readonly property var desktopApps: ({
     title: "DESKTOP APPLICATIONS",
     items: [...DesktopEntries.applications.values]
@@ -34,6 +41,7 @@ Singleton {
 
   readonly property var allItems: [
     systemTray,
+    widgets,
     desktopApps
   ]
 
