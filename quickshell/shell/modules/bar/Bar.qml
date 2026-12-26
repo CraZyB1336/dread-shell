@@ -26,7 +26,8 @@ Item {
         id: icon
         source: Quickshell.iconPath("logo_small")
         implicitSize: 28 // TODO Change to config
-        backer.smooth: false
+        backer.smooth: true
+        mipmap: true
       }
 
       Workspaces {

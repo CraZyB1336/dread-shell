@@ -17,6 +17,8 @@ Item {
     width: root.iconHeight
     fillMode: Image.PreserveAspectFit
     source: Quickshell.iconPath("battery_cell")
+    smooth: true
+    mipmap: true
   }
 
   Item {
@@ -30,6 +32,8 @@ Item {
       anchors.horizontalCenter: parent.horizontalCenter
       anchors.bottom: parent.bottom
       width: root.iconHeight
+      smooth: true
+      mipmap: true
 
       fillMode: Image.PreserveAspectFit
       source: Quickshell.iconPath("battery_percentage")

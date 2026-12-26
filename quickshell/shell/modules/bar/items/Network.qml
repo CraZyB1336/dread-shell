@@ -14,6 +14,7 @@ ItemWrapper {
             : Quickshell.iconPath("wifi_none")
     height: 16
     fillMode: Image.PreserveAspectFit
+    smooth: true
     mipmap: true
   }
 }

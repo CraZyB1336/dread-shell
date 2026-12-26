@@ -35,6 +35,8 @@ Rectangle {
     source: Quickshell.iconPath("app")
     implicitSize: root.isSelected ? 20 : 16 // TODO change to config
     opacity: root.distance
+    backer.smooth: true
+    mipmap: true
 
     Behavior on implicitSize { Anim {} }
   }

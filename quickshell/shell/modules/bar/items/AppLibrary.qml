@@ -10,6 +10,7 @@ ItemWrapper {
     id: icon
     source: Quickshell.iconPath("library")
     implicitSize: 16
+    smooth: true
     mipmap: true
   }
 }

@@ -20,6 +20,8 @@ Item {
     width: root.implicitSize
     fillMode: Image.PreserveAspectFit
     source: Quickshell.iconPath(root.source)
+    smooth: true
+    mipmap: true
   }
 
   Item {

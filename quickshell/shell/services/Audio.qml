@@ -57,7 +57,8 @@ Singleton {
     Quickshell.iconPath("volume_twothird"),
     Quickshell.iconPath("volume_full")
   ]
-  function getAudioIcon(strength: real): string {
+  function getAudioIcon(strength: real, muted = false): string {
+    if (muted) return Quickshell.iconPath("volume_mute");
     return audioIcons[Math.min(audioIcons.length - 1, Math.floor(Math.max(0, strength) * audioIcons.length))];
   }
 }

@@ -48,6 +48,8 @@ Row {
     anchors.verticalCenter: parent.verticalCenter
     source: Quickshell.iconPath("app")
     implicitSize: 24 // TODO Config
+    backer.smooth: true
+    mipmap: true
   }
 
   StyledText {

@@ -268,6 +268,8 @@ FocusScope {
           source: Network.getNetworkIcon(networkColumn.strength)
           fillMode: Image.PreserveAspectFit
           height: 16
+          smooth: true
+          mipmap: true
         }
 
         StyledText {

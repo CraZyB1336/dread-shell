@@ -48,6 +48,8 @@ Rectangle {
       Layout.leftMargin: parent.spacing
       fillMode: Image.PreserveAspectFit
       source: Quickshell.iconPath(root.source)
+      smooth: true
+      mipmap: true
     }
 
     StyledText {

@@ -175,9 +175,11 @@ FocusScope {
         Image {
           id: icon
           anchors.verticalCenter: parent.verticalCenter
-          source: Audio.getAudioIcon(audioColumn.volume)
+          source: Audio.getAudioIcon(audioColumn.volume, audioColumn.modelData.audio.muted)
           fillMode: Image.PreserveAspectFit
           height: 16
+          smooth: true
+          mipmap: true
         }
 
         StyledText {
@@ -225,31 +227,65 @@ FocusScope {
 
         RowLayout {
           Layout.fillWidth: true
+          spacing: 0
 
           StyledSlider {
             Layout.fillWidth: true
             from: 0
             to: 1
             value: audioColumn.volume
-            stepSize: 0.01
+            stepSize: bigStep ? 0.1 : 0.01
+            property bool bigStep: false
+
+            Keys.onPressed: (event) => {
+              if (event.key === Qt.Key_Shift) bigStep = true;
+              else bigStep = false;
+            }
+
+            Keys.onReleased: (event) => {
+              if (event.key === Qt.Key_Shift) bigStep = false;
+            }
+
+            onMoved: Audio.setVolume(audioColumn.modelData, value)
           }
 
-          StyledText {
-            text: `${(audioColumn.volume * 100).toFixed(0)}%`
-            color: '#8e8e8e'
-            font.pixelSize: 12
-            activeFocusOnTab: false
+          Item {
+            implicitWidth: 40
+            implicitHeight: volumeText.implicitHeight
+
+            StyledText {
+              id: volumeText
+              anchors.right: parent.right
+              text: `${(audioColumn.volume * 100).toFixed(0)}%`
+              color: '#8e8e8e'
+              font.pixelSize: 12
+              activeFocusOnTab: false
+            }
           }
         }
 
-        StyledButtonAlt {
-          text: "PROPERTIES"
+        RowLayout {
+          Layout.fillWidth: true
 
-          buttonText.font.italic: true
-          buttonText.font.pixelSize: 12
-          buttonText.color: activeFocus ? "#ffffff" : "#424242"
+          StyledButtonAlt {
+            text: "PROPERTIES"
 
-          Behavior on buttonText.color { ColorAnim {} }
+            buttonText.font.italic: true
+            buttonText.font.pixelSize: 12
+            buttonText.color: activeFocus ? "#ffffff" : "#424242"
+
+            Behavior on buttonText.color { ColorAnim {} }
+          }
+
+          Item {
+            Layout.fillWidth: true
+          }
+
+          StyledButton {
+            text: audioColumn.modelData.audio.muted ? "Unmute" : "Mute"
+            buttonText.font.pixelSize: 12
+            onClicked: Audio.toggleMute(audioColumn.modelData)
+          }
         }
       }
     }

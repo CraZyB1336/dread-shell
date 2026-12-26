@@ -49,6 +49,8 @@ Rectangle {
         width: styledField.height - root.paddingY * 2
         fillMode: Image.PreserveAspectFit
         source: Quickshell.iconPath(root.iconPath)
+        smooth: true
+        mipmap: true
       }
 
       TextInput {
