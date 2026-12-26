@@ -349,8 +349,11 @@ FocusScope {
             implicitHeight: 0
           }
 
-          StyledButton {
-            text: Network.getNetworkState(actionsWrapper.netState).toUpperCase()
+          StyledIconButton {
+            iconSize: 16
+            source: actionsWrapper.netState === QSNetwork.ConnectionState.Connected 
+                    || actionsWrapper.netState === QSNetwork.ConnectionState.Disconnecting ? "deny" 
+                    : "accept"
             disabled: actionsWrapper.netState === QSNetwork.ConnectionState.Connecting
                       || actionsWrapper.netState === QSNetwork.ConnectionState.Disconnecting
 
@@ -360,8 +363,6 @@ FocusScope {
 
             Keys.onDownPressed: nextItemInFocusChain(true).forceActiveFocus(Qt.TabFocusReason)
             Keys.onUpPressed: nextItemInFocusChain(false).forceActiveFocus(Qt.BacktabFocusReason)
-
-            buttonText.font.pixelSize: 12
           }
         }
       }

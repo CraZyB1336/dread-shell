@@ -259,14 +259,16 @@ FocusScope {
           }
 
           StyledIconButton {
+            iconSize: 16
             source: audioColumn.modelData.audio.muted ? "volume_third" : "volume_mute"
             onClicked: Audio.toggleMute(audioColumn.modelData)
           }
 
           StyledIconButton {
-            enabled: audioColumn.modelData !== Audio.output
+            iconSize: 16
+            disabled: audioColumn.modelData === Audio.output
             source: "accept"
-            onClicked: Audio.toggleMute(audioColumn.modelData)
+            onClicked: Audio.setDefaultOutput(audioColumn.modelData)
           }
         }
       }

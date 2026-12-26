@@ -23,8 +23,8 @@ Item {
 
   opacity: disabled ? 0.5 : 1.0
 
-  Keys.onReturnPressed: clicked()
-  Keys.onEnterPressed: clicked()
+  Keys.onReturnPressed: if (!disabled) clicked()
+  Keys.onEnterPressed: if (!disabled) clicked()
 
   activeFocusOnTab: true
 
