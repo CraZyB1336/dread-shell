@@ -6,19 +6,16 @@ import qs.components
 import qs.modules.bar.state
 import qs.daemons
 
-ColumnLayout {
+StyledFlickable {
   id: root
 
   required property PopoutState popoutState
 
-  Layout.fillWidth: true
-  Layout.fillHeight: true
-
-  spacing: 20
-
+  showScrollBar: contentHeight > height
+  contentHeight: container.implicitHeight
+  
   ColumnLayout {
-    Layout.fillWidth: true
-
+    id: container
     spacing: 40
 
     Repeater {

@@ -86,7 +86,7 @@ Rectangle {
     }
   }
 
-  HoverHandler {
-    cursorShape: Qt.IBeamCursor
+  FocusHoverHandler {
+    item: styledField
   }
 }

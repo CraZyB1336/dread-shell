@@ -1,6 +1,7 @@
 pragma Singleton
 import QtQuick
 import Quickshell
+import Dread.Fuzzy
 
 Singleton {
   id: root
@@ -36,6 +37,11 @@ Singleton {
     desktopApps
   ]
 
+  readonly property var conjoinedItems: [
+    ... systemTray.items,
+    ... desktopApps.items
+  ]
+
   function launch(app) {
     if (app.runInTerminal) {
       Quickshell.execDetached({
@@ -45,5 +51,34 @@ Singleton {
     } else {
       app.execute();
     }
+  }
+
+  Timer {
+    id: debounce
+    interval: 300
+    repeat: false
+    onTriggered: {
+      const indices = Fuzzy.rank(root.query, root.conjoinedItems.map(a => a.text), root.limit);
+      const result = [];
+
+      for (const index of indices) {
+        result.push(root.conjoinedItems[index]);
+      }
+
+      root.queryResultItems = result;
+    }
+  }
+
+  property var queryResultItems
+  property string query
+  property int limit: 8
+
+  function queryItems(query: string) {
+    root.query = query;
+    debounce.restart();
+  }
+
+  function setLimit(limit: int) {
+    root.limit = limit;
   }
 }

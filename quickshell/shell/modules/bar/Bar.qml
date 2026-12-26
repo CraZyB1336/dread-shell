@@ -47,9 +47,9 @@ Item {
 
       Clock { onClicked: root.popoutState.setPopout(popout) }
 
-      Audio { onClicked: root.popoutState.setPopout(popout) }
-
       AppLibrary { onClicked: root.popoutState.setPopout(popout) }
+
+      Audio { onClicked: root.popoutState.setPopout(popout) }
 
       Network { onClicked: root.popoutState.setPopout(popout) }
 

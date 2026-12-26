@@ -85,29 +85,6 @@ FocusScope {
 
           activeFocusOnTab: false
 
-          function ensureVisible(item: Item) {
-            scrollAnim.stop();
-
-            const top = item.mapToItem(contentItem, 0, 0).y;
-            const bottom = top + item.height;
-
-            let target = contentY;
-            if (top < contentY) target = top;
-            if (bottom > contentY + height) target = bottom - height;
-
-            if (target !== contentY) {
-              scrollAnim.to = target;
-              scrollAnim.start();
-            }
-          }
-
-          Anim {
-            id: scrollAnim
-            duration: 150
-            target: flickable
-            property: "contentY"
-          }
-
           ColumnLayout {
             id: audiosColumn
             width: flickable.width

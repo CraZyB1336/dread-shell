@@ -18,5 +18,6 @@ set(QML_OUT "${CMAKE_BINARY_DIR}/qml")
 
 # Subdirectories
 add_subdirectory(src/files) # Directory
+add_subdirectory(src/fuzzy) # Fuzzy
 
 install(DIRECTORY "${QML_OUT}/Dread" DESTINATION "${INSTALL_QMLDIR}")

@@ -17,7 +17,6 @@ hl.bind("SUPER + Q", hl.dsp.exec_cmd("kitty")) -- Kitty Terminal
 hl.bind("SUPER + SHIFT + Q", hl.dsp.exec_cmd("code")) -- VSCode
 hl.bind("SUPER + SHIFT + N + Q", hl.dsp.exec_cmd("code ~/.nixos-config")) -- NixOS Config
 hl.bind("SUPER + SHIFT + H + Q", hl.dsp.exec_cmd("code ~/Projects/dread-shell")) -- Hyprland + Quickshell Config
-hl.bind("SUPER + W", hl.dsp.exec_cmd("pkill wofi || wofi --show drun"))
 
 -- Screenshot
 hl.bind("SUPER + SHIFT + S", hl.dsp.exec_cmd("grim -g \"$(slurp)\" -"))
@@ -28,7 +27,7 @@ hl.bind("SUPER + SHIFT + S", hl.dsp.exec_cmd("grim -g \"$(slurp)\" -"))
 -- hl.bind("XF86AudioRaiseVolume", hl.dsp.global("quickshell:volumeUp"), { locked = true; })
 -- hl.bind("XF86AudioLowerVolume", hl.dsp.global("quickshell:volumeDown"), { locked = true; })
 -- hl.bind("XF86AudioMute", hl.dsp.global("quickshell:volumeMute"), { locked = true;  })
-hl.bind("SUPER + E", hl.dsp.global("dread:app-library"))
+hl.bind("SUPER + W", hl.dsp.global("dread:app-library"))
 
 -- Windows
 hl.bind("SUPER + P", hl.dsp.window.pseudo())
