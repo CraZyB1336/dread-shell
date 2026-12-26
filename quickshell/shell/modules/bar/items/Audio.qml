@@ -9,7 +9,7 @@ ItemWrapper {
 
   Image {
     id: icon
-    source: Quickshell.iconPath("volume_twothird")
+    source: Audio.ready && !Audio.muted ? Audio.getAudioIcon(Audio.volume) : Quickshell.iconPath("volume_mute")
     height: 16
     fillMode: Image.PreserveAspectFit
     mipmap: true

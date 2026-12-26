@@ -10,9 +10,10 @@ Singleton {
   readonly property var systemTray: ({
     title: "SYSTEM TRAY",
     items: [
-      { text: "POWER", icon: "power", action: ({ popout }) => popout.setPopout("power") },
-      { text: "BATTERY", icon: "battery_cell", action: ({ popout }) => popout.setPopout("battery") },
-      { text: "WI-FI", icon: "wifi_twothird", action: ({ popout }) => popout.setPopout("network") },
+      { text: "Power", icon: "power", action: ({ popout }) => popout.setPopout("power") },
+      { text: "Battery", icon: "battery_cell", action: ({ popout }) => popout.setPopout("battery") },
+      { text: "Wi-Fi", icon: "wifi_twothird", action: ({ popout }) => popout.setPopout("network") },
+      { text: "Audio", icon: "volume_third", action: ({ popout }) => popout.setPopout("audio") },
     ],
   })
 

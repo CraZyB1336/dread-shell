@@ -31,7 +31,6 @@ Singleton {
   // Wired
   readonly property Network connectedWiredNetwork: wiredDevice?.network ?? null
 
-  // TODO change to icon library or whatever it is called
   readonly property list<string> wifiIcons: [
     Quickshell.iconPath("wifi_empty"),
     Quickshell.iconPath("wifi_third"),

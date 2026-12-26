@@ -113,6 +113,11 @@ ContentContainer {
     sourceComponent: Network {}
   }
 
+  Content {
+    popoutName: "audio"
+    sourceComponent: Audio {}
+  }
+
   component Content: Loader {
     id: content
 
@@ -124,7 +129,8 @@ ContentContainer {
     onLoaded: focusItem()
     onEnabledChanged: focusItem()
     
-    anchors.centerIn: parent
+    anchors.top: parent.top
+    anchors.horizontalCenter: parent.horizontalCenter
 
     active: false
     opacity: 0

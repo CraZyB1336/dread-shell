@@ -43,6 +43,7 @@ Rectangle {
 
     Image {
       Layout.alignment: Qt.AlignVCenter
+      Layout.preferredHeight: 24
       Layout.preferredWidth: 24
       Layout.leftMargin: parent.spacing
       fillMode: Image.PreserveAspectFit
