@@ -258,9 +258,14 @@ FocusScope {
             Layout.fillWidth: true
           }
 
-          StyledButton {
-            text: audioColumn.modelData.audio.muted ? "Unmute" : "Mute"
-            buttonText.font.pixelSize: 12
+          StyledIconButton {
+            source: audioColumn.modelData.audio.muted ? "volume_third" : "volume_mute"
+            onClicked: Audio.toggleMute(audioColumn.modelData)
+          }
+
+          StyledIconButton {
+            enabled: audioColumn.modelData !== Audio.output
+            source: "accept"
             onClicked: Audio.toggleMute(audioColumn.modelData)
           }
         }

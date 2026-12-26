@@ -46,8 +46,9 @@ Singleton {
   ]
 
   readonly property var conjoinedItems: [
-    ... systemTray.items,
-    ... desktopApps.items
+    ...systemTray.items,
+    ...desktopApps.items,
+    ...widgets.items,
   ]
 
   function launch(app) {

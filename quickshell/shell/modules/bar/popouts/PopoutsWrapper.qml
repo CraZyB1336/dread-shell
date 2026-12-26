@@ -4,6 +4,7 @@ import QtQuick
 
 import qs.modules.bar.state
 import qs.modules.applibrary
+import qs.modules.fileexplorer
 import qs.components.containers
 import qs.components
 
@@ -95,6 +96,12 @@ ContentContainer {
     sourceComponent: AppLibrary {
       popoutState: root.popoutState
     }
+  }
+
+  // Widgets
+  Content {
+    popoutName: "fileexplorer"
+    sourceComponent: FilesWrapper {}
   }
 
   // System tray

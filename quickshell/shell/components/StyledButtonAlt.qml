@@ -57,6 +57,7 @@ Item {
   }
 
   TapHandler {
+    enabled: !root.disabled
     onTapped: root.clicked()
   }
 }
