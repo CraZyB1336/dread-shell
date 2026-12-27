@@ -36,7 +36,7 @@ Flickable {
 
   ScrollBar.vertical: ScrollBar {
     policy: root.showScrollBar ? ScrollBar.AlwaysOn : ScrollBar.AlwaysOff
-    opacity: hover.hovered ? 1.0 : 0.0
+    opacity: hovered || hover.hovered ? 1.0 : 0.0
 
     Behavior on opacity { Anim {} }
   }

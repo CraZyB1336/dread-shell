@@ -1,8 +1,6 @@
 import QtQuick
 import QtQuick.Layouts
 
-import qs.components
-
 FocusScope {
   id: root
 
@@ -12,6 +10,6 @@ FocusScope {
   ColumnLayout {
     anchors.fill: parent
 
-    
+    FilesView {}
   }
 }

@@ -64,7 +64,7 @@ Singleton {
 
   Timer {
     id: debounce
-    interval: 300
+    interval: 150
     repeat: false
     onTriggered: {
       const indices = Fuzzy.rank(root.query, root.conjoinedItems.map(a => a.text), root.limit);
