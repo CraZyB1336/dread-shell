@@ -3,6 +3,7 @@ import QtQuick.Layouts
 import Quickshell
 
 import qs.components
+import qs.config
 
 Rectangle {
   id: root
@@ -15,7 +16,7 @@ Rectangle {
   property string source: ""
 
   activeFocusOnTab: true
-  color: root.activeFocus ? "#1affffff" : "transparent"
+  color: root.activeFocus ? Tokens.palette.focus : "transparent"
 
   Behavior on color {
     ColorAnim {}

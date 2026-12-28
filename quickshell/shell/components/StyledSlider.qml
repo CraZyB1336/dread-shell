@@ -2,6 +2,8 @@ import QtQuick
 import QtQuick.Controls
 import Quickshell
 
+import qs.config
+
 Slider {
   id: root
 
@@ -15,11 +17,11 @@ Slider {
     anchors.verticalCenter: parent.verticalCenter
     implicitHeight: root.backgroundHeight
     height: implicitHeight
-    color: "#1affffff"
+    color: Tokens.palette.focus
 
     radius: implicitHeight
     border.width: 1
-    border.color: root.activeFocus ? '#8e8e8e' : '#424242' // TODO change to config
+    border.color: root.activeFocus ? Tokens.palette.borderFocus : Tokens.palette.border
 
     Behavior on border.color { ColorAnim {} }
 
@@ -31,6 +33,7 @@ Slider {
       radius: root.focus ? 0 : height
       topLeftRadius: height
       bottomLeftRadius: height
+      color: Tokens.palette.textPrimary
 
       Behavior on radius { Anim {} }
     }

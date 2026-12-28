@@ -4,6 +4,7 @@ import QtQuick
 import Quickshell
 
 import qs.components
+import qs.config
 
 Rectangle {
   id: root
@@ -15,7 +16,12 @@ Rectangle {
   readonly property int workspaceId: index + 1
   property bool greyScaleIcons: false
 
-  readonly property color calculatedColor: Qt.rgba(1.0, 1.0, 1.0, root.distance) // change color values to config
+  readonly property color calculatedColor: Qt.rgba(
+    Tokens.palette.iconPrimary.r,
+    Tokens.palette.iconPrimary.g,
+    Tokens.palette.iconPrimary.b,
+    root.distance
+  )
 
 
   implicitWidth: 8

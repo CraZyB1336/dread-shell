@@ -3,6 +3,7 @@ pragma ComponentBehavior: Bound
 import QtQuick
 
 import qs.components
+import qs.config
 
 Item {
   id: root
@@ -47,7 +48,7 @@ Item {
     implicitHeight: 1
     anchors.left: parent.left
     anchors.bottom: parent.bottom
-    color: "#ffffff" // TODO config
+    color: Tokens.palette.textPrimary
 
     Behavior on width { Anim {} }
   }

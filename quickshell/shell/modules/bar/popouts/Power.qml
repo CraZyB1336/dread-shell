@@ -1,9 +1,8 @@
 import QtQuick
-import Quickshell
-import Quickshell.Widgets
 
 import qs.components
 import qs.services
+import qs.config
 
 FocusScope {
   id: root
@@ -62,7 +61,7 @@ FocusScope {
       implicitHeight: parent.implicitHeight
       implicitWidth: parent.implicitHeight
       radius: parent.implicitHeight
-      color: iconText.activeFocus ? "#1affffff" : "transparent"
+      color: iconText.activeFocus ? Tokens.palette.focus : "transparent"
 
       Behavior on color { ColorAnim {} }
     }

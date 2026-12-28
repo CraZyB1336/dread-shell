@@ -6,6 +6,7 @@ import Quickshell
 
 import qs.services
 import qs.components
+import qs.config
 
 FocusScope {
   id: root
@@ -41,7 +42,7 @@ FocusScope {
 
         StyledText {
           text: Audio.ready ? "CONNECTED AUDIO OUTPUT" : "NO AUDIO OUTPUT"
-          color: '#8e8e8e'
+          color: Tokens.palette.textSecondary
           font.pixelSize: 12
           activeFocusOnTab: false
         }
@@ -68,7 +69,7 @@ FocusScope {
 
         StyledText {
           text: "AUDIO OUTPUTS"
-          color: '#8e8e8e'
+          color: Tokens.palette.textSecondary
           font.pixelSize: 12
           activeFocusOnTab: false
         }
@@ -175,7 +176,7 @@ FocusScope {
 
       Rectangle {
         anchors.fill: parent
-        color: audioItem.activeFocus ? '#1affffff' : 'transparent'
+        color: audioItem.activeFocus ? Tokens.palette.focus : 'transparent'
         radius: 4
 
         Behavior on color { ColorAnim {} }
@@ -232,7 +233,7 @@ FocusScope {
               id: volumeText
               anchors.right: parent.right
               text: `${(audioColumn.volume * 100).toFixed(0)}%`
-              color: '#8e8e8e'
+              color: Tokens.palette.textSecondary
               font.pixelSize: 12
               activeFocusOnTab: false
             }
@@ -247,7 +248,7 @@ FocusScope {
 
             buttonText.font.italic: true
             buttonText.font.pixelSize: 12
-            buttonText.color: activeFocus ? "#ffffff" : "#424242"
+            buttonText.color: activeFocus ? Tokens.palette.textPrimary : Tokens.palette.textTertiary
 
             Behavior on buttonText.color { ColorAnim {} }
           }

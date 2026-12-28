@@ -3,6 +3,8 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import Quickshell
 
+import qs.config
+
 Rectangle {
   id: root
 
@@ -18,13 +20,13 @@ Rectangle {
 
   signal clicked()
 
-  color: activeFocus ? '#1affffff' : 'transparent'
+  color: activeFocus ? Tokens.palette.focus : 'transparent'
 
   implicitHeight: iconSize + paddingY * 2
   implicitWidth: iconSize + paddingX * 2
 
   border.width: 1
-  border.color: activeFocus ? '#8e8e8e' : '#424242' // TODO change to config
+  border.color: activeFocus ? Tokens.palette.borderFocus : Tokens.palette.border
   radius: 4
 
   opacity: disabled ? 0.5 : 1.0

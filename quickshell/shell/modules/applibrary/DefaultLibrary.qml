@@ -5,6 +5,7 @@ import QtQuick.Layouts
 import qs.components
 import qs.modules.bar.state
 import qs.services
+import qs.config
 
 StyledFlickable {
   id: root
@@ -27,7 +28,7 @@ StyledFlickable {
 
         StyledText {
           text: columnContainer.modelData.title
-          color: '#8e8e8e'
+          color: Tokens.palette.textSecondary
           font.pixelSize: 12
           activeFocusOnTab: false
         }

@@ -6,6 +6,7 @@ import Dread.Directory
 
 import qs.components
 import qs.services
+import qs.config
 
 ColumnLayout {
   id: root
@@ -29,7 +30,7 @@ ColumnLayout {
       Layout.fillWidth: true
       text: "Name"
       font.pixelSize: 14
-      color: "#424242"
+      color: Tokens.palette.textTertiary
     }
 
     Item { implicitWidth: 1 }
@@ -39,7 +40,7 @@ ColumnLayout {
       Layout.preferredWidth: 60
       text: "Size"
       font.pixelSize: 14
-      color: "#424242"
+      color: Tokens.palette.textTertiary
     }
 
     Item { implicitWidth: 1 }
@@ -49,14 +50,14 @@ ColumnLayout {
       Layout.preferredWidth: 72
       text: "Modified"
       font.pixelSize: 14
-      color: "#424242"
+      color: Tokens.palette.textTertiary
     }
   }
 
   Rectangle {
     Layout.fillWidth: true
     implicitHeight: 1
-    color: "#424242"
+    color: Tokens.palette.border
   }
 
   Item {
@@ -71,7 +72,7 @@ ColumnLayout {
       Rectangle {
         Layout.fillHeight: true
         implicitWidth: 1
-        color: "#424242"
+        color: Tokens.palette.border
       }
 
       Item { Layout.preferredWidth: root.sizeColumnWidth }
@@ -79,7 +80,7 @@ ColumnLayout {
       Rectangle {
         Layout.fillHeight: true
         implicitWidth: 1
-        color: "#424242"
+        color: Tokens.palette.border
       }
 
       Item { Layout.preferredWidth: root.modifiedColumnWidth }
@@ -168,7 +169,7 @@ ColumnLayout {
         Rectangle {
           anchors.fill: parent
           radius: 4
-          color: fileRow.activeFocus ? '#2affffff' : hover.hovered ? "#1affffff" : 'transparent'
+          color: fileRow.activeFocus ? Tokens.palette.focus : hover.hovered ? Tokens.palette.hover : 'transparent'
           activeFocusOnTab: false
         }
 

@@ -3,6 +3,8 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import Quickshell
 
+import qs.config
+
 Rectangle {
   id: root
 
@@ -19,13 +21,13 @@ Rectangle {
   property bool iconEnabled: false
   property string iconPath: "search"
 
-  color: fieldText.activeFocus ? '#1affffff' : 'transparent'
+  color: fieldText.activeFocus ? Tokens.palette.focus : 'transparent'
 
   implicitWidth: Math.max(rowContainer.implicitWidth, placeholderLabel.implicitWidth + paddingX * 2)
   implicitHeight: Math.max(fieldText.implicitHeight, placeholderLabel.implicitHeight + paddingY * 2)
 
   border.width: 1
-  border.color: fieldText.activeFocus ? '#8e8e8e' : '#424242' // TODO change to config
+  border.color: fieldText.activeFocus ? Tokens.palette.borderFocus : Tokens.palette.border
   radius: 4
 
   opacity: disabled ? 0.5 : 1.0

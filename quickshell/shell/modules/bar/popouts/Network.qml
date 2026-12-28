@@ -7,6 +7,7 @@ import Quickshell.Networking as QSNetwork
 
 import qs.services
 import qs.components
+import qs.config
 
 FocusScope {
   id: root
@@ -50,7 +51,7 @@ FocusScope {
 
         StyledText {
           text: Network.connectedDevice ? `CONNECTED ${Network.connectedDevice.type === QSNetwork.DeviceType.Wifi ? "WI-FI" : "ETHERNET"}` : "NO INTERNET CONNECTION"
-          color: '#8e8e8e'
+          color: Tokens.palette.textSecondary
           font.pixelSize: 12
           activeFocusOnTab: false
         }
@@ -77,7 +78,7 @@ FocusScope {
 
         StyledText {
           text: "WI-FI NETWORKS"
-          color: '#8e8e8e'
+          color: Tokens.palette.textSecondary
           font.pixelSize: 12
           activeFocusOnTab: false
         }
@@ -133,7 +134,7 @@ FocusScope {
       visible: root.revealWidth > root.columnWidth
       Layout.fillHeight: true
       implicitWidth: 1
-      color: "#424242"
+      color: Tokens.palette.border
     }
 
     ColumnLayout {
@@ -153,7 +154,7 @@ FocusScope {
           spacing: 4
           StyledText {
             text: `${fieldRow.modelData} :`
-            color: "#8e8e8e"
+            color: Tokens.palette.textSecondary
             font.pixelSize: 16
           }
 
@@ -163,7 +164,7 @@ FocusScope {
               if (fieldRow.modelData === "security") return QSNetwork.WifiSecurityType.toString(root.selectedModelData["security"]);
               return root.selectedModelData[fieldRow.modelData];
             }
-            color: "#8e8e8e"
+            color: Tokens.palette.textSecondary
             font.pixelSize: 16
             font.italic: true
           }
@@ -181,7 +182,7 @@ FocusScope {
           text: "CLOSE"
           buttonText.font.italic: true
           buttonText.font.pixelSize: 12
-          buttonText.color: activeFocus ? "#ffffff" : "#424242"
+          buttonText.color: activeFocus ? Tokens.palette.textPrimary : Tokens.palette.textTertiary
 
           Behavior on buttonText.color { ColorAnim {} }
 
@@ -263,7 +264,7 @@ FocusScope {
 
       Rectangle {
         anchors.fill: parent
-        color: networkItem.activeFocus ? '#1affffff' : 'transparent'
+        color: networkItem.activeFocus ? Tokens.palette.focus : 'transparent'
         radius: 4
 
         Behavior on color { ColorAnim {} }
@@ -330,7 +331,7 @@ FocusScope {
             text: "PROPERTIES"
             buttonText.font.italic: true
             buttonText.font.pixelSize: 12
-            buttonText.color: activeFocus ? "#ffffff" : "#424242"
+            buttonText.color: activeFocus ? Tokens.palette.textPrimary : Tokens.palette.textTertiary
 
             Behavior on buttonText.color { ColorAnim {} }
 

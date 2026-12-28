@@ -5,6 +5,7 @@ import QtQuick.Layouts
 import qs.components
 import qs.modules.bar.state
 import qs.services
+import qs.config
 
 ColumnLayout {
   id: root
@@ -13,7 +14,7 @@ ColumnLayout {
 
   StyledText {
     text: "SEARCH RESULTS"
-    color: '#8e8e8e'
+    color: Tokens.palette.textSecondary
     font.pixelSize: 12
     activeFocusOnTab: false
   }
@@ -41,6 +42,6 @@ ColumnLayout {
   StyledText {
     visible: root.queryResults.length === 0
     text: "Could not find anything related to your query"
-    color: '#8e8e8e'
+    color: Tokens.palette.textSecondary
   }
 }

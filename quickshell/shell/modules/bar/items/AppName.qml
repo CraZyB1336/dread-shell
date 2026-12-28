@@ -1,6 +1,5 @@
 import QtQuick
 import Quickshell
-import Quickshell.Widgets
 import Quickshell.Hyprland
 
 import qs.components
@@ -55,6 +54,6 @@ Row {
     anchors.verticalCenter: parent.verticalCenter
     text: root.currentName
     font.italic: true
-    color: "#8e8e8e"
+    color: Tokens.palette.textSecondary
   }
 }

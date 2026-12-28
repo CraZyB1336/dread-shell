@@ -1,7 +1,9 @@
 import QtQuick
 
+import qs.config
+
 Text {
-  color: "#ffffff" // TODO change to config
+  color: Tokens.palette.textPrimary
 
   font.family: "Satoshi"
   font.pixelSize: 16
