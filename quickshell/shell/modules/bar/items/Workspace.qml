@@ -2,7 +2,6 @@ pragma ComponentBehavior: Bound
 
 import QtQuick
 import Quickshell
-import Quickshell.Widgets
 
 import qs.components
 
@@ -29,15 +28,13 @@ Rectangle {
 
   Behavior on color { ColorAnim {} }
 
-  IconImage {
+  StyledIcon {
     anchors.centerIn: parent
     visible: root.hasApps
     source: Quickshell.iconPath("app")
-    implicitSize: root.isSelected ? 20 : 16 // TODO change to config
+    size: root.isSelected ? 20 : 16 // TODO change to config
     opacity: root.distance
-    backer.smooth: true
-    mipmap: true
 
-    Behavior on implicitSize { Anim {} }
+    Behavior on size { Anim {} }
   }
 }

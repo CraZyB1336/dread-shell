@@ -10,6 +10,8 @@ FocusScope {
   ColumnLayout {
     anchors.fill: parent
 
+    FilesBar {}
+
     FilesView {}
   }
 }

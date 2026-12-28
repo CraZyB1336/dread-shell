@@ -4,7 +4,7 @@ import QtQuick.Layouts
 
 import qs.components
 import qs.modules.bar.state
-import qs.daemons
+import qs.services
 
 FocusScope {
   id: root
@@ -29,12 +29,15 @@ FocusScope {
     StyledField {
       id: searchBar
       Layout.fillWidth: true
-      Layout.maximumWidth: root.implicitWidth
       placeholder: "Search - System Tray, Widgets, Applications ..."
       iconEnabled: true
       iconPath: "search"
 
       onTextChanged: AppEntries.queryItems(text)
+      fieldText.onAccepted: {
+        const next = searchBar.fieldText.nextItemInFocusChain() as AppIconText;
+        if (next) next.open();
+      }
     }
 
     Item {

@@ -14,14 +14,11 @@ Item {
   implicitWidth: implicitSize + padding * 2
   implicitHeight: implicitSize + padding * 2
 
-  Image {
+  StyledIcon {
     id: icon
     anchors.centerIn: parent
-    width: root.implicitSize
-    fillMode: Image.PreserveAspectFit
+    size: root.implicitSize
     source: Quickshell.iconPath(root.source)
-    smooth: true
-    mipmap: true
   }
 
   Item {

@@ -41,15 +41,17 @@ Rectangle {
 
     spacing: root.spacing
 
-    Image {
+    Item {
+      implicitHeight: 24
+      implicitWidth: 24
+
       Layout.alignment: Qt.AlignVCenter
-      Layout.preferredHeight: 24
-      Layout.preferredWidth: 24
       Layout.leftMargin: parent.spacing
-      fillMode: Image.PreserveAspectFit
-      source: Quickshell.iconPath(root.source)
-      smooth: true
-      mipmap: true
+      
+      StyledIcon {
+        size: 24
+        source: Quickshell.iconPath(root.source)
+      }
     }
 
     StyledText {

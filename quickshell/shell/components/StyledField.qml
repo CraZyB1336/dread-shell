@@ -13,6 +13,7 @@ Rectangle {
   readonly property alias contentItem: contentArea
   property alias fieldText: styledField
   property alias text: styledField.text
+  property alias icon: iconImage
   property string placeholder
   property bool disabled: false
   property bool iconEnabled: false
@@ -42,15 +43,12 @@ Rectangle {
       anchors.leftMargin: spacing
       spacing: root.paddingX
 
-      Image {
-        id: icon
+      StyledIcon {
+        id: iconImage
         visible: root.iconEnabled
         anchors.verticalCenter: parent.verticalCenter
-        width: styledField.height - root.paddingY * 2
-        fillMode: Image.PreserveAspectFit
+        size: styledField.height - root.paddingY * 2
         source: Quickshell.iconPath(root.iconPath)
-        smooth: true
-        mipmap: true
       }
 
       TextInput {

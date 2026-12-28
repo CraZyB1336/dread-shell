@@ -149,14 +149,12 @@ FocusScope {
         anchors.leftMargin: 8
         anchors.rightMargin: 8
 
-        Image {
+        StyledIcon {
           id: icon
           anchors.verticalCenter: parent.verticalCenter
           source: Audio.getAudioIcon(audioColumn.volume, audioColumn.modelData.audio.muted)
-          fillMode: Image.PreserveAspectFit
-          height: 16
-          smooth: true
-          mipmap: true
+          size: 16
+          heightBased: true
         }
 
         StyledText {

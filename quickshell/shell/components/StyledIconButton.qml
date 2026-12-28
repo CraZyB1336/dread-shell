@@ -41,14 +41,11 @@ Rectangle {
     id: contentArea
     anchors.fill: parent
 
-    Image {
+    StyledIcon {
       id: icon
       anchors.centerIn: parent
-      width: root.iconSize
-      fillMode: Image.PreserveAspectFit
+      size: root.iconSize
       source: Quickshell.iconPath(root.source)
-      smooth: true
-      mipmap: true
     }
   }
 

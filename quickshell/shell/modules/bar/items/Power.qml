@@ -1,16 +1,15 @@
 import QtQuick
 import Quickshell
-import Quickshell.Widgets
+
+import qs.components
 
 ItemWrapper {
   id: root
   popout: "power"
 
-  IconImage {
+  StyledIcon {
     id: icon
     source: Quickshell.iconPath("power")
-    implicitSize: 16
-    smooth: true
-    mipmap: true
+    size: 16
   }
 }

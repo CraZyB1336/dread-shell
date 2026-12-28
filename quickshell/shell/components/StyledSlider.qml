@@ -42,13 +42,10 @@ Slider {
     implicitHeight: root.backgroundHeight
     implicitWidth: root.backgroundHeight
 
-    Image {
+    StyledIcon {
       anchors.centerIn: parent
       source: Quickshell.iconPath("app")
-      sourceSize: Qt.size(root.backgroundHeight * 2, root.backgroundHeight * 2)
-      fillMode: Image.PreserveAspectFit
-      width: root.backgroundHeight * 2
-      height: root.backgroundHeight * 2
+      size: root.backgroundHeight * 2
       smooth: true
       mipmap: true
 

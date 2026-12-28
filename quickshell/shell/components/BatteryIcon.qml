@@ -11,14 +11,12 @@ Item {
   implicitHeight: iconHeight
   implicitWidth: isSquareIcon ? iconHeight : iconWidth
 
-  Image {
+  StyledIcon {
     anchors.horizontalCenter: parent.horizontalCenter
     anchors.bottom: parent.bottom
-    width: root.iconHeight
-    fillMode: Image.PreserveAspectFit
+    size: root.iconHeight
+    widthBased: true
     source: Quickshell.iconPath("battery_cell")
-    smooth: true
-    mipmap: true
   }
 
   Item {
@@ -28,14 +26,10 @@ Item {
     height: root.iconHeight * (6 + 36 * root.percentage) / 48
     clip: true
 
-    Image {
+    StyledIcon {
       anchors.horizontalCenter: parent.horizontalCenter
       anchors.bottom: parent.bottom
-      width: root.iconHeight
-      smooth: true
-      mipmap: true
-
-      fillMode: Image.PreserveAspectFit
+      size: root.iconHeight
       source: Quickshell.iconPath("battery_percentage")
     }
   }

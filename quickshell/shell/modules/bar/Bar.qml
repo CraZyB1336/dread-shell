@@ -1,7 +1,7 @@
 import QtQuick
 import Quickshell
-import Quickshell.Widgets
 
+import qs.components
 import qs.components.containers
 import qs.modules.bar.items
 import qs.modules.bar.state
@@ -22,12 +22,10 @@ Item {
 
       spacing: 16 // TODO CHANGE TO CONFIG
 
-      IconImage {
+      StyledIcon {
         id: icon
         source: Quickshell.iconPath("logo_small")
-        implicitSize: 28 // TODO Change to config
-        backer.smooth: true
-        mipmap: true
+        size: 28
       }
 
       Workspaces {

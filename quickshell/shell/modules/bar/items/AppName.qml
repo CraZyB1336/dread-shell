@@ -44,12 +44,10 @@ Row {
 
   Behavior on width { Anim { duration: Tokens.animation.faster } }
 
-  IconImage {
+  StyledIcon {
     anchors.verticalCenter: parent.verticalCenter
     source: Quickshell.iconPath("app")
-    implicitSize: 24 // TODO Config
-    backer.smooth: true
-    mipmap: true
+    size: 24 // TODO Config
   }
 
   StyledText {

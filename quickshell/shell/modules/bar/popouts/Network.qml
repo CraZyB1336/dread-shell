@@ -239,14 +239,10 @@ FocusScope {
         anchors.leftMargin: 8
         anchors.rightMargin: 8
 
-        Image {
+        StyledIcon {
           id: icon
           anchors.verticalCenter: parent.verticalCenter
           source: Network.getNetworkIcon(networkColumn.strength)
-          fillMode: Image.PreserveAspectFit
-          height: 16
-          smooth: true
-          mipmap: true
         }
 
         StyledText {

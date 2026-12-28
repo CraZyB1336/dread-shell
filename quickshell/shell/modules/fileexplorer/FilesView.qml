@@ -22,6 +22,8 @@ ColumnLayout {
   RowLayout {
     Layout.fillWidth: true
 
+    Item { implicitWidth: 2 }
+
     StyledText {
       Layout.alignment: Qt.AlignVCenter
       Layout.fillWidth: true
@@ -95,17 +97,18 @@ ColumnLayout {
 
         Item { implicitWidth: 2 }
 
-        Image {
-          id: icon
-          asynchronous: true
+        Item {
           Layout.alignment: Qt.AlignVCenter
-          sourceSize.width: 16
-          sourceSize.height: 16
-          fillMode: Image.PreserveAspectFit
-          source: Quickshell.iconPath(fileRow.modelData.iconName, "app")
-          smooth: true
-          mipmap: true
-          activeFocusOnTab: false
+          implicitHeight: 16
+          implicitWidth: 16
+
+          StyledIcon {
+            id: icon
+            asynchronous: true
+            size: 16 // CONFIG
+            source: Quickshell.iconPath(fileRow.modelData.iconName, "app")
+            activeFocusOnTab: false
+          }
         }
 
         StyledText {

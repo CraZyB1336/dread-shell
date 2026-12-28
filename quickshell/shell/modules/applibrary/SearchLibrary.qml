@@ -4,7 +4,7 @@ import QtQuick.Layouts
 
 import qs.components
 import qs.modules.bar.state
-import qs.daemons
+import qs.services
 
 ColumnLayout {
   id: root
