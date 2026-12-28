@@ -41,11 +41,14 @@ FocusScope {
     }
 
     Item {
-      readonly property Item searchItem: searchContent.item as Item
+      readonly property real searchItemHeight: {
+        // Workaround to not get lint! And to not get warning
+        if (!searchContent.loaded || searchContent.item === null) return -1;
+        const content = searchContent.item as Item;
+        return content.implicitHeight;
+      }
       Layout.fillWidth: true
-      Layout.preferredHeight: root.searchActive 
-                              ? searchContent.loaded ? searchItem.implicitHeight : -1
-                              : 320
+      Layout.preferredHeight: root.searchActive ? searchItemHeight : 320
 
       Content {
         shown: !root.searchActive

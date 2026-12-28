@@ -1,14 +1,49 @@
 import QtQuick
 import QtQuick.Layouts
-import Quickshell
+import Dread.Directory
 
-import qs.services
 import qs.components
 
 RowLayout {
+  id: root
+
+  required property DirectoryModel dirModel
+
   Layout.fillWidth: true
 
+  Connections {
+    target: root.dirModel
+    function onPathChanged() {
+      pathField.pathText = root.dirModel.path;
+    }
+  }
+
   StyledIconButton {
+    id: parentIcon
     source: "up"
+    iconSize: 16
+    onClicked: root.dirModel.path = root.dirModel.parentPath
+  }
+
+  Item {
+    Layout.fillWidth: true
+    implicitHeight: parentIcon.implicitHeight
+
+    StyledField {
+      id: pathField
+      property string pathText: root.dirModel.path
+
+      placeholder: pathText;
+      implicitWidth: parent.width
+      implicitHeight: parentIcon.implicitHeight
+      fieldText.onActiveFocusChanged: {
+        if (fieldText.activeFocus) fieldText.text = pathText;
+        else {
+          pathText = fieldText.text;
+          fieldText.text = "";
+        }
+      }
+      fieldText.onAccepted: root.dirModel.path = fieldText.text
+    }
   }
 }

@@ -37,4 +37,10 @@ ColumnLayout {
       }
     }
   }
+
+  StyledText {
+    visible: root.queryResults.length === 0
+    text: "Could not find anything related to your query"
+    color: '#8e8e8e'
+  }
 }

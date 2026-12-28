@@ -8,20 +8,19 @@ import qs.modules.fileexplorer
 import qs.components.containers
 import qs.components
 
-ContentContainer {
+FocusScope {
   id: root
 
-  paddingX: 20
-  paddingY: 20
-  contentItem.anchors.topMargin: 0
-  
   required property PopoutState popoutState
-  readonly property Content currentContent: root.contentItem.children.find(c => c.popoutActive) ?? null
+  readonly property Content currentContent: container.contentItem.children.find(c => c.popoutActive) ?? null
 
   property bool activePopout: false
-  property real contentWidth: currentContent ? currentContent.implicitWidth + paddingX * 2 : 0
-  property real contentHeight: currentContent ? currentContent.implicitHeight + paddingY : 0
+  property real contentWidth: currentContent ? currentContent.implicitWidth + container.paddingX * 2 : 0
+  property real contentHeight: currentContent ? currentContent.implicitHeight + container.paddingY : 0
   property bool behaviorAnimate: false
+
+  implicitWidth: container.implicitWidth
+  implicitHeight: container.implicitHeight
 
   Keys.onEscapePressed: popoutState.closePopout()
 
@@ -38,18 +37,12 @@ ContentContainer {
     }
   }
 
-  clip: true
-  bottomRightRadius: 8
-  bottomLeftRadius: 8
-  implicitWidth: activePopout ? contentWidth : 0
-  implicitHeight: activePopout ? contentHeight : 0
-
   SequentialAnimation {
     id: openAnim
     running: false
 
     Anim {
-      target: root
+      target: container
       property: "implicitHeight"
       from: 0
       to: root.contentHeight
@@ -69,7 +62,7 @@ ContentContainer {
     }
 
     Anim {
-      target: root
+      target: container
       property: "implicitHeight"
       from: root.contentHeight
       to: 0
@@ -80,49 +73,63 @@ ContentContainer {
     }
   }
 
-  Behavior on implicitWidth {
-    enabled: root.behaviorAnimate
-    Anim {}
-  }
+  ContentContainer {
+    id: container
 
-  Behavior on implicitHeight {
-    enabled: root.behaviorAnimate
-    Anim {}
-  }
+    paddingX: 20
+    paddingY: 20
+    contentItem.anchors.topMargin: 0
 
-  // App library
-  Content {
-    popoutName: "applibrary"
-    sourceComponent: AppLibrary {
-      popoutState: root.popoutState
+    clip: true
+    bottomRightRadius: 8
+    bottomLeftRadius: 8
+    implicitWidth: root.activePopout ? root.contentWidth : 0
+    implicitHeight: root.activePopout ? root.contentHeight : 0
+
+    Behavior on implicitWidth {
+      enabled: root.behaviorAnimate
+      Anim {}
     }
-  }
 
-  // Widgets
-  Content {
-    popoutName: "fileexplorer"
-    sourceComponent: FilesWrapper {}
-  }
+    Behavior on implicitHeight {
+      enabled: root.behaviorAnimate
+      Anim {}
+    }
 
-  // System tray
-  Content {
-    popoutName: "power"
-    sourceComponent: Power {}
-  }
+    // App library
+    Content {
+      popoutName: "applibrary"
+      sourceComponent: AppLibrary {
+        popoutState: root.popoutState
+      }
+    }
 
-  Content {
-    popoutName: "battery"
-    sourceComponent: Battery {}
-  }
+    // Widgets
+    Content {
+      popoutName: "fileexplorer"
+      sourceComponent: FilesWrapper {}
+    }
 
-  Content {
-    popoutName: "network"
-    sourceComponent: Network {}
-  }
+    // System tray
+    Content {
+      popoutName: "power"
+      sourceComponent: Power {}
+    }
 
-  Content {
-    popoutName: "audio"
-    sourceComponent: Audio {}
+    Content {
+      popoutName: "battery"
+      sourceComponent: Battery {}
+    }
+
+    Content {
+      popoutName: "network"
+      sourceComponent: Network {}
+    }
+
+    Content {
+      popoutName: "audio"
+      sourceComponent: Audio {}
+    } 
   }
 
   component Content: Loader {
@@ -173,5 +180,5 @@ ContentContainer {
         }
       }
     ]
-  } 
+  }
 }

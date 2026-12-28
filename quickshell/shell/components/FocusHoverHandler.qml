@@ -7,7 +7,6 @@ HoverHandler {
 
   onHoveredChanged: {
     if (hovered) item.forceActiveFocus(true);
-    else item.focus = false;
   }
   cursorShape: Qt.PointingHandCursor
 }

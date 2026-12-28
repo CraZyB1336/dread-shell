@@ -9,22 +9,29 @@ import qs.components.containers
 import qs.modules.bar.popouts
 import qs.modules.bar.state
 import qs.modules.bar
+import qs.modules.contextmenu
 import qs.daemons
+import qs.services
 
 BlankWindow {
   id: root
   name: "content-drawers"
 
+  required property var modelData
   readonly property alias bar: barWrapper
   readonly property int barHeight: 42
-  readonly property list<Region> blurRegions: [barWrapper, popouts]
+  readonly property list<Region> blurRegions: [barWrapper, popouts, context]
     .filter(w => w.visible)
     .map(w => w.blurRegion)
     .filter(r => r !== null)
+  readonly property bool contextActive: ContextMenu.active && ContextMenu.screen.name === modelData.name
+
+  screen: modelData
 
   WlrLayershell.exclusionMode: ExclusionMode.Ignore
   WlrLayershell.layer: WlrLayer.Top
-  WlrLayershell.keyboardFocus: popoutStateMngr.popoutActive ? WlrKeyboardFocus.OnDemand : WlrKeyboardFocus.None
+  WlrLayershell.keyboardFocus: popoutStateMngr.popoutActive || contextActive 
+                               ? WlrKeyboardFocus.OnDemand : WlrKeyboardFocus.None
 
   anchors {
     top: true
@@ -42,12 +49,16 @@ BlankWindow {
   mask: Region {
     Region { item: barWrapper }
     Region { item: popouts }
+    Region { item: context }
   }
 
   HyprlandFocusGrab {
     windows: [root]
-    active: popoutStateMngr.popoutActive
-    onCleared: popoutStateMngr.closePopout()
+    active: popoutStateMngr.popoutActive || root.contextActive
+    onCleared: {
+      popoutStateMngr.closePopout();
+      ContextMenu.close();
+    }
   }
 
   PopoutState {
@@ -83,5 +94,29 @@ BlankWindow {
     anchors.top: parent.top
     anchors.topMargin: root.barHeight
     anchors.horizontalCenter: parent.horizontalCenter
+  }
+
+  MouseArea {
+    anchors.fill: parent
+    enabled: root.contextActive
+    acceptedButtons: Qt.AllButtons
+    onPressed: (mouse) => {
+      ContextMenu.close();
+      mouse.accepted = false;
+    }
+  }
+
+  ContextWrapper {
+    id: context
+    visible: root.contextActive
+    focus: root.contextActive
+    onFocusChanged: {
+      if (focus) return;
+      ContextMenu.close()
+      if (popouts.activePopout && !popouts.focus) popouts.focus = true;
+    }
+    Keys.onEscapePressed: ContextMenu.close()
+    x: ContextMenu.calculateTruePos(ContextMenu.anchor.x, width, root.modelData.width)
+    y: ContextMenu.calculateTruePos(ContextMenu.anchor.y, height, root.modelData.height)
   }
 }

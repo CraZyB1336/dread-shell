@@ -10,7 +10,7 @@ Variants {
 
   Scope {
     id: scope
-    required property var modelData
+    required property ShellScreen modelData
 
     Exclusions {
       screen: scope.modelData
@@ -19,7 +19,7 @@ Variants {
 
     ContentDrawer {
       id: content
-      screen: scope.modelData
+      modelData: scope.modelData
     }
   }
 }

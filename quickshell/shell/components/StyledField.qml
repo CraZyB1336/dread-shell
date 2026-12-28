@@ -54,7 +54,10 @@ Rectangle {
       TextInput {
         id: styledField
 
-        width: text === "" ? placeholderLabel.width : implicitWidth
+        width: {
+          const w = implicitWidth;
+          return text === "" ? placeholderLabel.width : w;
+        }
 
         rightPadding: root.paddingX
         topPadding: root.paddingY
