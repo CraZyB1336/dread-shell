@@ -12,6 +12,7 @@ import qs.modules.bar
 import qs.modules.contextmenu
 import qs.daemons
 import qs.services
+import qs.config
 
 BlankWindow {
   id: root
@@ -19,7 +20,6 @@ BlankWindow {
 
   required property var modelData
   readonly property alias bar: barWrapper
-  readonly property int barHeight: 42
   readonly property list<Region> blurRegions: [barWrapper, popouts, context]
     .filter(w => w.visible)
     .map(w => w.blurRegion)
@@ -78,7 +78,7 @@ BlankWindow {
   BarWrapper {
     id: barWrapper
     
-    barHeight: root.barHeight
+    barHeight: Tokens.layout.barHeight
     popoutState: popoutStateMngr
 
     anchors.top: parent.top
@@ -92,7 +92,7 @@ BlankWindow {
     popoutState: popoutStateMngr
 
     anchors.top: parent.top
-    anchors.topMargin: root.barHeight
+    anchors.topMargin: Tokens.layout.barHeight
     anchors.horizontalCenter: parent.horizontalCenter
   }
 

@@ -14,7 +14,7 @@ Row {
 
   width: implicitWidth
 
-  spacing: 12
+  spacing: Tokens.layout.spacingXS
 
   onActiveAppNameChanged: changeAnim.restart()
 
@@ -46,7 +46,7 @@ Row {
   StyledIcon {
     anchors.verticalCenter: parent.verticalCenter
     source: Quickshell.iconPath("app")
-    size: 24 // TODO Config
+    size: Tokens.layout.iconXL
   }
 
   StyledText {

@@ -4,14 +4,15 @@ import QtQuick
 
 import qs.components
 import qs.services
+import qs.config
 
 ItemWrapper {
   id: root
   popout: "clock"
 
   Item {
-    implicitWidth: 64 // TODO change to config
-    implicitHeight: 20
+    implicitWidth: Tokens.layout.clockWidth
+    implicitHeight: Tokens.layout.clockHeight
 
     StyledText {
       id: clockText
@@ -25,7 +26,7 @@ ItemWrapper {
         anchors.rightMargin: 2
         anchors.verticalCenter: parent.verticalCenter
         font.letterSpacing: 2
-        font.pixelSize: 20
+        font.pixelSize: Tokens.layout.fontLG
       }
 
       StyledText {
@@ -35,7 +36,7 @@ ItemWrapper {
         anchors.leftMargin: 2
         anchors.verticalCenter: parent.verticalCenter
         font.letterSpacing: 2
-        font.pixelSize: 20
+        font.pixelSize: Tokens.layout.fontLG
       }
     }
   }

@@ -2,6 +2,7 @@ import QtQuick
 import QtQuick.Controls
 
 import qs.components
+import qs.config
 
 ListView {
   id: root
@@ -27,7 +28,7 @@ ListView {
 
   Anim {
     id: scrollAnim
-    duration: 150
+    duration: Tokens.animation.faster
     target: root
     property: "contentY"
   }

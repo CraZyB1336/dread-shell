@@ -2,6 +2,7 @@ import QtQuick
 import Quickshell
 
 import qs.components
+import qs.config
 
 ItemWrapper {
   id: root
@@ -10,6 +11,6 @@ ItemWrapper {
   StyledIcon {
     id: icon
     source: Quickshell.iconPath("power")
-    size: 16
+    size: Tokens.layout.iconBase
   }
 }

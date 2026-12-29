@@ -12,8 +12,6 @@ ColumnLayout {
   id: root
 
   required property DirectoryModel dirModel
-  readonly property int sizeColumnWidth: 60
-  readonly property int modifiedColumnWidth: 72
 
   Layout.fillWidth: true
   Layout.fillHeight: true
@@ -23,40 +21,40 @@ ColumnLayout {
   RowLayout {
     Layout.fillWidth: true
 
-    Item { implicitWidth: 2 }
+    Item { implicitWidth: Tokens.layout.pad4XS }
 
     StyledText {
       Layout.alignment: Qt.AlignVCenter
       Layout.fillWidth: true
       text: "Name"
-      font.pixelSize: 14
+      font.pixelSize: Tokens.layout.fontMD
       color: Tokens.palette.textTertiary
     }
 
-    Item { implicitWidth: 1 }
+    Item { implicitWidth: Tokens.layout.borderWidth }
 
     StyledText {
       Layout.alignment: Qt.AlignVCenter
-      Layout.preferredWidth: 60
+      Layout.preferredWidth: Tokens.layout.sizeColumnWidth
       text: "Size"
-      font.pixelSize: 14
+      font.pixelSize: Tokens.layout.fontMD
       color: Tokens.palette.textTertiary
     }
 
-    Item { implicitWidth: 1 }
+    Item { implicitWidth: Tokens.layout.borderWidth }
 
     StyledText {
       Layout.alignment: Qt.AlignVCenter
-      Layout.preferredWidth: 72
+      Layout.preferredWidth: Tokens.layout.modifiedColumnWidth
       text: "Modified"
-      font.pixelSize: 14
+      font.pixelSize: Tokens.layout.fontMD
       color: Tokens.palette.textTertiary
     }
   }
 
   Rectangle {
     Layout.fillWidth: true
-    implicitHeight: 1
+    implicitHeight: Tokens.layout.borderWidth
     color: Tokens.palette.border
   }
 
@@ -71,19 +69,19 @@ ColumnLayout {
 
       Rectangle {
         Layout.fillHeight: true
-        implicitWidth: 1
+        implicitWidth: Tokens.layout.borderWidth
         color: Tokens.palette.border
       }
 
-      Item { Layout.preferredWidth: root.sizeColumnWidth }
+      Item { Layout.preferredWidth: Tokens.layout.sizeColumnWidth }
 
       Rectangle {
         Layout.fillHeight: true
-        implicitWidth: 1
+        implicitWidth: Tokens.layout.borderWidth
         color: Tokens.palette.border
       }
 
-      Item { Layout.preferredWidth: root.modifiedColumnWidth }
+      Item { Layout.preferredWidth: Tokens.layout.modifiedColumnWidth }
     }
 
     StyledListView {
@@ -116,21 +114,21 @@ ColumnLayout {
         RowLayout {
           id: fileRowContainer
           width: parent.width
-          height: implicitHeight + 8
+          height: implicitHeight + Tokens.layout.pad2XS
 
           activeFocusOnTab: false
 
-          Item { implicitWidth: 2 }
+          Item { implicitWidth: Tokens.layout.pad4XS }
 
           Item {
             Layout.alignment: Qt.AlignVCenter
-            implicitHeight: 16
-            implicitWidth: 16
+            implicitHeight: Tokens.layout.iconBase
+            implicitWidth: Tokens.layout.iconBase
 
             StyledIcon {
               id: icon
               asynchronous: true
-              size: 16 // CONFIG
+              size: Tokens.layout.iconBase
               source: Quickshell.iconPath(fileRow.modelData.iconName, "app")
               activeFocusOnTab: false
             }
@@ -140,35 +138,35 @@ ColumnLayout {
             Layout.alignment: Qt.AlignVCenter
             Layout.fillWidth: true
             text: fileRow.modelData.name
-            font.pixelSize: 14
+            font.pixelSize: Tokens.layout.fontMD
             elide: Text.ElideRight
             activeFocusOnTab: false
           }
 
-          Item { implicitWidth: 1 }
+          Item { implicitWidth: Tokens.layout.borderWidth }
 
           StyledText {
             Layout.alignment: Qt.AlignVCenter
-            Layout.preferredWidth: 60
+            Layout.preferredWidth: Tokens.layout.sizeColumnWidth
             text: fileRow.modelData.isDir ? "" : Files.formatSize(fileRow.modelData.size)
-            font.pixelSize: 14
+            font.pixelSize: Tokens.layout.fontMD
             activeFocusOnTab: false
           }
 
-          Item { implicitWidth: 1 }
+          Item { implicitWidth: Tokens.layout.borderWidth }
 
           StyledText {
             Layout.alignment: Qt.AlignVCenter
-            Layout.preferredWidth: 72
+            Layout.preferredWidth: Tokens.layout.modifiedColumnWidth
             text: Qt.formatDateTime(fileRow.modelData.modified, "dd.MM.yy")
-            font.pixelSize: 14
+            font.pixelSize: Tokens.layout.fontMD
             activeFocusOnTab: false
           }
         }
 
         Rectangle {
           anchors.fill: parent
-          radius: 4
+          radius: Tokens.layout.radius3XS
           color: fileRow.activeFocus ? Tokens.palette.focus : hover.hovered ? Tokens.palette.hover : 'transparent'
           activeFocusOnTab: false
         }

@@ -5,6 +5,7 @@ import QtQuick.Layouts
 import qs.components
 import qs.modules.bar.state
 import qs.services
+import qs.config
 
 FocusScope {
   id: root
@@ -12,8 +13,8 @@ FocusScope {
   required property PopoutState popoutState
   readonly property bool searchActive: searchBar.text.length > 1
 
-  implicitHeight: Math.min(container.height, 400)
-  implicitWidth: (144 + 8 * 2 ) * 4 + 3 * 8
+  implicitHeight: Math.min(container.height, Tokens.layout.appLibraryHeight)
+  implicitWidth: (Tokens.layout.appIconTextWidth + Tokens.layout.pad2XS * 2 ) * 4 + Tokens.layout.spacing2XS * 3
 
   activeFocusOnTab: false
 
@@ -24,7 +25,7 @@ FocusScope {
     anchors.left: parent.left
     anchors.right: parent.right
 
-    spacing: 12
+    spacing: Tokens.layout.spacingXS
 
     StyledField {
       id: searchBar
@@ -48,7 +49,7 @@ FocusScope {
         return content.implicitHeight;
       }
       Layout.fillWidth: true
-      Layout.preferredHeight: root.searchActive ? searchItemHeight : 320
+      Layout.preferredHeight: root.searchActive ? searchItemHeight : Tokens.layout.appLibraryDefaultHeight
 
       Content {
         shown: !root.searchActive

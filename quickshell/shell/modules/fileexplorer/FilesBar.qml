@@ -3,6 +3,7 @@ import QtQuick.Layouts
 import Dread.Directory
 
 import qs.components
+import qs.config
 
 RowLayout {
   id: root
@@ -21,7 +22,7 @@ RowLayout {
   StyledIconButton {
     id: parentIcon
     source: "up"
-    iconSize: 16
+    iconSize: Tokens.layout.iconBase
     onClicked: root.dirModel.path = root.dirModel.parentPath
   }
 

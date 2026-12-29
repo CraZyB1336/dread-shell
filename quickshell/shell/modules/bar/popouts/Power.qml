@@ -7,14 +7,14 @@ import qs.config
 FocusScope {
   id: root
 
-  implicitHeight: row.implicitHeight + 12
+  implicitHeight: row.implicitHeight
   implicitWidth: row.implicitWidth
 
   Row {
     id: row
     anchors.top: parent.top
     anchors.horizontalCenter: parent.horizontalCenter
-    spacing: 32
+    spacing: Tokens.layout.spacing2XL
 
     TrayIconText {
       source: "logout"
@@ -43,8 +43,8 @@ FocusScope {
 
   component TrayIconText: IconText {
     id: iconText
-    implicitSize: 24
-    padding: 16
+    implicitSize: Tokens.layout.sizeXL
+    padding: Tokens.layout.padBase
 
     signal activated()
 

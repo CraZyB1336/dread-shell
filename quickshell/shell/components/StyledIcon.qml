@@ -1,7 +1,9 @@
 import QtQuick
 
+import qs.config
+
 Image {
-  property int size: 16
+  property int size: Tokens.layout.iconBase
   property bool heightBased: false
   property bool widthBased: false
 

@@ -10,7 +10,7 @@ ContentContainer {
   implicitHeight: text.implicitHeight + paddingX * 2
   implicitWidth: text.implicitWidth + paddingY * 2
 
-  border.width: 1
+  border.width: Tokens.layout.borderWidth
   border.color: Tokens.palette.border
 
   StyledText {

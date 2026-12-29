@@ -10,8 +10,8 @@ Rectangle {
 
   color: Tokens.palette.background
 
-  property int paddingX: 12
-  property int paddingY: 12
+  property int paddingX: Tokens.layout.padXS
+  property int paddingY: Tokens.layout.padXS
 
   readonly property Region blurRegion: Region {
     item: root

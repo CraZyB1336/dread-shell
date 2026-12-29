@@ -3,6 +3,8 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import Quickshell.Hyprland
 
+import qs.config
+
 Row {
   id: root
 
@@ -13,15 +15,15 @@ Row {
     return map;
   }
 
-  spacing: 12
+  spacing: Tokens.layout.spacingXS
 
   Repeater {
-    model: 10
+    model: Tokens.layout.workspaceAmount
 
     Workspace {
       id: workspace
       isSelected: workspaceId === root.focusedId
-      distance: 1.0 - (Math.abs(root.focusedId - workspaceId) / (10))
+      distance: 1.0 - (Math.abs(root.focusedId - workspaceId) / (Tokens.layout.workspaceAmount))
       hasApps: root.workspaceDataById[workspace.workspaceId]?.toplevels?.values.length > 0
     }
   }

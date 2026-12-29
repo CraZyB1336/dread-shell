@@ -3,12 +3,13 @@ import QtQuick.Layouts
 import Dread.Directory
 
 import qs.services
+import qs.config
 
 FocusScope {
   id: root
 
-  implicitHeight: 400
-  implicitWidth: 800
+  implicitHeight: Tokens.layout.fileExplorerHeight
+  implicitWidth: Tokens.layout.fileExplorerWidth
 
   DirectoryModel {
     id: dir
@@ -18,7 +19,7 @@ FocusScope {
 
   ColumnLayout {
     anchors.fill: parent
-    spacing: 12
+    spacing: Tokens.layout.spacingXS
 
     FilesBar {
       dirModel: dir

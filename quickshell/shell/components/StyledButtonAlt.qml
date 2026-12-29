@@ -8,8 +8,8 @@ import qs.config
 Item {
   id: root
 
-  property int paddingX: 12
-  property int paddingY: 8
+  property int paddingX: Tokens.layout.padXS
+  property int paddingY: Tokens.layout.pad2XS
 
   default property alias content: contentArea.data
   readonly property alias contentItem: contentArea
@@ -38,14 +38,14 @@ Item {
     StyledText {
       anchors.centerIn: parent
       id: styledText
-      font.pixelSize: 14
+      font.pixelSize: Tokens.layout.fontMD
       text: root.text
     }
   }
 
   Rectangle {
     width: root.focus ? root.implicitWidth : 0
-    implicitHeight: 1
+    implicitHeight: Tokens.layout.borderWidth
     anchors.left: parent.left
     anchors.bottom: parent.bottom
     color: Tokens.palette.textPrimary

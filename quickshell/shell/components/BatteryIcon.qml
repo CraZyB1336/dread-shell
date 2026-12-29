@@ -1,9 +1,11 @@
 import QtQuick
 import Quickshell
 
+import qs.config
+
 Item {
   id: root
-  property real iconHeight: 48
+  property real iconHeight: Tokens.layout.icon3XL
   readonly property real iconWidth: iconHeight * 0.75
   property bool isSquareIcon: false
   property real percentage: 1
@@ -23,7 +25,7 @@ Item {
     anchors.bottom: parent.bottom
     anchors.left: parent.left
     anchors.right: parent.right
-    height: root.iconHeight * (6 + 36 * root.percentage) / 48
+    height: root.iconHeight * (Tokens.layout.percentageTopAnchor + Tokens.layout.percentageBottomAnchor * root.percentage) / Tokens.layout.icon3XL
     clip: true
 
     StyledIcon {

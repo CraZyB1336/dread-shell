@@ -3,6 +3,8 @@ import QtQuick
 import Quickshell
 import Dread.Fuzzy
 
+import qs.config
+
 Singleton {
   id: root
 
@@ -64,7 +66,7 @@ Singleton {
 
   Timer {
     id: debounce
-    interval: 150
+    interval: Tokens.animation.debounce
     repeat: false
     onTriggered: {
       const indices = Fuzzy.rank(root.query, root.conjoinedItems.map(a => a.text), root.limit);

@@ -2,12 +2,13 @@ import QtQuick
 import Quickshell
 
 import qs.components
+import qs.config
 
 Item {
   id: root
-  property real padding: 16
-  property real implicitSize: 24
-  property int fontSize: 12
+  property int padding: Tokens.layout.padBase
+  property int implicitSize: Tokens.layout.iconXL
+  property int fontSize: Tokens.layout.fontXS
   property string text: ""
   property string source: ""
 

@@ -11,7 +11,7 @@ Slider {
   required to
   required value
 
-  property int backgroundHeight: 12
+  property int backgroundHeight: Tokens.layout.sizeXS
 
   background: Rectangle {
     anchors.verticalCenter: parent.verticalCenter
@@ -20,16 +20,16 @@ Slider {
     color: Tokens.palette.focus
 
     radius: implicitHeight
-    border.width: 1
+    border.width: Tokens.layout.borderWidth
     border.color: root.activeFocus ? Tokens.palette.borderFocus : Tokens.palette.border
 
     Behavior on border.color { ColorAnim {} }
 
     Rectangle {
       anchors.verticalCenter: parent.verticalCenter
-      x: 1
-      width: root.visualPosition * parent.width - 2
-      height: parent.height - 2
+      x: Tokens.layout.borderWidth
+      width: root.visualPosition * parent.width - Tokens.layout.borderWidth * 2
+      height: parent.height - Tokens.layout.borderWidth * 2
       radius: root.focus ? 0 : height
       topLeftRadius: height
       bottomLeftRadius: height

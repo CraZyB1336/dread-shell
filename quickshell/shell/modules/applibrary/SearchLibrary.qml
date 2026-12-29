@@ -15,15 +15,14 @@ ColumnLayout {
   StyledText {
     text: "SEARCH RESULTS"
     color: Tokens.palette.textSecondary
-    font.pixelSize: 12
+    font.pixelSize: Tokens.layout.fontXS
     activeFocusOnTab: false
   }
 
   GridLayout {
-    rows: 2
-    columns: 4
-    rowSpacing: 8
-    columnSpacing: 4
+    columns: Tokens.layout.appLibraryColumns
+    rowSpacing: Tokens.layout.spacing2XS
+    columnSpacing: Tokens.layout.spacing3XS
 
     Repeater {
       model: root.queryResults

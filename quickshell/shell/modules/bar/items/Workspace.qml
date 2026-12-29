@@ -24,9 +24,9 @@ Rectangle {
   )
 
 
-  implicitWidth: 8
-  implicitHeight: 8
-  radius: 8
+  implicitWidth: Tokens.layout.workspaceSquareSize
+  implicitHeight: Tokens.layout.workspaceSquareSize
+  radius: Tokens.layout.radius2XS
 
   color: hasApps ? "transparent" : isSelected ? root.calculatedColor : "transparent"
   border.width: hasApps ? 0 : 1
@@ -38,7 +38,7 @@ Rectangle {
     anchors.centerIn: parent
     visible: root.hasApps
     source: Quickshell.iconPath("app")
-    size: root.isSelected ? 20 : 16 // TODO change to config
+    size: root.isSelected ? Tokens.layout.workspaceIconSizeFocus : Tokens.layout.workspaceIconSize
     opacity: root.distance
 
     Behavior on size { Anim {} }

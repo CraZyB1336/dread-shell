@@ -8,10 +8,10 @@ import qs.config
 Rectangle {
   id: root
 
-  property real rowWidth: 144 // TODO CONFIG
-  property real rowHeight: 24
-  property real spacing: 8
-  property real padding: 8
+  property int rowWidth: Tokens.layout.appIconTextWidth
+  property int rowHeight: Tokens.layout.appIconTextHeight
+  property int spacing: Tokens.layout.spacing2XS
+  property int padding: Tokens.layout.pad2XS
   property string text: ""
   property string source: ""
 
@@ -43,14 +43,14 @@ Rectangle {
     spacing: root.spacing
 
     Item {
-      implicitHeight: 24
-      implicitWidth: 24
+      implicitHeight: Tokens.layout.iconXL
+      implicitWidth: Tokens.layout.iconXL
 
       Layout.alignment: Qt.AlignVCenter
       Layout.leftMargin: parent.spacing
       
       StyledIcon {
-        size: 24
+        size: Tokens.layout.iconXL
         source: Quickshell.iconPath(root.source)
       }
     }
@@ -60,7 +60,7 @@ Rectangle {
       Layout.fillWidth: true
       Layout.rightMargin: parent.spacing
       text: root.text
-      font.pixelSize: 14
+      font.pixelSize: Tokens.layout.fontMD
       elide: Text.ElideRight
     }
   }

@@ -17,7 +17,7 @@ StyledFlickable {
   
   ColumnLayout {
     id: container
-    spacing: 20
+    spacing: Tokens.layout.spacingLG
 
     Repeater {
       model: AppEntries.allItems
@@ -29,14 +29,14 @@ StyledFlickable {
         StyledText {
           text: columnContainer.modelData.title
           color: Tokens.palette.textSecondary
-          font.pixelSize: 12
+          font.pixelSize: Tokens.layout.fontXS
           activeFocusOnTab: false
         }
 
         GridLayout {
-          columns: 4
-          rowSpacing: 8
-          columnSpacing: 4
+          columns: Tokens.layout.appLibraryColumns
+          rowSpacing: Tokens.layout.spacing2XS
+          columnSpacing: Tokens.layout.spacing3XS
           
           Repeater {
             model: columnContainer.modelData.items

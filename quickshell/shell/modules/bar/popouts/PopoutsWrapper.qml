@@ -7,6 +7,7 @@ import qs.modules.applibrary
 import qs.modules.fileexplorer
 import qs.components.containers
 import qs.components
+import qs.config
 
 FocusScope {
   id: root
@@ -76,13 +77,13 @@ FocusScope {
   ContentContainer {
     id: container
 
-    paddingX: 20
-    paddingY: 20
+    paddingX: Tokens.layout.padLG
+    paddingY: Tokens.layout.padLG
     contentItem.anchors.topMargin: 0
 
     clip: true
-    bottomRightRadius: 8
-    bottomLeftRadius: 8
+    bottomRightRadius: Tokens.layout.radius2XS
+    bottomLeftRadius: Tokens.layout.radius2XS
     implicitWidth: root.activePopout ? root.contentWidth : 0
     implicitHeight: root.activePopout ? root.contentHeight : 0
 

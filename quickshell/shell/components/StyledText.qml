@@ -6,7 +6,7 @@ Text {
   color: Tokens.palette.textPrimary
 
   font.family: "Satoshi"
-  font.pixelSize: 16
+  font.pixelSize: Tokens.layout.fontBase
   font.letterSpacing: 1
 
   renderType: Text.NativeRendering

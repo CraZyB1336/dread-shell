@@ -15,14 +15,13 @@ FocusScope {
   property string selectedNetwork: ""
   property var selectedModelData: null
   property real revealWidth: implicitWidth
-  readonly property real columnWidth: 280
   readonly property bool hasSelectedModelData: selectedModelData !== null
   readonly property bool isScanning: Network.foundWifiNetworks.length === 0 && Network.wifiDevice.scannerEnabled
 
   anchors.top: parent.top
 
-  implicitHeight: Network.wifiDevice ? 300 : connectedColumn.implicitHeight
-  implicitWidth: selectedModelData === null ? columnWidth : (columnWidth * 2 + container.spacing * 2 + divider.width)
+  implicitHeight: Network.wifiDevice ? Tokens.layout.audioNetColumnWidth : connectedColumn.implicitHeight
+  implicitWidth: selectedModelData === null ? Tokens.layout.audioNetColumnWidth : (Tokens.layout.audioNetColumnWidth * 2 + Tokens.layout.spacingLG * 2 + Tokens.layout.borderWidth)
 
   Component.onCompleted: Network.scannerOn()
   Component.onDestruction: Network.scannerOff()
@@ -35,24 +34,24 @@ FocusScope {
     anchors.bottom: parent.bottom
     anchors.horizontalCenter: parent.horizontalCenter
     width: root.revealWidth
-    spacing: 20
+    spacing: Tokens.layout.spacingLG
 
     ColumnLayout {
       Layout.fillHeight: true
-      implicitWidth: root.columnWidth
+      implicitWidth: Tokens.layout.audioNetColumnWidth
 
-      spacing: 20
+      spacing: Tokens.layout.spacingLG
 
       Column {
         id: connectedColumn
-        Layout.preferredWidth: root.columnWidth
+        Layout.preferredWidth: Tokens.layout.audioNetColumnWidth
 
-        spacing: 8
+        spacing: Tokens.layout.spacing2XS
 
         StyledText {
           text: Network.connectedDevice ? `CONNECTED ${Network.connectedDevice.type === QSNetwork.DeviceType.Wifi ? "WI-FI" : "ETHERNET"}` : "NO INTERNET CONNECTION"
           color: Tokens.palette.textSecondary
-          font.pixelSize: 12
+          font.pixelSize: Tokens.layout.fontXS
           activeFocusOnTab: false
         }
 
@@ -74,12 +73,12 @@ FocusScope {
         Layout.fillWidth: true
         Layout.fillHeight: true
 
-        spacing: 8
+        spacing: Tokens.layout.spacing2XS
 
         StyledText {
           text: "WI-FI NETWORKS"
           color: Tokens.palette.textSecondary
-          font.pixelSize: 12
+          font.pixelSize: Tokens.layout.fontXS
           activeFocusOnTab: false
         }
 
@@ -131,18 +130,18 @@ FocusScope {
       
     Rectangle {
       id: divider
-      visible: root.revealWidth > root.columnWidth
+      visible: root.revealWidth > Tokens.layout.audioNetColumnWidth
       Layout.fillHeight: true
-      implicitWidth: 1
+      implicitWidth: Tokens.layout.borderWidth
       color: Tokens.palette.border
     }
 
     ColumnLayout {
-      visible: root.hasSelectedModelData || root.revealWidth > root.columnWidth
+      visible: root.hasSelectedModelData || root.revealWidth > Tokens.layout.audioNetColumnWidth
       Layout.fillHeight: true
-      Layout.preferredWidth: root.columnWidth
+      Layout.preferredWidth: Tokens.layout.audioNetColumnWidth
 
-      spacing: 8
+      spacing: Tokens.layout.spacing2XS
 
       Repeater {
         model: ["name", "state", "known", "signalStrength", "security"]
@@ -151,11 +150,11 @@ FocusScope {
           required property var modelData
 
           id: fieldRow
-          spacing: 4
+          spacing: Tokens.layout.spacing3XS
           StyledText {
             text: `${fieldRow.modelData} :`
             color: Tokens.palette.textSecondary
-            font.pixelSize: 16
+            font.pixelSize: Tokens.layout.fontBase
           }
 
           StyledText {
@@ -165,7 +164,7 @@ FocusScope {
               return root.selectedModelData[fieldRow.modelData];
             }
             color: Tokens.palette.textSecondary
-            font.pixelSize: 16
+            font.pixelSize: Tokens.layout.fontBase
             font.italic: true
           }
         }
@@ -181,7 +180,7 @@ FocusScope {
         StyledButtonAlt {
           text: "CLOSE"
           buttonText.font.italic: true
-          buttonText.font.pixelSize: 12
+          buttonText.font.pixelSize: Tokens.layout.fontXS
           buttonText.color: activeFocus ? Tokens.palette.textPrimary : Tokens.palette.textTertiary
 
           Behavior on buttonText.color { ColorAnim {} }
@@ -191,12 +190,12 @@ FocusScope {
 
         Item {
           Layout.fillWidth: true
-          implicitHeight: 0
+          implicitHeight: 1
         }
 
         StyledButton {
           text: "FORGET"
-          buttonText.font.pixelSize: 12
+          buttonText.font.pixelSize: Tokens.layout.fontXS
 
           onClicked: { root.selectedModelData.forget(); root.selectedModelData = null; }
         }
@@ -221,7 +220,7 @@ FocusScope {
 
     Item {
       id: networkItem
-      implicitHeight: networkItemRow.implicitHeight + 8 // TODO config tokens whatever
+      implicitHeight: networkItemRow.implicitHeight + Tokens.layout.pad2XS
       Layout.fillWidth: true
 
       activeFocusOnTab: true
@@ -233,12 +232,12 @@ FocusScope {
       
       Row {
         id: networkItemRow
-        spacing: 12
+        spacing: Tokens.layout.spacingXS
         anchors.verticalCenter: parent.verticalCenter
         anchors.left: parent.left
         anchors.right: parent.right
-        anchors.leftMargin: 8
-        anchors.rightMargin: 8
+        anchors.leftMargin: Tokens.layout.pad2XS
+        anchors.rightMargin: Tokens.layout.pad2XS
 
         StyledIcon {
           id: icon
@@ -250,7 +249,7 @@ FocusScope {
           id: ssid
           anchors.verticalCenter: parent.verticalCenter
           text: networkColumn.name
-          font.pixelSize: 16
+          font.pixelSize: Tokens.layout.fontBase
         }
       }
 
@@ -265,7 +264,7 @@ FocusScope {
       Rectangle {
         anchors.fill: parent
         color: networkItem.activeFocus ? Tokens.palette.focus : 'transparent'
-        radius: 4
+        radius: Tokens.layout.radius3XS
 
         Behavior on color { ColorAnim {} }
       }
@@ -313,7 +312,7 @@ FocusScope {
         anchors.left: parent.left
         anchors.right: parent.right
         anchors.bottom: parent.bottom
-        anchors.leftMargin: 8
+        anchors.leftMargin: Tokens.layout.pad2XS
 
         StyledField {
           id: passwordField
@@ -330,7 +329,7 @@ FocusScope {
           StyledButtonAlt {
             text: "PROPERTIES"
             buttonText.font.italic: true
-            buttonText.font.pixelSize: 12
+            buttonText.font.pixelSize: Tokens.layout.fontXS
             buttonText.color: activeFocus ? Tokens.palette.textPrimary : Tokens.palette.textTertiary
 
             Behavior on buttonText.color { ColorAnim {} }
@@ -343,11 +342,11 @@ FocusScope {
 
           Item {
             Layout.fillWidth: true
-            implicitHeight: 0
+            implicitHeight: 1
           }
 
           StyledIconButton {
-            iconSize: 16
+            iconSize: Tokens.layout.iconBase
             source: actionsWrapper.netState === QSNetwork.ConnectionState.Connected 
                     || actionsWrapper.netState === QSNetwork.ConnectionState.Disconnecting ? "deny" 
                     : "accept"

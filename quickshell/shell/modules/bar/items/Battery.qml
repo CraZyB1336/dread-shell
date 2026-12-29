@@ -2,6 +2,7 @@ import QtQuick
 import Quickshell.Services.UPower
 
 import qs.components
+import qs.config
 
 // TODO: add not laptop battery state, and isPowering state
 ItemWrapper {
@@ -9,7 +10,7 @@ ItemWrapper {
   popout: "battery"
 
   BatteryIcon {
-    iconHeight: 16
+    iconHeight: Tokens.layout.iconBase
     percentage: UPower.displayDevice.percentage
   }
 }

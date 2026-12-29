@@ -5,6 +5,7 @@ import qs.components
 import qs.components.containers
 import qs.modules.bar.items
 import qs.modules.bar.state
+import qs.config
 
 Item {
   id: root
@@ -20,12 +21,12 @@ Item {
       anchors.left: parent.left
       anchors.verticalCenter: parent.verticalCenter
 
-      spacing: 16 // TODO CHANGE TO CONFIG
+      spacing: Tokens.layout.spacingBase
 
       StyledIcon {
         id: icon
         source: Quickshell.iconPath("logo_small")
-        size: 28
+        size: Tokens.layout.logo2XL
       }
 
       Workspaces {
@@ -41,7 +42,7 @@ Item {
     Row {
       anchors.right: parent.right
       anchors.verticalCenter: parent.verticalCenter
-      spacing: 12
+      spacing: Tokens.layout.spacingXS
 
       Clock { onClicked: root.popoutState.setPopout(popout) }
 

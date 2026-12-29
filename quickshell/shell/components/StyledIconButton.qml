@@ -8,13 +8,13 @@ import qs.config
 Rectangle {
   id: root
 
-  property int paddingX: 8
-  property int paddingY: 8
+  property int paddingX: Tokens.layout.pad2XS
+  property int paddingY: Tokens.layout.pad2XS
 
   default property alias content: contentArea.data
   readonly property alias contentItem: contentArea
   property alias iconImage: icon
-  property real iconSize: 20
+  property real iconSize: Tokens.layout.iconLG
   property string source: ""
   property bool disabled: false
 
@@ -25,9 +25,9 @@ Rectangle {
   implicitHeight: iconSize + paddingY * 2
   implicitWidth: iconSize + paddingX * 2
 
-  border.width: 1
+  border.width: Tokens.layout.borderWidth
   border.color: activeFocus ? Tokens.palette.borderFocus : Tokens.palette.border
-  radius: 4
+  radius: Tokens.layout.radius3XS
 
   opacity: disabled ? 0.5 : 1.0
 

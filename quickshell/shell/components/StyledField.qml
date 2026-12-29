@@ -8,8 +8,8 @@ import qs.config
 Rectangle {
   id: root
 
-  property int paddingX: 12
-  property int paddingY: 8
+  property int paddingX: Tokens.layout.padXS
+  property int paddingY: Tokens.layout.pad2XS
 
   default property alias content: contentArea.data
   readonly property alias contentItem: contentArea
@@ -26,9 +26,9 @@ Rectangle {
   implicitWidth: Math.max(rowContainer.implicitWidth, placeholderLabel.implicitWidth + paddingX * 2)
   implicitHeight: Math.max(fieldText.implicitHeight, placeholderLabel.implicitHeight + paddingY * 2)
 
-  border.width: 1
+  border.width: Tokens.layout.borderWidth
   border.color: fieldText.activeFocus ? Tokens.palette.borderFocus : Tokens.palette.border
-  radius: 4
+  radius: Tokens.layout.radius3XS
 
   opacity: disabled ? 0.5 : 1.0
 
@@ -74,7 +74,7 @@ Rectangle {
         color: placeholderLabel.color
         font.family: "Satoshi"
         font.letterSpacing: 1
-        font.pixelSize: 14
+        font.pixelSize: Tokens.layout.fontMD
         passwordCharacter: "*"
 
         StyledText {

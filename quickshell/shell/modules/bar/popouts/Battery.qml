@@ -2,6 +2,7 @@ import QtQuick
 import Quickshell.Services.UPower
 
 import qs.components
+import qs.config
 
 FocusScope {
   id: root
@@ -13,18 +14,18 @@ FocusScope {
     id: row
     anchors.centerIn: parent
 
-    spacing: 16 // CONFIG
+    spacing: Tokens.layout.spacingBase
 
     BatteryIcon {
       anchors.verticalCenter: parent.verticalCenter
-      iconHeight: 24
+      iconHeight: Tokens.layout.iconXL
       percentage: UPower.displayDevice.percentage
     }
 
     StyledText {
       anchors.verticalCenter: parent.verticalCenter
       text: `${(UPower.displayDevice.percentage * 100).toFixed(0)}%`
-      font.pixelSize: 20
+      font.pixelSize: Tokens.layout.fontLG
     }
   }
 }

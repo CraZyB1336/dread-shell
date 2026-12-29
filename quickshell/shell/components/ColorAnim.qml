@@ -1,6 +1,8 @@
 import QtQuick
 
+import qs.config
+
 ColorAnimation {
-  duration: 300 // TODO change to config
-  easing.type: Easing.OutCubic
+  duration: Tokens.animation.fast
+  easing.type: Tokens.animation.easingType
 }

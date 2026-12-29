@@ -3,6 +3,7 @@ import Quickshell
 
 import qs.components
 import qs.services
+import qs.config
 
 ItemWrapper {
   id: root
@@ -11,7 +12,7 @@ ItemWrapper {
   StyledIcon {
     id: icon
     source: Audio.ready ? Audio.getAudioIcon(Audio.volume, Audio.muted) : Quickshell.iconPath("volume_mute")
-    size: 16
+    size: Tokens.layout.iconBase
     heightBased: true
   }
 }

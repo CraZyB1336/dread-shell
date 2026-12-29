@@ -13,10 +13,9 @@ FocusScope {
 
   property string selectedOutput: ""
   property real revealWidth: implicitWidth
-  readonly property real columnWidth: 280
 
-  implicitHeight: Audio.outputs.length > 0 ? 300 : connectedColumn.implicitHeight
-  implicitWidth: columnWidth
+  implicitHeight: Audio.outputs.length > 0 ? Tokens.layout.audioNetColumnWidth : connectedColumn.implicitHeight
+  implicitWidth: Tokens.layout.audioNetColumnWidth
 
   RowLayout {
     id: container
@@ -24,26 +23,26 @@ FocusScope {
     anchors.bottom: parent.bottom
     anchors.horizontalCenter: parent.horizontalCenter
     width: root.revealWidth
-    spacing: 20
+    spacing: Tokens.layout.spacingLG
 
     ColumnLayout {
       Layout.fillHeight: true
       Layout.alignment: Qt.AlignTop
-      implicitWidth: root.columnWidth
+      implicitWidth: Tokens.layout.audioNetColumnWidth
 
-      spacing: 20
+      spacing: Tokens.layout.spacingLG
 
       Column {
         id: connectedColumn
-        Layout.preferredWidth: root.columnWidth
+        Layout.preferredWidth: Tokens.layout.audioNetColumnWidth
         Layout.alignment: Qt.AlignTop
 
-        spacing: 8
+        spacing: Tokens.layout.spacing2XS
 
         StyledText {
           text: Audio.ready ? "CONNECTED AUDIO OUTPUT" : "NO AUDIO OUTPUT"
           color: Tokens.palette.textSecondary
-          font.pixelSize: 12
+          font.pixelSize: Tokens.layout.fontXS
           activeFocusOnTab: false
         }
 
@@ -65,12 +64,12 @@ FocusScope {
         Layout.fillWidth: true
         Layout.fillHeight: true
 
-        spacing: 8
+        spacing: Tokens.layout.spacing2XS
 
         StyledText {
           text: "AUDIO OUTPUTS"
           color: Tokens.palette.textSecondary
-          font.pixelSize: 12
+          font.pixelSize: Tokens.layout.fontXS
           activeFocusOnTab: false
         }
 
@@ -130,7 +129,7 @@ FocusScope {
 
     Item {
       id: audioItem
-      implicitHeight: audioItemRow.implicitHeight + 8 // TODO config token
+      implicitHeight: audioItemRow.implicitHeight + Tokens.layout.pad2XS
       Layout.fillWidth: true
 
       activeFocusOnTab: true
@@ -142,19 +141,19 @@ FocusScope {
       
       Row {
         id: audioItemRow
-        spacing: 12
+        spacing: Tokens.layout.spacingXS
 
         anchors.verticalCenter: parent.verticalCenter
         anchors.left: parent.left
         anchors.right: parent.right
-        anchors.leftMargin: 8
-        anchors.rightMargin: 8
+        anchors.leftMargin: Tokens.layout.pad2XS
+        anchors.rightMargin: Tokens.layout.pad2XS
 
         StyledIcon {
           id: icon
           anchors.verticalCenter: parent.verticalCenter
           source: Audio.getAudioIcon(audioColumn.volume, audioColumn.modelData.audio.muted)
-          size: 16
+          size: Tokens.layout.spacingBase
           heightBased: true
         }
 
@@ -162,7 +161,7 @@ FocusScope {
           id: audioName
           anchors.verticalCenter: parent.verticalCenter
           text: audioColumn.name
-          font.pixelSize: 16
+          font.pixelSize: Tokens.layout.fontBase
         }
       }
 
@@ -177,7 +176,7 @@ FocusScope {
       Rectangle {
         anchors.fill: parent
         color: audioItem.activeFocus ? Tokens.palette.focus : 'transparent'
-        radius: 4
+        radius: Tokens.layout.radius3XS
 
         Behavior on color { ColorAnim {} }
       }
@@ -199,7 +198,7 @@ FocusScope {
         anchors.left: parent.left
         anchors.right: parent.right
         anchors.bottom: parent.bottom
-        anchors.leftMargin: 8
+        anchors.leftMargin: Tokens.layout.pad2XS
 
         RowLayout {
           Layout.fillWidth: true
@@ -226,7 +225,7 @@ FocusScope {
           }
 
           Item {
-            implicitWidth: 40
+            implicitWidth: Tokens.layout.fontBase * 2.5
             implicitHeight: volumeText.implicitHeight
 
             StyledText {
@@ -234,7 +233,7 @@ FocusScope {
               anchors.right: parent.right
               text: `${(audioColumn.volume * 100).toFixed(0)}%`
               color: Tokens.palette.textSecondary
-              font.pixelSize: 12
+              font.pixelSize: Tokens.layout.fontXS
               activeFocusOnTab: false
             }
           }
@@ -247,7 +246,7 @@ FocusScope {
             text: "PROPERTIES"
 
             buttonText.font.italic: true
-            buttonText.font.pixelSize: 12
+            buttonText.font.pixelSize: Tokens.layout.fontBase
             buttonText.color: activeFocus ? Tokens.palette.textPrimary : Tokens.palette.textTertiary
 
             Behavior on buttonText.color { ColorAnim {} }
@@ -258,13 +257,13 @@ FocusScope {
           }
 
           StyledIconButton {
-            iconSize: 16
+            iconSize: Tokens.layout.iconBase
             source: audioColumn.modelData.audio.muted ? "volume_third" : "volume_mute"
             onClicked: Audio.toggleMute(audioColumn.modelData)
           }
 
           StyledIconButton {
-            iconSize: 16
+            iconSize: Tokens.layout.iconBase
             disabled: audioColumn.modelData === Audio.output
             source: "accept"
             onClicked: Audio.setDefaultOutput(audioColumn.modelData)
