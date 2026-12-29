@@ -98,6 +98,7 @@ BlankWindow {
 
   MouseArea {
     anchors.fill: parent
+    visible: root.contextActive
     enabled: root.contextActive
     acceptedButtons: Qt.AllButtons
     onPressed: (mouse) => {
@@ -108,8 +109,7 @@ BlankWindow {
 
   ContextWrapper {
     id: context
-    visible: root.contextActive
-    focus: root.contextActive
+    showContextMenu: root.contextActive
     onFocusChanged: {
       if (focus) return;
       ContextMenu.close()

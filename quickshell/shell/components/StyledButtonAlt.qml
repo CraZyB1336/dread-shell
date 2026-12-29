@@ -38,7 +38,7 @@ Item {
     StyledText {
       anchors.centerIn: parent
       id: styledText
-      font.pixelSize: Tokens.layout.fontMD
+      font.pixelSize: Tokens.layout.fontSM
       text: root.text
     }
   }

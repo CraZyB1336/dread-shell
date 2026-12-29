@@ -12,11 +12,24 @@ ColumnLayout {
   id: root
 
   required property DirectoryModel dirModel
+  property int contextIndex: -1
 
   Layout.fillWidth: true
   Layout.fillHeight: true
 
   spacing: 0
+
+  FilesContextMenu {
+    id: contextMenu
+    dirModel: root.dirModel
+  }
+
+  Connections {
+    target: ContextMenu
+    function onActiveChanged() {
+      if (!ContextMenu.active) root.contextIndex = -1;
+    }
+  }
 
   RowLayout {
     Layout.fillWidth: true
@@ -27,7 +40,7 @@ ColumnLayout {
       Layout.alignment: Qt.AlignVCenter
       Layout.fillWidth: true
       text: "Name"
-      font.pixelSize: Tokens.layout.fontMD
+      font.pixelSize: Tokens.layout.fontSM
       color: Tokens.palette.textTertiary
     }
 
@@ -37,7 +50,7 @@ ColumnLayout {
       Layout.alignment: Qt.AlignVCenter
       Layout.preferredWidth: Tokens.layout.sizeColumnWidth
       text: "Size"
-      font.pixelSize: Tokens.layout.fontMD
+      font.pixelSize: Tokens.layout.fontSM
       color: Tokens.palette.textTertiary
     }
 
@@ -47,7 +60,7 @@ ColumnLayout {
       Layout.alignment: Qt.AlignVCenter
       Layout.preferredWidth: Tokens.layout.modifiedColumnWidth
       text: "Modified"
-      font.pixelSize: Tokens.layout.fontMD
+      font.pixelSize: Tokens.layout.fontSM
       color: Tokens.palette.textTertiary
     }
   }
@@ -94,6 +107,7 @@ ColumnLayout {
         id: fileRow
         required property var modelData
         required property int index
+        readonly property bool contextSelected: root.contextIndex === index
         width: ListView.view.width
         height: fileRowContainer.height
 
@@ -109,7 +123,9 @@ ColumnLayout {
         Keys.onDownPressed: nextItemInFocusChain(true).forceActiveFocus(Qt.TabFocusReason)
         Keys.onUpPressed: nextItemInFocusChain(false).forceActiveFocus(Qt.BacktabFocusReason)
 
-        onActiveFocusChanged: listView.ensureIndexVisible(index)
+        onActiveFocusChanged: {
+          listView.ensureIndexVisible(index);
+        }
 
         RowLayout {
           id: fileRowContainer
@@ -138,7 +154,7 @@ ColumnLayout {
             Layout.alignment: Qt.AlignVCenter
             Layout.fillWidth: true
             text: fileRow.modelData.name
-            font.pixelSize: Tokens.layout.fontMD
+            font.pixelSize: Tokens.layout.fontSM
             elide: Text.ElideRight
             activeFocusOnTab: false
           }
@@ -149,7 +165,7 @@ ColumnLayout {
             Layout.alignment: Qt.AlignVCenter
             Layout.preferredWidth: Tokens.layout.sizeColumnWidth
             text: fileRow.modelData.isDir ? "" : Files.formatSize(fileRow.modelData.size)
-            font.pixelSize: Tokens.layout.fontMD
+            font.pixelSize: Tokens.layout.fontSM
             activeFocusOnTab: false
           }
 
@@ -159,7 +175,7 @@ ColumnLayout {
             Layout.alignment: Qt.AlignVCenter
             Layout.preferredWidth: Tokens.layout.modifiedColumnWidth
             text: Qt.formatDateTime(fileRow.modelData.modified, "dd.MM.yy")
-            font.pixelSize: Tokens.layout.fontMD
+            font.pixelSize: Tokens.layout.fontSM
             activeFocusOnTab: false
           }
         }
@@ -167,23 +183,29 @@ ColumnLayout {
         Rectangle {
           anchors.fill: parent
           radius: Tokens.layout.radius3XS
-          color: fileRow.activeFocus ? Tokens.palette.focus : hover.hovered ? Tokens.palette.hover : 'transparent'
+          color: fileRow.activeFocus || fileRow.contextSelected ? Tokens.palette.focus : hover.hovered ? Tokens.palette.hover : 'transparent'
           activeFocusOnTab: false
         }
 
         HoverHandler {
           id: hover
+          enabled: !ContextMenu.active
+          cursorShape: Qt.PointingHandCursor
         }
 
         TapHandler {
+          enabled: !ContextMenu.active
           onTapped: fileRow.forceActiveFocus(true)
           onDoubleTapped: fileRow.changePath()
         }
 
         TapHandler {
+          id: rightClick
           acceptedButtons: Qt.RightButton
-          onTapped: (eventPoint, button) => {
-            ContextMenu.open(eventPoint.globalPosition.x, eventPoint.globalPosition.y)
+          onPressedChanged: {
+            root.contextIndex = fileRow.index;
+            contextMenu.targetData = fileRow.modelData;
+            ContextMenu.open(contextMenu, rightClick.point.scenePosition.x, rightClick.point.scenePosition.y)
           }
         }
       }

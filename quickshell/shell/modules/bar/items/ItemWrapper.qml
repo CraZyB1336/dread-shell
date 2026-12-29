@@ -32,6 +32,7 @@ Item {
   HoverHandler {
     id: hover
     enabled: loader.loaded && root.interactable
+    cursorShape: Qt.PointingHandCursor
   }
 
   TapHandler {

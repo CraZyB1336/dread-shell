@@ -74,7 +74,7 @@ Rectangle {
         color: placeholderLabel.color
         font.family: "Satoshi"
         font.letterSpacing: 1
-        font.pixelSize: Tokens.layout.fontMD
+        font.pixelSize: Tokens.layout.fontSM
         passwordCharacter: "*"
 
         StyledText {

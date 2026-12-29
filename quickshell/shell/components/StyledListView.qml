@@ -40,5 +40,8 @@ ListView {
     Behavior on opacity { Anim {} }
   }
 
-  HoverHandler { id: hover }
+  HoverHandler {
+    id: hover
+    cursorShape: Qt.PointingHandCursor
+  }
 }

@@ -20,6 +20,7 @@ JsonObject {
   readonly property int spacingXS: spacingBase * 0.75 // 12px
   readonly property int spacing2XS: spacingBase * 0.5 // 8px
   readonly property int spacing3XS: spacingBase * 0.25 // 4px
+  readonly property int spacing4XS: spacingBase * 0.125 // 2px
 
   property int radiusBase: layoutBase
   readonly property int radiusXS: radiusBase * 0.75 // 12px
@@ -44,7 +45,7 @@ JsonObject {
 
   property int fontBase: layoutBase
   readonly property int fontLG: fontBase * 1.25 // 20px
-  readonly property int fontMD: fontBase * 0.875 // 14px // CHANGE TO FONTSM
+  readonly property int fontSM: fontBase * 0.875 // 14px
   readonly property int fontXS: fontBase * 0.75 // 12px
 
   readonly property int borderWidth: Math.max(layoutBase / 16, 1) // 1px

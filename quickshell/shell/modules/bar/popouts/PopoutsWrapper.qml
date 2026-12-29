@@ -1,6 +1,7 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
+import Quickshell
 
 import qs.modules.bar.state
 import qs.modules.applibrary
@@ -19,6 +20,8 @@ FocusScope {
   property real contentWidth: currentContent ? currentContent.implicitWidth + container.paddingX * 2 : 0
   property real contentHeight: currentContent ? currentContent.implicitHeight + container.paddingY : 0
   property bool behaviorAnimate: false
+
+  readonly property Region blurRegion: container.blurRegion
 
   implicitWidth: container.implicitWidth
   implicitHeight: container.implicitHeight

@@ -60,7 +60,7 @@ Rectangle {
       Layout.fillWidth: true
       Layout.rightMargin: parent.spacing
       text: root.text
-      font.pixelSize: Tokens.layout.fontMD
+      font.pixelSize: Tokens.layout.fontSM
       elide: Text.ElideRight
     }
   }
