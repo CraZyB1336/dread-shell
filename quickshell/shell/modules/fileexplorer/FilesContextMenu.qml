@@ -20,11 +20,21 @@ ContextMenuEntry {
       ContextMenu.close();
     }
   }
+
   ContextMenuEntry { isSeparator: true }
+
   ContextMenuEntry {
     text: "Move to folder"
     icon: "move_tofolder"
   }
+
+  ContextMenuEntry {
+    text: "Rename"
+    icon: "rename"
+  }
+
+  ContextMenuEntry { isSeparator: true }
+
   ContextMenuEntry {
     text: "Delete"
     icon: "delete"
