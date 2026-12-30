@@ -110,6 +110,10 @@ in
         inherit (cfg.greeter) greeterPath hyprlandConfig hyprlandPackage;
       };
 
+      programs.dread.files.package = pkgs.callPackage ./files.nix {
+        dbusActivation = cfg.files.systemd.enable;
+      };
+
       environment.systemPackages = [ 
         cfg.package
         cfg.greeter.package
