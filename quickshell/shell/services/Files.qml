@@ -2,11 +2,71 @@ pragma Singleton
 
 import QtQuick
 import Quickshell
+import Dread.Directory
 
 Singleton {
   id: root
 
   property string globalPath: "~"
+  property string folderRequest: ""
+  property string selectName: ""
+  property var queue: []
+  property var current: null
+
+  signal explorerRequested()
+
+  function showExplorer(path: string, name: string) {
+    folderRequest = path;
+    selectName = name;
+    explorerRequested();
+  }
+
+  function next() {
+    if (current !== null || queue.length === 0) return;
+
+    current = queue.shift();
+  }
+
+  function accept(paths: list<string>) {
+    if (current === null) return;
+
+    FileChooserPortal.accept(current.handle, paths);
+    current = null;
+    next();
+  }
+
+  function cancel() {
+    if (current === null) return;
+    FileChooserPortal.cancel(current.handle);
+    current = null;
+    next();
+  }
+
+  Connections {
+    target: FileManager1
+    function onShowFolderRequested(path) { root.showExplorer(path, ""); }
+    function onShowItemRequested(folder, name) { root.showExplorer(folder, name); }
+  }
+
+  Connections {
+    target: FileChooserPortal
+    function onOpenRequested(handle, title, folder, multiple, directory, acceptLabel) {
+      root.queue.push({ kind: "open", handle, title, folder, multiple, directory, acceptLabel });
+      root.next();
+    }
+
+    function onSaveRequested(handle, title, folder, name, acceptLabel) {
+      root.queue.push({ kind: "save", handle, title, folder, name, acceptLabel });
+      root.next();
+    }
+    function onClosed(handle) {
+      root.queue = root.queue.filter(r => r.handle !== handle);
+      if (root.current?.handle === handle) {
+        root.current = null;
+        root.next();
+      }
+    }
+  }
 
   function formatSize(size: int): string {
     if (!(size > 0)) return "0B";

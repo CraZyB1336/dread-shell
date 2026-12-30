@@ -16,5 +16,5 @@ target_include_directories(dread-directory PRIVATE
   ${CMAKE_CURRENT_SOURCE_DIR}
   ${PROJECT_SOURCE_DIR}/src/files
 )
-target_link_libraries(dread-directory PRIVATE Qt6::Core Qt6::Qml Qt6::Concurrent)
+target_link_libraries(dread-directory PRIVATE Qt6::Core Qt6::Qml Qt6::Concurrent Qt6::DBus)
 target_compile_options(dread-directory PRIVATE -Wall -Wextra)

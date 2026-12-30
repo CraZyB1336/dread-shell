@@ -43,8 +43,7 @@ uint FileChooserPortal::OpenFile(
   const QString&, 
   const QString&,
   const QString& title,
-  const QVariantMap& options,
-  QVariantMap&
+  const QVariantMap& options
 ) {
   begin(handle.path());
   emit openRequested(
@@ -63,8 +62,7 @@ uint FileChooserPortal::SaveFile(
   const QString&, 
   const QString&,
   const QString& title,
-  const QVariantMap& options,
-  QVariantMap&
+  const QVariantMap& options
 ) {
   QString folder = pathOption(options, QStringLiteral("current_folder"));
   QString name = options.value(QStringLiteral("current_name")).toString();

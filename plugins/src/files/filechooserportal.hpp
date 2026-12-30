@@ -44,8 +44,7 @@ class FileChooserPortal : public QObject, protected QDBusContext {
       const QString& appId, 
       const QString& parentWindow,
       const QString& title,
-      const QVariantMap& options,
-      QVariantMap& results
+      const QVariantMap& options
     );
 
     uint SaveFile(
@@ -53,8 +52,7 @@ class FileChooserPortal : public QObject, protected QDBusContext {
       const QString& appId, 
       const QString& parentWindow,
       const QString& title,
-      const QVariantMap& options,
-      QVariantMap& results
+      const QVariantMap& options
     );
   
   signals:

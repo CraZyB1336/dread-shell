@@ -4,6 +4,7 @@ import QtQuick
 import Quickshell
 import Quickshell.Hyprland
 import Quickshell.Wayland
+import Dread.Directory
 
 import qs.components.containers
 import qs.modules.bar.popouts
@@ -72,6 +73,13 @@ BlankWindow {
     function onAppLibraryOpen() {
       if (Hyprland.monitorFor(root.screen) === Hyprland.focusedMonitor)
         popoutStateMngr.setPopout("applibrary");
+    }
+  }
+
+  Connections {
+    target: Files
+    function onExplorerRequested() {
+      if (Screens.currentScreen.name === root.modelData.name) popoutStateMngr.setPopout("fileexplorer");
     }
   }
 
