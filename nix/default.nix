@@ -2,6 +2,7 @@ self:
 { config, lib, pkgs, ... }:
 let
   cfg = config.programs.dread;
+  shellUnit = "dread-shell";
 in
 {
   options.programs.dread = {
@@ -48,6 +49,35 @@ in
         type = lib.types.package;
         readOnly = true;
         description = "Dread-shell login/lock screen launcher.";
+      };
+    };
+
+    files = {
+      enable = lib.mkEnableOption "Use Dread-shell's File Manager and File Picker";
+
+      systemd.enable = lib.mkOption {
+        type = lib.types.bool;
+        default = false;
+        description = "Runs the file manager and file picker as a systemd service. Should only be used if the shell is not active";
+      };
+
+      portalDesktops = lib.mkOption {
+        type = lib.types.listOf lib.types.str;
+        default = [ "common" ];
+        example = [ "common" "hyprland" ];
+        description = "Decides which portal.conf the file picker gets";
+      };
+
+      gtkUsePortal = lib.mkOption {
+        type = lib.types.bool;
+        default = true;
+        description = "Make GTK apps use the portal file picker instead of built in ones";
+      };
+
+      package = lib.mkOption {
+        type = lib.types.package;
+        readOnly = true;
+        description = "Dread-shell file manager and file picker";
       };
     };
 
@@ -98,6 +128,37 @@ in
           lib.getExe' cfg.greeter.package "dread-login-session";
       };
       users.users.greeter.extraGroups = [ "video" "input" ];
+    })
+
+    (lib.mkIf cfg.files.enable {
+      environment.systemPackages = [ cfg.files.package ];
+      services.dbus.packages = [ cfg.files.package ];
+
+      xdg.portal = {
+        enable = true;
+        extraPortals = [ cfg.files.package ];
+        config = lib.genAttrs cfg.files.portalDesktops (_: {
+          "org.freedesktop.impl.portal.FileChooser" = [ "dread" ];
+        });
+      };
+
+      xdg.mime.defaultApplications."inode/directory" = "dread-files.desktop";
+
+      environment.sessionVariables = lib.mkIf cfg.files.gtkUsePortal {
+        GTK_USE_PORTAL = "1";
+        GDK_DEBUG = "portals";
+      };
+
+      systemd.user.services.dread-shell = lib.mkIf cfg.files.systemd.enable {
+        description = "Dread-shell";
+        partOf = [ "graphical-session.target" ];
+        after = [ "graphical-session.target" ];
+        wantedBy = [ "graphical-session.target" ];
+        serviceConfig = {
+          ExecStart = lib.getExe cfg.package;
+          Restart = "on-failure";
+        };
+      };
     })
 
     (lib.mkIf cfg.hypr.symlinkConfig (

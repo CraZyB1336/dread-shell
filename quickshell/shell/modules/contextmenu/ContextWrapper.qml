@@ -84,7 +84,7 @@ ContentContainer {
           anchors.left: parent.left
           anchors.leftMargin: Tokens.layout.pad3XS
 
-          spacing: Tokens.layout.spacing3XS
+          spacing: Tokens.layout.spacing2XS
 
           Component.onCompleted: {
             root.maxWidth = Math.max(width, root.maxWidth);
@@ -103,6 +103,7 @@ ContentContainer {
           }
 
           StyledText {
+            Layout.alignment: Qt.AlignVCenter
             text: rowItem.modelData.text
             Layout.fillWidth: true
             font.pixelSize: Tokens.layout.fontSM

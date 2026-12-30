@@ -9,6 +9,8 @@ qt_add_qml_module(dread-directory
     filesort.hpp filesort.cpp
     directorylister.hpp directorylister.cpp
     directorymodel.hpp directorymodel.cpp
+    filechooserportal.hpp filechooserportal.cpp
+    filemanager1.hpp filemanager1.cpp
 )
 target_include_directories(dread-directory PRIVATE
   ${CMAKE_CURRENT_SOURCE_DIR}
