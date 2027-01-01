@@ -33,11 +33,11 @@ namespace {
     const qsizetype dot = name.indexOf(QLatin1Char('.'), 1);
     if (!isDir && dot > 0) {
       base = name.left(dot);
-      suffix = name.right(dot);
+      suffix = name.mid(dot);
     }
 
     for (int n = 1;; ++n) {
-      const QString candidate = dir.filePath(QStringLiteral("%1 (%2).%3").arg(base).arg(n).arg(suffix));
+      const QString candidate = dir.filePath(QStringLiteral("%1 (%2)%3").arg(base).arg(n).arg(suffix));
       if (!existsOrLink(candidate)) return candidate;
     }
   }
@@ -81,7 +81,7 @@ namespace {
 
       if (move && QDir::cleanPath(info.absolutePath()) == QDir::cleanPath(targetFolder)) continue;
 
-      const QString target = freeTarget(target, info.fileName(), info.isDir() && !info.isSymLink());
+      const QString target = freeTarget(targetFolder, info.fileName(), info.isDir() && !info.isSymLink());
       if (move) {
         if (QDir().rename(source, target)) continue;
         if (copyEntry(source, target) && removeEntry(source)) continue;
@@ -142,6 +142,26 @@ void FileOperations::paste(const QString& targetFolder) {
   });
 
   watcher->setFuture(QtConcurrent::run(transfer, sources, targetFolder, move));
+}
+
+void FileOperations::putOnClipboard(const QStringList& paths, bool cut) {
+  if (paths.isEmpty()) return;
+  
+  QList<QUrl> urls;
+  QByteArray gnome = cut ? "cut" : "copy";
+  for (const QString& path : paths) {
+    const QUrl url = QUrl::fromLocalFile(path);
+    urls.append(url);
+    gnome += '\n';
+    gnome += url.toEncoded();
+  }
+
+  auto* mime = new QMimeData;
+  mime->setUrls(urls);
+  mime->setText(paths.join(QLatin1Char('\n')));
+  mime->setData(QString::fromLatin1(gnomeFormat), gnome);
+  mime->setData(QString::fromLatin1(kdeCutFormat), cut ? "1" : "0");
+  QGuiApplication::clipboard()->setMimeData(mime);
 }
 
 void FileOperations::setBusy(bool busy) {

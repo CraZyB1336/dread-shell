@@ -37,11 +37,11 @@
         in
         {
           default = pkgs.mkShell {
-            # Takes the self.packages.(x86 or aarch64).plugin attribute and takes its build dependency outputs.
             inputsFrom = [ plugin ];
             packages = [ pkgs.quickshell pkgs.clang-tools pkgs.qt6.qtdeclarative ];
             shellHook = ''
-              export QML_IMPORT_PATH="${plugin}/${pkgs.qt6.qtbase.qtQmlPrefix}''${QML_IMPORT_PATH:+:$QML_IMPORT_PATH}"
+              export QML_IMPORT_PATH="$PWD/plugins/build/qml''${QML_IMPORT_PATH:+:$QML_IMPORT_PATH}"
+              export TZDIR="''${TZDIR:-/etc/zoneinfo}"
             '';
           };
         });

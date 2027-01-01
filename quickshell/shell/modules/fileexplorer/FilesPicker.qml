@@ -18,7 +18,7 @@ RowLayout {
     if (name === "" || name.includes("/")) return;
 
     const row = root.dirModel.indexOfName(name);
-    if (row >= 0 && root.dirModel.isDirAt) {
+    if (row >= 0 && root.dirModel.isDirAt(row)) {
       root.dirModel.path = `${root.dirModel.path}/${name}`;
       saveField.fieldText.text = Files.current.name;
       return;

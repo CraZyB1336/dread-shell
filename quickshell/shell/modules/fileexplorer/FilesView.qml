@@ -23,11 +23,26 @@ ColumnLayout {
     dirModel: root.dirModel
   }
 
+  function revealPending() {
+    const name = Files.selectName;
+    if (name === "" || root.dirModel.loading) return;
+    Files.selectName = "";
+
+    const row = root.dirModel.indexOfName(name);
+    if (row < 0) return;
+    root.dirModel.selectOnly(row);
+    listView.positionViewAtIndex(row, ListView.Center);
+    listView.itemAtIndex(row)?.forceActiveFocus(true);
+  }
+
   Connections {
-    target: ContextMenu
-    function onActiveChanged() {
-      // if (!ContextMenu.active) root.contextIndex = -1;
-    }
+    target: root.dirModel
+    function onLoaded() { root.revealPending(); }
+  }
+
+  Connections {
+    target: Files
+    function onExplorerRequested() { Qt.callLater(root.revealPending); }
   }
 
   RowLayout {
@@ -234,9 +249,8 @@ ColumnLayout {
           enabled: fileRow.choosable
           acceptedButtons: Qt.RightButton
           onPressedChanged: {
-            if (!fileRow.isSelected) {
-              root.dirModel.selectOnly(fileRow.index);
-            }
+            if (!pressed) return;
+            if (!fileRow.isSelected) root.dirModel.selectOnly(fileRow.index);
             ContextMenu.open(contextMenu, rightClick.point.scenePosition.x, rightClick.point.scenePosition.y)
           }
         }

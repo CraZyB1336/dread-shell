@@ -27,8 +27,44 @@ ContextMenuEntry {
 
   ContextMenuEntry {
     text: "Copy"
+    icon: "copy"
     enabled: root.dirModel.selectionCount > 0
+    onTriggered: {
+      FileOperations.copy(root.dirModel.selectedPaths());
+      ContextMenu.close();
+    }
   }
+
+  ContextMenuEntry {
+    text: "Cut"
+    icon: "cut"
+    enabled: root.dirModel.selectionCount > 0
+    onTriggered: {
+      FileOperations.cut(root.dirModel.selectedPaths());
+      ContextMenu.close();
+    }
+  }
+
+  ContextMenuEntry {
+    text: "Paste"
+    icon: "paste"
+    enabled: FileOperations.canPaste && !FileOperations.busy && root.dirModel.selectedDirCount === 0
+    onTriggered: {
+      FileOperations.paste(root.dirModel.path);
+      ContextMenu.close();
+    }
+  }
+
+  ContextMenuEntry {
+    text: "Paste into Folder"
+    icon: "paste"
+    enabled: FileOperations.canPaste && !FileOperations.busy && root.dirModel.selectionCount === 1 && root.dirModel.selectedDirCount === 1
+    onTriggered: {
+      FileOperations.paste(root.dirModel.path);
+      ContextMenu.close();
+    }
+  }
+
 
   // ContextMenuEntry {
   //   text: "Move to folder"

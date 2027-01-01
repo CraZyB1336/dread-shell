@@ -24,7 +24,7 @@ BlankWindow {
     .filter(w => w.visible)
     .map(w => w.blurRegion)
     .filter(r => r !== null)
-  readonly property bool isCurrentScreen: Screens.currentScreen?.name ?? "no-screen" === modelData?.name ?? "xno-screenx"
+  readonly property bool isCurrentScreen: Screens.currentScreen !== null && Screens.currentScreen.name === modelData.name
   readonly property bool contextActive: ContextMenu.active && isCurrentScreen
 
   screen: modelData
