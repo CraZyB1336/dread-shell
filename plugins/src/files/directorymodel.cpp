@@ -1,10 +1,14 @@
 #include "directorymodel.hpp"
 #include "directorylister.hpp"
 #include <QDir>
+#include <QDirIterator>
 #include <QFileInfo>
 #include <QUrl>
 #include <QFutureWatcher>
 #include <QtConcurrent/QtConcurrentRun>
+#include <QStandardPaths>
+#include <QStorageInfo>
+#include <unistd.h>
 #include <algorithm>
 
 namespace {
@@ -15,6 +19,67 @@ namespace {
   const QList<int>& selectionRoles() {
     static const QList<int> roles{DirectoryModel::SelectedRole, DirectoryModel::SelectedAboveRole, DirectoryModel::SelectedBelowRole};
     return roles;
+  }
+
+  const QSet<QString>& protectedPaths() {
+    static const QSet<QString> paths = [] {
+      const QDir home = QDir::home();
+      QSet<QString> set{QDir::rootPath(), QDir::homePath()};
+      for (const char* dir : {".config", ".local", ".local/share", ".cache", ".ssh", ".gnupg", ".nix-profile", ".nix-defexpr", ".local/share/Trash"})
+        set.insert(home.filePath(QString::fromLatin1(dir)));
+      for (const auto location: {
+        QStandardPaths::DesktopLocation, QStandardPaths::DocumentsLocation,
+        QStandardPaths::DownloadLocation, QStandardPaths::MusicLocation,
+        QStandardPaths::PicturesLocation, QStandardPaths::MoviesLocation,
+        QStandardPaths::TemplatesLocation, QStandardPaths::PublicShareLocation})
+        set.insert(QStandardPaths::writableLocation(location));
+      return set;
+    }();
+    return paths;
+  }
+
+  bool isProtected(const QString& path) {
+    const QString runtime = QStandardPaths::writableLocation(QStandardPaths::RuntimeLocation);
+    return protectedPaths().contains(path) || path == runtime || path.startsWith(runtime + QLatin1Char('/'));
+  }
+
+  QString homeTrash() {
+    return QStandardPaths::writableLocation(QStandardPaths::GenericCacheLocation) + QStringLiteral("/Trash");
+  }
+
+  QStringList allTrashes() {
+    QStringList trashes{homeTrash()};
+    const QString uid = QString::number(::getuid());
+    for (const QStorageInfo& volume : QStorageInfo::mountedVolumes()) {
+      const QString root = volume.rootPath() == QLatin1String("/") ? QString() : volume.rootPath();
+      for (const QString& trash : {root + QStringLiteral("/.Trash-") + uid, root + QStringLiteral("/.Trash/") + uid})
+        if (QFileInfo(trash).isDir() && !trashes.contains(trash)) trashes.append(trash);
+    }
+    return trashes;
+  }
+
+  void makeRemovable(const QString& dir) {
+    constexpr auto owner = QFileDevice::ReadOwner | QFileDevice::WriteOwner | QFileDevice::ExeOwner;
+    QFile::setPermissions(dir, QFileInfo(dir).permissions() | owner);
+    QDirIterator it(dir, QDir::Dirs | QDir::Hidden | QDir::System | QDir::NoDotAndDotDot | QDir::NoSymLinks, QDirIterator::Subdirectories);
+    while (it.hasNext()) {
+      const QString sub = it.next();
+      QFile::setPermissions(sub, it.fileInfo().permissions() | owner);
+    }
+  }
+
+  bool clearFolder(const QString& folder) {
+    bool ok = true;
+    const auto entries = QDir(folder).entryInfoList(QDir::AllEntries | QDir::Hidden | QDir::System | QDir::NoDotAndDotDot);
+    for (const QFileInfo& info : entries) {
+      if (info.isDir() && !info.isSymLink()) {
+        makeRemovable(info.absoluteFilePath());
+        ok = QDir(info.absoluteFilePath()).removeRecursively() && ok;
+      } else {
+        ok = QFile::remove(info.absoluteFilePath()) && ok;
+      }
+    }
+    return ok;
   }
 } // namespace
 
@@ -240,41 +305,44 @@ bool DirectoryModel::isDirAt(int row) const {
 }
 
 void DirectoryModel::trashSelected() {
-  const QStringList paths = selectedPaths();
-  if (paths.isEmpty()) return;
-
-  using Watcher = QFutureWatcher<QStringList>;
-  auto* watcher = new Watcher(this);
-  connect(watcher, &QFutureWatcher<QStringList>::finished, this, [this, watcher] {
-    watcher->deleteLater();
-    emit filesRemoved(watcher->result(), false);
-  });
-  watcher->setFuture(QtConcurrent::run([paths] {
-    QStringList failed;
-    for (const QString& path : paths)
-      if (!QFile::moveToTrash(path)) failed.append(path);
-    return failed;
-  }));
+  removeSelected(false);
 }
 
 void DirectoryModel::deleteSelected() {
-  const QStringList paths = selectedPaths();
-  if (paths.isEmpty()) return;
+  removeSelected(true);
+}
 
-  using Watcher = QFutureWatcher<QStringList>;
-  auto* watcher = new Watcher(this);
-  connect(watcher, &QFutureWatcher<QStringList>::finished, this, [this, watcher] {
+bool DirectoryModel::canModify() const {
+  return QFileInfo(modelPath).isWritable();
+}
+
+bool DirectoryModel::selectionRemovable() const {
+  if (modelSelected.isEmpty() || !canModify()) return false;
+  for (const QString& path : selectedPaths()) if (isProtected(path)) return false;
+  return true;
+}
+
+bool DirectoryModel::isTrash() const {
+  const QString uid = QString::number(::getuid());
+  return modelPath == homeTrash() + QStringLiteral("/files")
+      || modelPath.endsWith(QStringLiteral("/.Trash-") + uid + QStringLiteral("/files"))
+      || modelPath.endsWith(QStringLiteral("/.Trash/") + uid + QStringLiteral("/files"));
+}
+
+void DirectoryModel::emptyTrash() {
+  auto* watcher = new QFutureWatcher<bool>(this);
+  connect(watcher, &QFutureWatcher<bool>::finished, this, [this, watcher] {
     watcher->deleteLater();
-    emit filesRemoved(watcher->result(), false);
+    emit trashEmptied(watcher->result());
   });
-  watcher->setFuture(QtConcurrent::run([paths] {
-    QStringList failed;
-    for (const QString& path : paths) {
-      const QFileInfo info(path);
-      const bool ok = info.isDir() && !info.isSymLink() ? QDir(path).removeRecursively() : QFile::remove(path);
-      if (!ok) failed.append(path);
+  watcher->setFuture(QtConcurrent::run([] {
+    bool ok = true;
+    for (const QString& trash: allTrashes()) {
+      if (QDir(trash + QStringLiteral("/files")).exists()) ok = clearFolder(trash + QStringLiteral("/files")) && ok;
+      if (QDir(trash + QStringLiteral("/info")).exists()) ok = clearFolder(trash + QStringLiteral("/info")) && ok;
+      QFile::remove(trash + QStringLiteral("/directorysizes"));   // a size cache some file managers keep
     }
-    return failed;
+    return ok;
   }));
 }
 
@@ -557,4 +625,46 @@ void DirectoryModel::refreshSelectionRoles(int first, int last) {
   first = std::max(first, 0);
   last = std::min(last, count() - 1);
   if (first <= last) emit dataChanged(index(first), index(last), selectionRoles());
+}
+
+void DirectoryModel::removeSelected(bool permanent) {
+  QStringList paths;
+  QStringList refused;
+  for (const QString& path: selectedPaths()) (isProtected(path) ? refused : paths).append(path);
+  if (paths.isEmpty()) {
+    if (!refused.isEmpty()) emit filesRemoved(refused, permanent);
+    return;
+  }
+
+  using Watcher = QFutureWatcher<QStringList>;
+  auto* watcher = new Watcher(this);
+  connect(watcher, &Watcher::finished, this, [this, watcher, permanent] {
+    watcher->deleteLater();
+    emit filesRemoved(watcher->result(), permanent);
+  });
+
+  const bool inTrash = isTrash();
+  watcher->setFuture(QtConcurrent::run([paths, refused, permanent, inTrash] {
+    QStringList failed;
+    for (const QString& path: paths) {
+      const QFileInfo info(path);
+      const bool realDir = info.isDir() && !info.isSymLink();
+      bool ok;
+
+      if (!permanent) {
+        if (realDir && !info.isWritable())   // moving a folder needs write access to it
+          QFile::setPermissions(path, info.permissions() | QFileDevice::WriteOwner);
+        ok = QFile::moveToTrash(path);
+      } else {
+        if (realDir) makeRemovable(path);
+        ok = realDir ? QDir(path).removeRecursively() : QFile::remove(path);
+        if (ok && inTrash)   // deleting from the Trash: remove its record too
+          QFile::remove(info.absolutePath() + QStringLiteral("/../info/") + info.fileName() + QStringLiteral(".trashinfo"));
+      }
+
+      if (!ok) failed.append(path);
+    }
+    failed.append(refused);
+    return failed;
+  }));
 }

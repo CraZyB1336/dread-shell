@@ -65,21 +65,29 @@ ContextMenuEntry {
     }
   }
 
+  ContextMenuEntry {
+    isSeparator: true
+    enabled: trash.enabled
+  }
 
-  // ContextMenuEntry {
-  //   text: "Move to folder"
-  //   icon: "move_tofolder"
-  // }
+  ContextMenuEntry {
+    id: trash
+    text: "Move to Trash"
+    icon: "delete"
+    enabled: root.dirModel.selectionRemovable
+    onTriggered: {
+      root.dirModel.trashSelected();
+      ContextMenu.close();
+    }
+  }
 
-  // ContextMenuEntry {
-  //   text: "Rename"
-  //   icon: "rename"
-  // }
-
-  // ContextMenuEntry { isSeparator: true }
-
-  // ContextMenuEntry {
-  //   text: "Delete"
-  //   icon: "delete"
-  // }
+  ContextMenuEntry {
+    id: trashFolder
+    text: "Empty Trash"
+    icon: "delete"
+    enabled: root.dirModel.isTrash
+    // onTriggered: { // Need to have a modal asking for confirmation.
+      
+    // }
+  }
 }

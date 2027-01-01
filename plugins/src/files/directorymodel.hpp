@@ -17,13 +17,14 @@ class DirectoryModel : public QAbstractListModel {
   Q_PROPERTY(QString path READ path WRITE setPath NOTIFY pathChanged)
   Q_PROPERTY(QString parentPath READ parentPath NOTIFY pathChanged)
   Q_PROPERTY(QString error READ error NOTIFY errorChanged)
+  Q_PROPERTY(bool loading READ loading NOTIFY loadingChanged)
   Q_PROPERTY(int count READ count NOTIFY countChanged)
   Q_PROPERTY(int selectionCount READ selectionCount NOTIFY selectionCountChanged)
   Q_PROPERTY(int selectedDirCount READ selectedDirCount NOTIFY selectionCountChanged)
   Q_PROPERTY(int selectedFileCount READ selectedFileCount NOTIFY selectionCountChanged)
-
-  // Status properties
-  Q_PROPERTY(bool loading READ loading NOTIFY loadingChanged)
+  Q_PROPERTY(bool canModify READ canModify NOTIFY pathChanged)
+  Q_PROPERTY(bool selectionRemovable READ selectionRemovable NOTIFY selectionCountChanged)
+  Q_PROPERTY(bool isTrash READ isTrash NOTIFY pathChanged)
 
   // Sorting properties
   Q_PROPERTY(FileSort::Key sortKey READ sortKey WRITE setSortKey NOTIFY sortKeyChanged)
@@ -59,18 +60,21 @@ class DirectoryModel : public QAbstractListModel {
     QVariant data(const QModelIndex& index, int role) const override;
     QHash<int, QByteArray> roleNames() const override;
 
-    // Getters                                                                      // Setters
-    QString path()          const { return modelPath; }                             void setPath(const QString& path);
-    QString parentPath()    const;
-    QString error()         const { return modelError; }
-    int count()             const { return int(modelEntries.size()); }
-    bool loading()          const { return modelLoading; }
-    FileSort::Key sortKey() const { return modelSortOptions.key; }                  void setSortKey(FileSort::Key key);
-    bool sortDescending()   const { return modelSortOptions.descending; }           void setSortDescending(bool descending);
-    bool foldersFirst()     const { return modelSortOptions.foldersFirst; }         void setFoldersFirst(bool foldersFirst);
-    int selectionCount()    const { return int(modelSelected.size()); }
-    int selectedDirCount()  const;
-    int selectedFileCount() const { return selectionCount() - selectedDirCount(); }
+    // Getters                                                                        // Setters
+    QString path()            const { return modelPath; }                             void setPath(const QString& path);
+    QString parentPath()      const;
+    QString error()           const { return modelError; }
+    int count()               const { return int(modelEntries.size()); }
+    bool loading()            const { return modelLoading; }
+    FileSort::Key sortKey()   const { return modelSortOptions.key; }                  void setSortKey(FileSort::Key key);
+    bool sortDescending()     const { return modelSortOptions.descending; }           void setSortDescending(bool descending);
+    bool foldersFirst()       const { return modelSortOptions.foldersFirst; }         void setFoldersFirst(bool foldersFirst);
+    int selectionCount()      const { return int(modelSelected.size()); }
+    int selectedDirCount()    const;
+    int selectedFileCount()   const { return selectionCount() - selectedDirCount(); }
+    bool canModify()          const;
+    bool selectionRemovable() const;
+    bool isTrash()            const;
   
     Q_INVOKABLE void refresh();
     Q_INVOKABLE int indexOfName(const QString& name) const;
@@ -84,6 +88,7 @@ class DirectoryModel : public QAbstractListModel {
     Q_INVOKABLE bool isDirAt(int row) const;
     Q_INVOKABLE void trashSelected();
     Q_INVOKABLE void deleteSelected();
+    Q_INVOKABLE void emptyTrash();
 
   signals:
     void pathChanged();
@@ -96,6 +101,7 @@ class DirectoryModel : public QAbstractListModel {
     void foldersFirstChanged();
     void selectionCountChanged();
     void filesRemoved(const QStringList& failed, bool permanent);
+    void trashEmptied(bool ok);
 
   private:
     void load();
@@ -118,6 +124,8 @@ class DirectoryModel : public QAbstractListModel {
 
     bool rowSelected(int row) const;
     void refreshSelectionRoles(int first, int last);
+
+    void removeSelected(bool permanent);
     
     QString modelPath;
     QString modelError;

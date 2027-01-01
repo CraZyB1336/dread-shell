@@ -10,6 +10,7 @@ import qs.modules.bar.popouts
 import qs.modules.bar.state
 import qs.modules.bar
 import qs.modules.contextmenu
+import qs.modules.modal
 import qs.daemons
 import qs.services
 import qs.config
@@ -133,5 +134,12 @@ BlankWindow {
     Keys.onEscapePressed: ContextMenu.close()
     x: ContextMenu.calculateTruePos(ContextMenu.anchor.x, width, root.modelData.width)
     y: ContextMenu.calculateTruePos(ContextMenu.anchor.y, height, root.modelData.height)
+  }
+
+  DialogWrapper {
+    id: dialog
+    visible: Dialog.current !== null
+    anchors.fill: parent
+    isScreen: root.isCurrentScreen
   }
 }
