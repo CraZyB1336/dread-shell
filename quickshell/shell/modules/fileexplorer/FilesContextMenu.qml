@@ -8,35 +8,42 @@ ContextMenuEntry {
   id: root
 
   required property DirectoryModel dirModel
-  property var targetData: null
 
   ContextMenuEntry {
-    text: "Open"
+    id: openFolder
+    text: "Open Folder"
     icon: "right"
-    enabled: root.targetData.isDir
+    enabled: root.dirModel.selectionCount === 1 && root.dirModel.selectedDirCount === 1
     onTriggered: {
-      if (root.targetData === null || !root.targetData.isDir) return;
-      root.dirModel.path = `${root.dirModel.path}/${root.targetData.name}`;
+      if (enabled) root.dirModel.path = root.dirModel.selectedPaths()[0];
       ContextMenu.close();
     }
   }
 
-  ContextMenuEntry { isSeparator: true }
-
   ContextMenuEntry {
-    text: "Move to folder"
-    icon: "move_tofolder"
+    isSeparator: true
+    enabled: openFolder.enabled
   }
 
   ContextMenuEntry {
-    text: "Rename"
-    icon: "rename"
+    text: "Copy"
+    enabled: root.dirModel.selectionCount > 0
   }
 
-  ContextMenuEntry { isSeparator: true }
+  // ContextMenuEntry {
+  //   text: "Move to folder"
+  //   icon: "move_tofolder"
+  // }
 
-  ContextMenuEntry {
-    text: "Delete"
-    icon: "delete"
-  }
+  // ContextMenuEntry {
+  //   text: "Rename"
+  //   icon: "rename"
+  // }
+
+  // ContextMenuEntry { isSeparator: true }
+
+  // ContextMenuEntry {
+  //   text: "Delete"
+  //   icon: "delete"
+  // }
 }

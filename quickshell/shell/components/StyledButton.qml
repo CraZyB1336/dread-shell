@@ -27,7 +27,7 @@ Rectangle {
   border.color: activeFocus ? Tokens.palette.borderFocus : Tokens.palette.border
   radius: Tokens.layout.radius3XS
 
-  opacity: disabled ? 0.5 : 1.0
+  opacity: disabled ? Tokens.palette.disabledPercentage : hover.hovered ? Tokens.palette.hoverPercentage : 1.0
 
   Keys.onReturnPressed: if (!disabled) clicked()
   Keys.onEnterPressed: if (!disabled) clicked()
@@ -49,8 +49,10 @@ Rectangle {
     }
   }
 
-  FocusHoverHandler {
-    item: root
+  HoverHandler {
+    id: hover
+    cursorShape: Qt.PointingHandCursor
+    blocking: true
   }
 
   TapHandler {

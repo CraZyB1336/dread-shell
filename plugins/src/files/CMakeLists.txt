@@ -11,10 +11,11 @@ qt_add_qml_module(dread-directory
     directorymodel.hpp directorymodel.cpp
     filechooserportal.hpp filechooserportal.cpp
     filemanager1.hpp filemanager1.cpp
+    fileoperations.hpp fileoperations.cpp
 )
 target_include_directories(dread-directory PRIVATE
   ${CMAKE_CURRENT_SOURCE_DIR}
   ${PROJECT_SOURCE_DIR}/src/files
 )
-target_link_libraries(dread-directory PRIVATE Qt6::Core Qt6::Qml Qt6::Concurrent Qt6::DBus)
+target_link_libraries(dread-directory PRIVATE Qt6::Core Qt6::Qml Qt6::Concurrent Qt6::DBus Qt6::Gui)
 target_compile_options(dread-directory PRIVATE -Wall -Wextra)

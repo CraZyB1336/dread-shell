@@ -21,7 +21,7 @@ Slider {
 
     radius: implicitHeight
     border.width: Tokens.layout.borderWidth
-    border.color: root.activeFocus ? Tokens.palette.borderFocus : Tokens.palette.border
+    border.color: hover.hovered ? Tokens.palette.borderHover : root.activeFocus ? Tokens.palette.borderFocus : Tokens.palette.border
 
     Behavior on border.color { ColorAnim {} }
 
@@ -52,7 +52,7 @@ Slider {
       smooth: true
       mipmap: true
 
-      scale: root.focus ? 1 : 0
+      scale: hover.hovered || root.focus ? 1 : 0
       visible: scale > 0
 
       Behavior on scale { Anim {} }
@@ -60,7 +60,9 @@ Slider {
 
   }
 
-  FocusHoverHandler {
-    item: root
+  HoverHandler {
+    id: hover
+    cursorShape: Qt.PointingHandCursor
+    blocking: true
   }
 }

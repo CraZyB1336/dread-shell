@@ -18,6 +18,9 @@ class DirectoryModel : public QAbstractListModel {
   Q_PROPERTY(QString parentPath READ parentPath NOTIFY pathChanged)
   Q_PROPERTY(QString error READ error NOTIFY errorChanged)
   Q_PROPERTY(int count READ count NOTIFY countChanged)
+  Q_PROPERTY(int selectionCount READ selectionCount NOTIFY selectionCountChanged)
+  Q_PROPERTY(int selectedDirCount READ selectedDirCount NOTIFY selectionCountChanged)
+  Q_PROPERTY(int selectedFileCount READ selectedFileCount NOTIFY selectionCountChanged)
 
   // Status properties
   Q_PROPERTY(bool loading READ loading NOTIFY loadingChanged)
@@ -39,7 +42,16 @@ class DirectoryModel : public QAbstractListModel {
       IsDirRole,
       IsSymlinkRole,
       IsHiddenRole,
+      SelectedRole,
+      SelectedAboveRole,
+      SelectedBelowRole,
     };
+    enum SelectionFilter {
+      AllEntries,
+      DirsOnly,
+      FilesOnly,
+    };
+    Q_ENUM(SelectionFilter)
 
     explicit DirectoryModel(QObject* parent = nullptr);
 
@@ -47,18 +59,31 @@ class DirectoryModel : public QAbstractListModel {
     QVariant data(const QModelIndex& index, int role) const override;
     QHash<int, QByteArray> roleNames() const override;
 
-    // Getters                                                              // Setters
-    QString path()          const { return modelPath; }                     void setPath(const QString& path);
+    // Getters                                                                      // Setters
+    QString path()          const { return modelPath; }                             void setPath(const QString& path);
     QString parentPath()    const;
     QString error()         const { return modelError; }
     int count()             const { return int(modelEntries.size()); }
     bool loading()          const { return modelLoading; }
-    FileSort::Key sortKey() const { return modelSortOptions.key; }          void setSortKey(FileSort::Key key);
-    bool sortDescending()   const { return modelSortOptions.descending; }   void setSortDescending(bool descending);
-    bool foldersFirst()     const { return modelSortOptions.foldersFirst; } void setFoldersFirst(bool foldersFirst);
+    FileSort::Key sortKey() const { return modelSortOptions.key; }                  void setSortKey(FileSort::Key key);
+    bool sortDescending()   const { return modelSortOptions.descending; }           void setSortDescending(bool descending);
+    bool foldersFirst()     const { return modelSortOptions.foldersFirst; }         void setFoldersFirst(bool foldersFirst);
+    int selectionCount()    const { return int(modelSelected.size()); }
+    int selectedDirCount()  const;
+    int selectedFileCount() const { return selectionCount() - selectedDirCount(); }
   
     Q_INVOKABLE void refresh();
     Q_INVOKABLE int indexOfName(const QString& name) const;
+    Q_INVOKABLE void selectOnly(int row);
+    Q_INVOKABLE void toggleSelected(int row);
+    Q_INVOKABLE void extendSelection(int row);
+    Q_INVOKABLE void selectAll();
+    Q_INVOKABLE void clearSelection();
+    Q_INVOKABLE QStringList selectedPaths(SelectionFilter filter = AllEntries) const;
+    Q_INVOKABLE QString nameAt(int row) const;
+    Q_INVOKABLE bool isDirAt(int row) const;
+    Q_INVOKABLE void trashSelected();
+    Q_INVOKABLE void deleteSelected();
 
   signals:
     void pathChanged();
@@ -69,6 +94,8 @@ class DirectoryModel : public QAbstractListModel {
     void sortKeyChanged();
     void sortDescendingChanged();
     void foldersFirstChanged();
+    void selectionCountChanged();
+    void filesRemoved(const QStringList& failed, bool permanent);
 
   private:
     void load();
@@ -88,6 +115,9 @@ class DirectoryModel : public QAbstractListModel {
     void resort();
     void applyFull(std::vector<FileEntry> entries);
     void updateRow(int row, FileEntry newEntry);
+
+    bool rowSelected(int row) const;
+    void refreshSelectionRoles(int first, int last);
     
     QString modelPath;
     QString modelError;
@@ -106,4 +136,7 @@ class DirectoryModel : public QAbstractListModel {
     FileSort::Options modelSortOptions;
     QCollator modelCollator = FileSort::makeCollator();
     bool modelListing = false;
+
+    QSet<QString> modelSelected;
+    QString modelAnchor;
 };

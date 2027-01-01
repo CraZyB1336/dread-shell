@@ -10,7 +10,7 @@ Singleton {
 
   readonly property var actions: ({
     lock: { confirm: false, command: [""] },
-    logout: { confirm: true, command: ["hyprshutdown"] },
+    logout: { confirm: true, command: ["hyprctl", "dispatch", "exit"] },
     reboot: { confirm: true, command: ["systemctl", "reboot"] },
     poweroff: { confirm: true, command: ["systemctl", "poweroff"] },
   })

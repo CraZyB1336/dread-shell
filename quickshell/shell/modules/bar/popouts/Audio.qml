@@ -165,8 +165,8 @@ FocusScope {
         }
       }
 
-      FocusHoverHandler {
-        item: audioItem
+      HoverHandler {
+        id: hover
       }
 
       TapHandler {
@@ -175,7 +175,7 @@ FocusScope {
 
       Rectangle {
         anchors.fill: parent
-        color: audioItem.activeFocus ? Tokens.palette.focus : 'transparent'
+        color: hover.hovered ? Tokens.palette.hover : audioItem.activeFocus ? Tokens.palette.focus : 'transparent'
         radius: Tokens.layout.radius3XS
 
         Behavior on color { ColorAnim {} }

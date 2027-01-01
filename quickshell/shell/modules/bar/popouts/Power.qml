@@ -7,7 +7,7 @@ import qs.config
 FocusScope {
   id: root
 
-  implicitHeight: row.implicitHeight
+  implicitHeight: row.implicitHeight + Tokens.layout.pad2XS
   implicitWidth: row.implicitWidth
 
   Row {
@@ -55,19 +55,17 @@ FocusScope {
     Keys.onRightPressed: nextItemInFocusChain(true).forceActiveFocus(Qt.TabFocusReason)
     Keys.onLeftPressed: nextItemInFocusChain(false).forceActiveFocus(Qt.BacktabFocusReason)
 
-    Behavior on opacity { Anim {} }
-
     Rectangle {
       implicitHeight: parent.implicitHeight
       implicitWidth: parent.implicitHeight
       radius: parent.implicitHeight
-      color: iconText.activeFocus ? Tokens.palette.focus : "transparent"
+      color: hover.hovered ? Tokens.palette.hover : iconText.activeFocus ? Tokens.palette.focus : "transparent"
 
       Behavior on color { ColorAnim {} }
     }
 
-    FocusHoverHandler {
-      item: iconText
+    HoverHandler {
+      id: hover
     }
 
     TapHandler {

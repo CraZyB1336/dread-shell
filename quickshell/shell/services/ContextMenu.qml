@@ -9,7 +9,6 @@ Singleton {
   id: root
 
   property bool active: false
-  readonly property var screen: Screens.currentScreen
   property point anchor: Qt.point(0, 0)
   property ContextMenuEntry content: null
   property bool closePending: false

@@ -16,7 +16,7 @@ Rectangle {
   property string source: ""
 
   activeFocusOnTab: true
-  color: root.activeFocus ? Tokens.palette.focus : "transparent"
+  color: hover.hovered ? Tokens.palette.hover : root.activeFocus ? Tokens.palette.focus : "transparent"
 
   Behavior on color {
     ColorAnim {}
@@ -65,8 +65,9 @@ Rectangle {
     }
   }
 
-  FocusHoverHandler {
-    item: root
+  HoverHandler {
+    id: hover
+    cursorShape: Qt.PointingHandCursor
   }
 
   TapHandler {

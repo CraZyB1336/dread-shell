@@ -72,6 +72,8 @@ ContentContainer {
         required property ContextMenuEntry modelData
         readonly property bool isItem: !modelData.isSeparator
 
+        visible: modelData.enabled
+
         implicitHeight: isItem ? rowLayout.height + Tokens.layout.pad3XS * 2 : Tokens.layout.borderWidth * 3
         implicitWidth: root.maxWidth + Tokens.layout.pad3XS * 2
 

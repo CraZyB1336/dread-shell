@@ -12,8 +12,15 @@ Singleton {
   property string selectName: ""
   property var queue: []
   property var current: null
+  property var multiSelect: current?.multiple ?? true
+  readonly property bool pickDirs: current?.directory ?? false
+  readonly property bool isSaving: current?.kind === "save" ?? false
 
   signal explorerRequested()
+  signal pickerRequested()
+  signal pickerFinished()
+
+  signal filePickedAtSaving(file: string)
 
   function showExplorer(path: string, name: string) {
     folderRequest = path;
@@ -23,8 +30,8 @@ Singleton {
 
   function next() {
     if (current !== null || queue.length === 0) return;
-
     current = queue.shift();
+    pickerRequested();
   }
 
   function accept(paths: list<string>) {
@@ -32,6 +39,7 @@ Singleton {
 
     FileChooserPortal.accept(current.handle, paths);
     current = null;
+    pickerFinished();
     next();
   }
 
@@ -39,6 +47,7 @@ Singleton {
     if (current === null) return;
     FileChooserPortal.cancel(current.handle);
     current = null;
+    pickerFinished();
     next();
   }
 

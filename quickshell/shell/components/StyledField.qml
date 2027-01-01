@@ -16,6 +16,7 @@ Rectangle {
   property alias fieldText: styledField
   property alias text: styledField.text
   property alias icon: iconImage
+  property alias itemsRow: rowContainer
   property string placeholder
   property bool disabled: false
   property bool iconEnabled: false
@@ -30,7 +31,7 @@ Rectangle {
   border.color: fieldText.activeFocus ? Tokens.palette.borderFocus : Tokens.palette.border
   radius: Tokens.layout.radius3XS
 
-  opacity: disabled ? 0.5 : 1.0
+  opacity: disabled ? Tokens.palette.disabledPercentage : hover.hovered ? Tokens.palette.hoverPercentage : 1.0
 
   Behavior on color { ColorAnim {} }
   Behavior on opacity { Anim {} }
@@ -89,7 +90,13 @@ Rectangle {
     }
   }
 
-  FocusHoverHandler {
-    item: styledField
+  HoverHandler {
+    id: hover
+    cursorShape: Qt.PointingHandCursor
+    blocking: true
+  }
+
+  TapHandler {
+    onTapped: root.fieldText.forceActiveFocus(true);
   }
 }

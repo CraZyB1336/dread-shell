@@ -4,7 +4,6 @@ import QtQuick
 import Quickshell
 import Quickshell.Hyprland
 import Quickshell.Wayland
-import Dread.Directory
 
 import qs.components.containers
 import qs.modules.bar.popouts
@@ -25,7 +24,8 @@ BlankWindow {
     .filter(w => w.visible)
     .map(w => w.blurRegion)
     .filter(r => r !== null)
-  readonly property bool contextActive: ContextMenu.active && ContextMenu.screen.name === modelData.name
+  readonly property bool isCurrentScreen: Screens.currentScreen?.name ?? "no-screen" === modelData?.name ?? "xno-screenx"
+  readonly property bool contextActive: ContextMenu.active && isCurrentScreen
 
   screen: modelData
 
@@ -79,7 +79,14 @@ BlankWindow {
   Connections {
     target: Files
     function onExplorerRequested() {
-      if (Screens.currentScreen.name === root.modelData.name) popoutStateMngr.setPopout("fileexplorer");
+      console.log("something sdas")
+      if (root.isCurrentScreen) popoutStateMngr.setPopout("fileexplorer");
+    }
+    function onPickerRequested() {
+      if (root.isCurrentScreen) popoutStateMngr.setPopout("fileexplorer");
+    }
+    function onPickerFinished() {
+      if (root.isCurrentScreen) popoutStateMngr.closePopout();
     }
   }
 

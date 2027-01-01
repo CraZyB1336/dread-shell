@@ -17,19 +17,20 @@ Rectangle {
   property real iconSize: Tokens.layout.iconLG
   property string source: ""
   property bool disabled: false
+  property bool backgroundEnabled: true
 
   signal clicked()
 
-  color: activeFocus ? Tokens.palette.focus : 'transparent'
+  color: backgroundEnabled ? activeFocus ? Tokens.palette.focus : "transparent" : "transparent"
 
   implicitHeight: iconSize + paddingY * 2
   implicitWidth: iconSize + paddingX * 2
 
-  border.width: Tokens.layout.borderWidth
+  border.width: backgroundEnabled ? Tokens.layout.borderWidth : 0
   border.color: activeFocus ? Tokens.palette.borderFocus : Tokens.palette.border
   radius: Tokens.layout.radius3XS
 
-  opacity: disabled ? 0.5 : 1.0
+  opacity: disabled ? Tokens.palette.disabledPercentage : hover.hovered ? Tokens.palette.hoverPercentage : 1.0
 
   Keys.onReturnPressed: if (!disabled) clicked()
   Keys.onEnterPressed: if (!disabled) clicked()
@@ -51,8 +52,10 @@ Rectangle {
     }
   }
 
-  FocusHoverHandler {
-    item: root
+  HoverHandler {
+    id: hover
+    cursorShape: Qt.PointingHandCursor
+    blocking: true
   }
 
   TapHandler {

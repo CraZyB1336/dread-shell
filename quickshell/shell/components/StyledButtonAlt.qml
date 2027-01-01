@@ -22,7 +22,7 @@ Item {
   implicitHeight: buttonText.implicitHeight + paddingY * 2
   implicitWidth: buttonText.implicitWidth
 
-  opacity: disabled ? 0.5 : 1.0
+  opacity: disabled ? Tokens.palette.disabledPercentage : hover.hovered ? Tokens.palette.hoverPercentage : 1.0
 
   Keys.onReturnPressed: if (!disabled) clicked()
   Keys.onEnterPressed: if (!disabled) clicked()
@@ -53,8 +53,10 @@ Item {
     Behavior on width { Anim {} }
   }
 
-  FocusHoverHandler {
-    item: root
+  HoverHandler {
+    id: hover
+    cursorShape: Qt.PointingHandCursor
+    blocking: true
   }
 
   TapHandler {

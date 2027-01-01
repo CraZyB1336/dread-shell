@@ -11,9 +11,13 @@ FocusScope {
   implicitHeight: Tokens.layout.fileExplorerHeight
   implicitWidth: Tokens.layout.fileExplorerWidth
 
+  readonly property var fileRequest: Files.current
+
+  Component.onCompleted: dir.path = fileRequest?.folder || Files.folderRequest || Files.globalPath
+  Component.onDestruction: if (fileRequest !== null) Files.cancel()
+
   DirectoryModel {
     id: dir
-    path: "~"
     onPathChanged: Files.globalPath = path
   }
 
@@ -26,6 +30,10 @@ FocusScope {
     }
 
     FilesView {
+      dirModel: dir
+    }
+
+    FilesPicker {
       dirModel: dir
     }
   }

@@ -5,11 +5,17 @@
 #include <QUrl>
 #include <QFutureWatcher>
 #include <QtConcurrent/QtConcurrentRun>
+#include <algorithm>
 
 namespace {
   constexpr int throttleMs = 200;
   constexpr qsizetype maxChangedNames = 256;
   constexpr qsizetype maxMoves = 64;
+
+  const QList<int>& selectionRoles() {
+    static const QList<int> roles{DirectoryModel::SelectedRole, DirectoryModel::SelectedAboveRole, DirectoryModel::SelectedBelowRole};
+    return roles;
+  }
 } // namespace
 
 /**
@@ -50,6 +56,9 @@ QVariant DirectoryModel::data(const QModelIndex& index, int role) const {
     case IsDirRole: return entry.isDir;
     case IsSymlinkRole: return entry.isSymlink;
     case IsHiddenRole: return entry.isHidden;
+    case SelectedRole: return rowSelected(index.row());
+    case SelectedAboveRole: return rowSelected(index.row() - 1);
+    case SelectedBelowRole: return rowSelected(index.row() + 1);
     default: return {};
   }
 }
@@ -70,6 +79,9 @@ QHash<int, QByteArray> DirectoryModel::roleNames() const {
     {IsDirRole, "isDir"},
     {IsSymlinkRole, "isSymlink"},
     {IsHiddenRole, "isHidden"},
+    {SelectedRole, "selected"},
+    {SelectedAboveRole, "selectedAbove"},
+    {SelectedBelowRole, "selectedBelow"}
   };
 }
 
@@ -82,6 +94,7 @@ void DirectoryModel::setPath(const QString& path) {
   if (cleanedPath == modelPath) return;
   modelPath = cleanedPath;
   emit pathChanged();
+  clearSelection();
   load();
 }
 
@@ -146,6 +159,123 @@ int DirectoryModel::indexOfName(const QString& name) const {
     if (QString::compare(modelEntries[i].name, name) == 0) return int(i);
   }
   return -1;
+}
+
+void DirectoryModel::selectOnly(int row) {
+  if (row < 0 || row >= count()) return;
+  const QString& name = modelEntries[size_t(row)].name;
+  modelAnchor = name;
+  if (modelSelected.size() == 1 && modelSelected.contains(name)) return;
+  modelSelected = {name};
+  refreshSelectionRoles(0, count() - 1);
+  emit selectionCountChanged();
+}
+
+void DirectoryModel::toggleSelected(int row) {
+  if (row < 0 || row >= count()) return;
+  const QString& name = modelEntries[size_t(row)].name;
+  modelAnchor = name;
+  if (!modelSelected.remove(name)) modelSelected.insert(name);
+  refreshSelectionRoles(row - 1, row + 1);
+  emit selectionCountChanged();
+}
+
+void DirectoryModel::extendSelection(int row) {
+  if (row < 0 || row >= count()) return;
+  const int anchor =  modelAnchor.isEmpty() ? -1 : indexOfName(modelAnchor);
+  if (anchor < 0) {
+    selectOnly(row);
+    return;
+  }
+
+  QSet<QString> range;
+  for (int i = std::min(anchor, row); i <= std::max(anchor, row); i++) {
+    range.insert(modelEntries[size_t(i)].name);
+  }
+  if (range == modelSelected) return;
+  
+  modelSelected = std::move(range);
+  refreshSelectionRoles(0, count());
+  emit selectionCountChanged();
+}
+
+void DirectoryModel::selectAll() {
+  if (modelSelected.size() == qsizetype(modelEntries.size())) return;
+  for (const FileEntry& entry : modelEntries) modelSelected.insert(entry.name);
+  refreshSelectionRoles(0, count() - 1);
+  emit selectionCountChanged();
+}
+
+void DirectoryModel::clearSelection() {
+  modelAnchor.clear();
+  if (modelSelected.isEmpty()) return;
+  modelSelected.clear();
+  refreshSelectionRoles(0, count() - 1);
+  emit selectionCountChanged();
+}
+
+QStringList DirectoryModel::selectedPaths(SelectionFilter filter) const {
+  QStringList paths;
+  for (const FileEntry& entry : modelEntries) {
+    if (!modelSelected.contains(entry.name)) continue;
+    if (filter == DirsOnly && !entry.isDir) continue;
+    if (filter == FilesOnly && entry.isDir) continue;
+    paths.append(entry.path);
+  }
+  return paths;
+}
+
+int DirectoryModel::selectedDirCount() const {
+  return int(std::count_if(modelEntries.begin(), modelEntries.end(), [this](const FileEntry& e) {
+    return e.isDir && modelSelected.contains(e.name);
+  }));
+}
+
+QString DirectoryModel::nameAt(int row) const {
+  return row >= 0 && row < count() ? modelEntries[size_t(row)].name : QString();
+}
+
+bool DirectoryModel::isDirAt(int row) const {
+  return row >= 0 && row < count() && modelEntries[size_t(row)].isDir;
+}
+
+void DirectoryModel::trashSelected() {
+  const QStringList paths = selectedPaths();
+  if (paths.isEmpty()) return;
+
+  using Watcher = QFutureWatcher<QStringList>;
+  auto* watcher = new Watcher(this);
+  connect(watcher, &QFutureWatcher<QStringList>::finished, this, [this, watcher] {
+    watcher->deleteLater();
+    emit filesRemoved(watcher->result(), false);
+  });
+  watcher->setFuture(QtConcurrent::run([paths] {
+    QStringList failed;
+    for (const QString& path : paths)
+      if (!QFile::moveToTrash(path)) failed.append(path);
+    return failed;
+  }));
+}
+
+void DirectoryModel::deleteSelected() {
+  const QStringList paths = selectedPaths();
+  if (paths.isEmpty()) return;
+
+  using Watcher = QFutureWatcher<QStringList>;
+  auto* watcher = new Watcher(this);
+  connect(watcher, &QFutureWatcher<QStringList>::finished, this, [this, watcher] {
+    watcher->deleteLater();
+    emit filesRemoved(watcher->result(), false);
+  });
+  watcher->setFuture(QtConcurrent::run([paths] {
+    QStringList failed;
+    for (const QString& path : paths) {
+      const QFileInfo info(path);
+      const bool ok = info.isDir() && !info.isSymLink() ? QDir(path).removeRecursively() : QFile::remove(path);
+      if (!ok) failed.append(path);
+    }
+    return failed;
+  }));
 }
 
 // Private Functions
@@ -277,12 +407,14 @@ void DirectoryModel::applyChanges(std::vector<FileEntry> newEntries, const QSet<
 
   QSet<QString> keptEntries;
   QList<QString> moving;
+  bool selectionPruned = false;
   for (int row = count() - 1; row >= 0; --row) {
     FileEntry& current = modelEntries[size_t(row)];
     if (scope && !scope->contains(current.name)) continue;
 
     const auto found = newEntriesByName.constFind(current.name);
     if (found == newEntriesByName.cend()) {
+      if (modelSelected.remove(current.name)) selectionPruned = true;
       beginRemoveRows({}, row, row);
       modelEntries.erase(modelEntries.begin() + row);
       endRemoveRows();
@@ -309,6 +441,7 @@ void DirectoryModel::applyChanges(std::vector<FileEntry> newEntries, const QSet<
     modelEntries = std::move(merged);
     endResetModel();
     if (count() != before) emit countChanged();
+    if (selectionPruned) emit selectionCountChanged();
     emit loaded();
     return;
   }
@@ -325,6 +458,8 @@ void DirectoryModel::applyChanges(std::vector<FileEntry> newEntries, const QSet<
   }
 
   if (count() != before) emit countChanged();
+  if (!modelSelected.isEmpty()) refreshSelectionRoles(0, count() - 1);
+  if (selectionPruned) emit selectionCountChanged();
 }
 
 int DirectoryModel::insertPosition(const FileEntry& entry) const {
@@ -412,4 +547,14 @@ void DirectoryModel::updateRow(int row, FileEntry newEntry) {
   endMoveRows();
 
   emit dataChanged(index(newRow), index(newRow));
+}
+
+bool DirectoryModel::rowSelected(int row) const {
+  return row >= 0 && row < count() && modelSelected.contains(modelEntries[size_t(row)].name);
+}
+
+void DirectoryModel::refreshSelectionRoles(int first, int last) {
+  first = std::max(first, 0);
+  last = std::min(last, count() - 1);
+  if (first <= last) emit dataChanged(index(first), index(last), selectionRoles());
 }

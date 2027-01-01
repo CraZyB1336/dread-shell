@@ -12,7 +12,6 @@ ColumnLayout {
   id: root
 
   required property DirectoryModel dirModel
-  property int contextIndex: -1
 
   Layout.fillWidth: true
   Layout.fillHeight: true
@@ -27,7 +26,7 @@ ColumnLayout {
   Connections {
     target: ContextMenu
     function onActiveChanged() {
-      if (!ContextMenu.active) root.contextIndex = -1;
+      // if (!ContextMenu.active) root.contextIndex = -1;
     }
   }
 
@@ -107,7 +106,14 @@ ColumnLayout {
         id: fileRow
         required property var modelData
         required property int index
-        readonly property bool contextSelected: root.contextIndex === index
+        readonly property string fullPath: `${root.dirModel.path}/${fileRow.modelData.name}`
+        readonly property bool isSelected: modelData.selected
+        readonly property bool choosable: {
+          if (Files.current == null) return true;
+          if (Files.pickDirs && modelData.isDir) return true;
+          if (!Files.pickDirs && !modelData.isDir) return true;
+          return false;
+        }
         width: ListView.view.width
         height: fileRowContainer.height
 
@@ -115,7 +121,7 @@ ColumnLayout {
         
         function changePath() {
           if (fileRow.modelData.isDir)
-            root.dirModel.path = `${root.dirModel.path}/${fileRow.modelData.name}`;
+            root.dirModel.path = fullPath;
         }
 
         Keys.onEnterPressed: changePath()
@@ -126,6 +132,8 @@ ColumnLayout {
         onActiveFocusChanged: {
           listView.ensureIndexVisible(index);
         }
+
+        opacity: choosable ? 1.0 : 0.5
 
         RowLayout {
           id: fileRowContainer
@@ -182,9 +190,19 @@ ColumnLayout {
 
         Rectangle {
           anchors.fill: parent
-          radius: Tokens.layout.radius3XS
-          color: fileRow.activeFocus || fileRow.contextSelected ? Tokens.palette.focus : hover.hovered ? Tokens.palette.hover : 'transparent'
+          topLeftRadius: fileRow.isSelected && fileRow.modelData.selectedAbove ? 0 : Tokens.layout.radius3XS
+          topRightRadius: topLeftRadius
+          bottomLeftRadius: fileRow.isSelected && fileRow.modelData.selectedBelow ? 0 : Tokens.layout.radius3XS
+          bottomRightRadius: bottomLeftRadius
+          color: {
+            if (fileRow.isSelected) return Tokens.palette.active;
+            if (fileRow.activeFocus) return Tokens.palette.focus;
+            if (hover.hovered) return Tokens.palette.hover;
+            return "transparent";
+          }
           activeFocusOnTab: false
+
+          Behavior on color { ColorAnim {} }
         }
 
         HoverHandler {
@@ -194,17 +212,31 @@ ColumnLayout {
         }
 
         TapHandler {
-          enabled: !ContextMenu.active
-          onTapped: fileRow.forceActiveFocus(true)
+          enabled: !ContextMenu.active && fileRow.choosable
+          onTapped: {
+            if (Files.isSaving) {
+              if (!fileRow.modelData.isDir) Files.filePickedAtSaving(fileRow.modelData.name);
+              return;
+            }
+
+            fileRow.forceActiveFocus(true);
+            const mouse = point.modifiers;
+            if (!Files.multiSelect) root.dirModel.selectOnly(fileRow.index);
+            else if (mouse & Qt.ShiftModifier) root.dirModel.extendSelection(fileRow.index);
+            else if (mouse & Qt.ControlModifier) root.dirModel.toggleSelected(fileRow.index);
+            else root.dirModel.selectOnly(fileRow.index);
+          }
           onDoubleTapped: fileRow.changePath()
         }
 
         TapHandler {
           id: rightClick
+          enabled: fileRow.choosable
           acceptedButtons: Qt.RightButton
           onPressedChanged: {
-            root.contextIndex = fileRow.index;
-            contextMenu.targetData = fileRow.modelData;
+            if (!fileRow.isSelected) {
+              root.dirModel.selectOnly(fileRow.index);
+            }
             ContextMenu.open(contextMenu, rightClick.point.scenePosition.x, rightClick.point.scenePosition.y)
           }
         }

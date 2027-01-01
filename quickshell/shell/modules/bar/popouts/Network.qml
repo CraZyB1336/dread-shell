@@ -253,8 +253,8 @@ FocusScope {
         }
       }
 
-      FocusHoverHandler {
-        item: networkItem
+      HoverHandler {
+        id: hover
       }
 
       TapHandler {
@@ -263,7 +263,7 @@ FocusScope {
 
       Rectangle {
         anchors.fill: parent
-        color: networkItem.activeFocus ? Tokens.palette.focus : 'transparent'
+        color: hover.hovered ? Tokens.palette.hover : networkItem.activeFocus ? Tokens.palette.focus : 'transparent'
         radius: Tokens.layout.radius3XS
 
         Behavior on color { ColorAnim {} }
